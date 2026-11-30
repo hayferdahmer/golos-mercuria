@@ -16,16 +16,16 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
 
 concurrency:
-  group: mercury-t-${{ github.ref }}
+  group: mercury-t-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   analyze:
-    name: Mercury T deterministic review
+    name: Mercury T deterministic manuscript review
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -37,45 +37,36 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unit tests
+      - name: Run full test suite
         working-directory: 06_TEXT_ANALYZER
-        run: python -m unittest discover -s tests -v
-
-      - name: Find draft Markdown files
-        id: files
-        shell: bash
         run: |
-          mapfile -t files < <(find 02_CHAPTER_* -type f -path "*/draft/*.md" -o -type f -path "*/draft/**/*.md" 2>/dev/null | sort)
-          printf '%s\n' "${files[@]}" > /tmp/mercury-files.txt
-          if [ "${#files[@]}" -eq 0 ]; then
-            echo "No draft files found."
-          fi
+          python -m compileall -q mercury_t tests
+          python -m unittest discover -s tests -v
 
-      - name: Analyze drafts
+      - name: Analyze all manuscript drafts
         run: |
-          mapfile -t files < /tmp/mercury-files.txt
-          if [ "${#files[@]}" -eq 0 ] || [ -z "${files[0]}" ]; then
-            PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer --rules 06_TEXT_ANALYZER/config/rules.json
-          else
-            PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer --rules 06_TEXT_ANALYZER/config/rules.json "${files[@]}"
-          fi
+          PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer \
+            --discover-drafts \
+            --rules 06_TEXT_ANALYZER/config/rules.json \
+            --output 06_TEXT_ANALYZER/reports/mercury-t-report.json \
+            --summary 06_TEXT_ANALYZER/reports/mercury-t-report.md
 
       - name: Publish report to workflow summary
         if: always()
         run: |
-          if [ -f 06_TEXT_ANALYZER/mercury-t-report.md ]; then
-            cat 06_TEXT_ANALYZER/mercury-t-report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f 06_TEXT_ANALYZER/reports/mercury-t-report.md ]; then
+            cat 06_TEXT_ANALYZER/reports/mercury-t-report.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Mercury T report was not generated." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Upload machine-readable report
+      - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mercury-t-report
           path: |
-            06_TEXT_ANALYZER/mercury-t-report.json
-            06_TEXT_ANALYZER/mercury-t-report.md
-          if-no-files-found: ignore
+            06_TEXT_ANALYZER/reports/mercury-t-report.json
+            06_TEXT_ANALYZER/reports/mercury-t-report.md
+          if-no-files-found: warn
           retention-days: 14
