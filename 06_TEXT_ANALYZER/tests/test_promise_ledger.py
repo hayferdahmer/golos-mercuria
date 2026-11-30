@@ -2,7 +2,7 @@ import unittest
 from mercury_t.promise_ledger import analyze_promise_ledger
 class PromiseLedgerTests(unittest.TestCase):
     def test_seed_and_callback_are_detected_without_closing(self):
-        registry={"promises":[{"id":"P-001","title":"Запись","status":"open","seed_patterns":["странная запись"],"callback_patterns":["та же запись"]}]}
+        registry={"promises":[{"id":"P-001","title":"Запись","status":"open","seed_patterns":["странную запись"],"callback_patterns":["та же запись"]}]}
         docs=[("02_CHAPTER_01/draft.md","Он увидел странную запись."),("02_CHAPTER_02/draft.md","Позже появилась та же запись.")]
         item=analyze_promise_ledger(docs,registry)["promises"][0]
         self.assertEqual(item["first_detected_appearance"]["path"],docs[0][0])
