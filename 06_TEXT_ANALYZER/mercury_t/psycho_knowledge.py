@@ -19,19 +19,19 @@ FINDING_MECHANISMS = {
 def load_knowledge_bundle(directory: Path = DEFAULT_KNOWLEDGE_DIR) -> dict:
     """Load the editorial knowledge library; no network access or manuscript mutation."""
     filenames = {
-        "references": "research_references.json",
-        "mechanisms": "engagement_mechanisms.json",
-        "techniques": "narrative_techniques.json",
-        "evidence_levels": "evidence_levels.json",
-        "nlp": "nlp_and_rhetoric.json",
+        "references": ("research_references.json", "references"),
+        "mechanisms": ("engagement_mechanisms.json", "mechanisms"),
+        "techniques": ("narrative_techniques.json", "techniques"),
+        "evidence_levels": ("evidence_levels.json", "levels"),
+        "nlp": ("nlp_and_rhetoric.json", "concepts"),
     }
     bundle = {}
-    for key, filename in filenames.items():
+    for key, (filename, list_key) in filenames.items():
         path = directory / filename
         if not path.is_file():
             raise FileNotFoundError(f"Missing Psycho Lab knowledge file: {path}")
         payload = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(payload, dict) or not isinstance(payload.get(key if key != "evidence_levels" else "levels"), list):
+        if not isinstance(payload, dict) or not isinstance(payload.get(list_key), list):
             raise ValueError(f"Invalid Psycho Lab knowledge schema: {path}")
         bundle[key] = payload
     bundle["mechanism_index"] = {
