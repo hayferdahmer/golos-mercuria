@@ -173,7 +173,7 @@ def _scene_analysis(section: dict, rules: dict, stop: set[str]) -> dict:
     for motif in rules.get("motifs", []):
         matches = phrase_occurrences(view, motif)
         if matches:
-            lines = [view.count("\n", 0, match.start()) + section["start_line"] for match in matches]
+            lines = [line_number_at(match.start(), line_offsets) + section["start_line"] - 1 for match in matches]
             motif_mentions.append({"motif": motif, "count": len(matches), "lines": lines})
             if len(matches) >= 2:
                 motif_records.append({"motif": motif, "count": len(matches), "lines": lines})
