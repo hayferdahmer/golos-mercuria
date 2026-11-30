@@ -11,7 +11,7 @@ import re
 WORD_RE = re.compile(r"[А-Яа-яЁёA-Za-z0-9]+(?:[-‑’'][А-Яа-яЁёA-Za-z0-9]+)*")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 FENCE_RE = re.compile(r"^\s{0,3}(\x60\x60\x60+|~~~+)(?:[A-Za-z0-9_+.-]+)?\s*$")
-SCENE_BREAK_RE = re.compile(r"^\s*(?:\*\s*){3,}|-{3,}|_{3,}\s*$")
+SCENE_BREAK_RE = re.compile(r"^\s*(?:(?:\*\s*){3,}|-{3,}|_{3,})\s*$")
 ABBREVIATIONS = (
     "т. д.", "т. п.", "т. е.", "т.е.", "т.д.", "т.п.", "и т. д.", "и т. п.",
     "г.", "ул.", "пер.", "пр-т.", "им.", "стр.", "рис.", "табл.", "см.",
@@ -80,7 +80,7 @@ def prose_view(text: str, exclude_note_sections: bool = True) -> str:
             continue
         heading = HEADING_RE.match(line)
         if heading:
-            heading_name = re.sub(r"[*_~]", "", heading.group(1)).strip().casefold()
+            heading_name = re.sub(r"[*_~\\x60]", "", heading.group(1)).strip().casefold()
             if exclude_note_sections and heading_name in {"заметки", "авторские заметки", "рабочие заметки", "редакторские заметки"}:
                 skip_notes = True
             elif skip_notes:
@@ -215,10 +215,17 @@ def markdown_sections(text: str) -> list[tuple[str, int, str]]:
     lines = text.splitlines()
     sections: list[tuple[str, int, list[str]]] = []
     current_title = "Текст без явного деления на сцены"
-    current_line = 1
+    line_offset = 0
+    if lines and lines[0].strip() == "---":
+        closing = next((index for index in range(1, len(lines)) if lines[index].strip() == "---"), None)
+        if closing is not None:
+            line_offset = closing + 1
+            lines = lines[closing + 1:]
+    current_line = line_offset + 1
     body: list[str] = []
     in_fence: str | None = None
-    for number, line in enumerate(lines, 1):
+    for relative_number, line in enumerate(lines, 1):
+        number = relative_number + line_offset
         fence = FENCE_RE.match(line)
         if in_fence:
             body.append(line)
@@ -233,7 +240,7 @@ def markdown_sections(text: str) -> list[tuple[str, int, str]]:
         if heading:
             if any(x.strip() for x in body):
                 sections.append((current_title, current_line, body))
-            current_title = re.sub(r"[*_~]", "", heading.group(1)).strip()
+            current_title = re.sub(r"[*_~\\x60]", "", heading.group(1)).strip()
             current_line = number + 1
             body = []
         elif SCENE_BREAK_RE.match(line):
