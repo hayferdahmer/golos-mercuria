@@ -8,8 +8,11 @@ from .psycho_rules import analyze_corpus, load_psycho_rules
 from .psycho_knowledge import DEFAULT_KNOWLEDGE_DIR, enrich_report_with_knowledge, load_knowledge_bundle
 from .story_bible import analyze_story_bible, load_story_bible, render_story_intelligence
 from .text_utils import discover_drafts
+from .promise_ledger import analyze_promise_ledger
+from .combined_analysis import analyze_scene_combinations
+from .reader_feedback import summarize_reader_feedback
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 
 def render_markdown(result: dict) -> str:
@@ -104,6 +107,27 @@ def render_markdown(result: dict) -> str:
         "- Структурный раздел Markdown не всегда совпадает с художественной сценой; при отсутствии разделителей анализируется глава/файл целиком.",
         "- Никаких числовых коэффициентов «зависимости», психологической силы или вероятности дочитывания не рассчитывается.", ""
     ]
+    for item in result["files"]:
+        combined = item.get("combined_analysis", {})
+        lines += ["", f"### Сочетания сигналов: {item['path']}", ""]
+        for scene in combined.get("scenes", []):
+            if scene["interactions"]:
+                lines.append(f"- **{scene['scene_title']}**: " + "; ".join(x["editorial_hypothesis"] for x in scene["interactions"]))
+        lines.append("Сочетания — редакторские гипотезы, не числовая оценка воздействия.")
+    ledger = result.get("promise_ledger", {})
+    lines += ["", "## Promise Ledger", "",
+        f"- Зарегистрированных обещаний: {ledger.get('registered_promises', 0)}",
+        f"- Кандидатов на ручную проверку: {ledger.get('review_candidates', 0)}",
+        "- Статусы обещаний остаются под контролем автора.", ""]
+    for promise in ledger.get("promises", []):
+        lines.append(f"- **{promise['title']}** · статус: {promise['status']} · первое совпадение: {promise['first_detected_appearance'] or 'не найдено'} · callbacks: {promise['callback_count_after_first_appearance']}")
+    feedback = result.get("reader_feedback", {})
+    lines += ["", "## Reader Feedback", "",
+        f"- Статус: {feedback.get('status', 'NO_DATA')}",
+        f"- Ответов для агрегирования: {feedback.get('total_eligible_responses', 0)}",
+        "- Сопоставление описательное и не доказывает причинность.", ""]
+    for item in feedback.get("scenes", []):
+        lines.append(f"- **{item['scene_key']}**: {item['responses']} ответов; продолжить хотели {item['wanted_to_continue']}; средняя вовлечённость: {item['mean_engagement_1_to_5']}; сигналы: {', '.join(item['automatic_signal_kinds']) or 'нет подтверждённых'}")
     if result.get("story_intelligence"):
         lines += ["", render_story_intelligence(result["story_intelligence"])]
     return "\n".join(lines)
@@ -117,6 +141,7 @@ def main() -> int:
     parser.add_argument("--rules", default="06_TEXT_ANALYZER/config/psycho_rules.json")
     parser.add_argument("--story-bible", default="06_TEXT_ANALYZER/config/story_bible.json", help="author-controlled canon and reader-memory registry")
     parser.add_argument("--knowledge-dir", default=str(DEFAULT_KNOWLEDGE_DIR), help="Mercury Psycho Lab knowledge directory")
+    parser.add_argument("--reader-feedback", default=None, help="Optional JSON file containing consented pseudonymous reader responses")
     parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/psycho-report.json")
     parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/psycho-report.md")
     args = parser.parse_args()
@@ -135,8 +160,17 @@ def main() -> int:
     knowledge = load_knowledge_bundle(Path(args.knowledge_dir))
     for file_report in corpus["files"]:
         enrich_report_with_knowledge(file_report, knowledge)
+        file_report["combined_analysis"] = analyze_scene_combinations(file_report)
+    story_bible = load_story_bible(Path(args.story_bible))
+    feedback_records = []
+    if args.reader_feedback:
+        feedback_path = Path(args.reader_feedback)
+        if feedback_path.is_file():
+            feedback_data = json.loads(feedback_path.read_text(encoding="utf-8-sig"))
+            feedback_records = feedback_data.get("responses", []) if isinstance(feedback_data, dict) else feedback_data
+    reader_feedback = summarize_reader_feedback(feedback_records, corpus["files"])
     result = {
-        "schema_version": "1.0", "analyzer": "Mercury T | Psycho", "version": VERSION,
+        "schema_version": "1.1", "analyzer": "Mercury T", "version": VERSION,
         "mode": "deterministic_structural_heuristics_no_llm",
         "status": "COMPLETED" if documents else "NEUTRAL",
         **corpus,
@@ -149,7 +183,9 @@ def main() -> int:
             "evidence_levels": len(knowledge["evidence_levels"]["levels"]),
             "disclaimer": "Редакторские ориентиры, не измерение читательского эффекта."
         },
-        "story_intelligence": analyze_story_bible(documents, load_story_bible(Path(args.story_bible))),
+        "story_intelligence": analyze_story_bible(documents, story_bible),
+        "promise_ledger": analyze_promise_ledger(documents, story_bible),
+        "reader_feedback": reader_feedback,
         "missing_inputs": missing,
         "limitations": [
             "Не измеряет подсознательное воздействие, удовольствие, зависимость или вероятность дочитать.",
