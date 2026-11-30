@@ -41,7 +41,7 @@ jobs:
       - name: Find draft Markdown files
         shell: bash
         run: |
-          mapfile -t files < <(find 02_CHAPTER_* -type f \( -path "*/draft/*.md" -o -path "*/draft/**/*.md" \) 2>/dev/null | sort)
+          mapfile -t files < <(find 02_CHAPTER_* -type f \( -path "*/draft/*.md" -o -path "*/draft/**/*.md" \) ! -name "README.md" 2>/dev/null | sort)
           printf '%s\n' "${files[@]}" > /tmp/mercury-psycho-files.txt
 
       - name: Analyze reader engagement
