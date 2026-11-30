@@ -89,8 +89,14 @@ def _scene_analysis(section: dict, rules: dict, stop: set[str]) -> dict:
     loop_candidates = []
     for sentence in sentences:
         sentence_text = sentence.text
+        dialogue = bool(re.match(r"^\s*[—–-]\s*", sentence_text))
+        question_body = re.sub(r"^\s*[—–-]\s*", "", sentence_text)
+        interrogative_start = bool(re.match(r"^(?:почему|зачем|кто|что|где|когда|откуда|куда|как|чей|чья|чьё|чьи)\b", question_body, re.I))
+        # Short everyday dialogue questions are conversational turns, not automatically
+        # narrative open loops. Explicit mystery questions remain eligible.
+        is_open_question = "?" in sentence_text and (not dialogue or interrogative_start)
         hits = _term_hits(sentence_text, rules.get("open_loop_terms", []))
-        if "?" in sentence_text or hits:
+        if is_open_question or hits:
             words = [token.norm for token in tokenize(sentence_text)
                      if len(token.norm) >= 6 and token.norm not in stop]
             loop_candidates.append({"line": sentence.line, "text": sentence_text[:220], "terms": hits,
@@ -249,8 +255,7 @@ def analyze_engagement(path: str, text: str, rules: dict) -> dict:
                         "returned_in_later_section": True,
                         "message": "Слово из возможной открытой петли возвращается в более позднем разделе. Проверьте, связан ли возврат с тем же вопросом и получает ли он ответ."
                     })
-    recurrent_motifs = [motif for motif, item in motif_summary.items()
-                        if item["count"] >= 2 and (len(set(item["sections"])) >= 2 or item["count"] >= 2)]
+    recurrent_motifs = [motif for motif, item in motif_summary.items() if item["count"] >= 2]
     axes = [
         {"name": "Любопытство и открытые петли", "status": "Есть кандидаты" if loops else "Не обнаружены",
          "observation": f"Возможных вопросов/аномалий: {len(loops)}"},
