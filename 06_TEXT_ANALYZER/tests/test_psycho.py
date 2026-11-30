@@ -89,8 +89,8 @@ class PsychoTests(unittest.TestCase):
 
     def test_multiple_markdown_sections_in_one_file_support_later_callbacks(self):
         text = (
-            "# Первая сцена\\n\\nПочему рукопись исчезла? Ключ лежал рядом."
-            "\\n\\n# Вторая сцена\\n\\nРукопись снова оказалась на столе."
+            "# Первая сцена\n\nПочему рукопись исчезла? Ключ лежал рядом."
+            "\n\n# Вторая сцена\n\nРукопись снова оказалась на столе."
         )
         report = analyze_engagement("merged-chapter.md", text, RULES)
         self.assertEqual(report["metrics"]["sections"], 2)
