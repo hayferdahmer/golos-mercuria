@@ -57,9 +57,13 @@ def render_markdown(result: dict) -> str:
                         lines.append("Вопросы автору: " + " / ".join(recommendation["editor_questions"][:3]))
                     if recommendation.get("techniques"):
                         lines.append("Приёмы: " + "; ".join(item["name"] for item in recommendation["techniques"]))
+                    if recommendation.get("cautions"):
+                        lines.append("Ограничения: " + " / ".join(recommendation["cautions"][:2]))
                     if recommendation.get("references"):
                         lines.append("Источники: " + "; ".join(
-                            f"{item['title']} ({item.get('year') or 'б. д.'})" for item in recommendation["references"]
+                            f"[{item['title']} ({item.get('year') or 'б. д.'})]({item['url']})" if item.get("url")
+                            else f"{item['title']} ({item.get('year') or 'б. д.'})"
+                            for item in recommendation["references"]
                         ))
                     lines.append("")
             if scene["open_loops"]:
