@@ -3,52 +3,65 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mercury_t.psycho_rules import analyze_engagement, load_psycho_rules
-
+from mercury_t.psycho_rules import analyze_corpus, analyze_engagement, load_psycho_rules
 
 RULES = {
-    "curiosity_terms": ["почему", "не помнил"],
+    "open_loop_terms": ["почему", "не помнил", "не мог объяснить"],
     "scene_cues": {
         "goal": ["хотел", "решил"],
-        "obstacle": ["но", "мешал"],
-        "choice": ["выбрал", "отказался"],
+        "obstacle": ["отказался", "мешал"],
+        "choice": ["выбрал", "согласился"],
         "change": ["теперь", "после этого"]
     },
-    "stakes_terms": ["риск", "потерял"],
-    "emotion_groups": {
-        "fear": ["страх", "боялся"],
-        "tenderness": ["любил", "тепло"]
-    },
-    "motifs": ["ключ"],
-    "ending_hook_terms": ["дверь открылась"]
+    "stakes_terms": ["риск", "угроза", "потерять"],
+    "emotion_groups": {"страх": ["страх*", "боялся"], "тепло": ["любил", "тепло"]},
+    "motifs": ["ключ", "звонок"],
+    "closure_terms": ["ответил", "нашёл", "выяснилось"],
+    "ending_turn_terms": ["дверь открылась"],
+    "echo_stop_words": ["никита", "человек", "время"]
 }
 
 
-class PsychoAnalyzerTests(unittest.TestCase):
-    def test_detects_multiple_engagement_signals(self):
-        text = (
-            "Он хотел уйти, но страх мешал. Потом он выбрал остаться. "
-            "Теперь риск стал реальным. Почему ключ лежал на столе? "
-            "Он любил этот дом, хотя боялся его. Ключ был холодным. "
-            "В конце дверь открылась."
-        )
-        result = analyze_engagement("sample.md", text, RULES)
-        self.assertEqual(result["metrics"]["words"] > 0, True)
-        self.assertGreaterEqual(len(result["axes"]), 6)
-        self.assertTrue(any("Любопытство" in axis["name"] for axis in result["axes"]))
-        self.assertTrue(any(f["kind"] == "Финальный импульс сцены" for f in result["findings"]))
+class PsychoTests(unittest.TestCase):
+    def test_detects_questions_and_anomalies_without_claiming_effect(self):
+        text = "Он не мог объяснить странный звонок. Почему ключ лежал на столе?"
+        report = analyze_engagement("chapter.md", text, RULES)
+        self.assertEqual(len(report["scenes"][0]["open_loops"]), 2)
+        self.assertNotIn("psychological_impact_score", report)
+        self.assertNotIn("addiction_score", report)
 
-    def test_does_not_claim_psychological_effect(self):
-        result = analyze_engagement("sample.md", "Обычный короткий текст.", RULES)
-        self.assertNotIn("psychological_impact_score", result)
-        self.assertNotIn("addiction_score", result)
-        self.assertEqual(len(result["axes"]), 6)
+    def test_notes_section_is_not_analyzed(self):
+        text = "# Глава\n\nНикита вошёл в комнату.\n\n## Заметки\n\nПочему он не помнил ключ? Звонок звенел."
+        report = analyze_engagement("chapter.md", text, RULES)
+        self.assertEqual(report["metrics"]["sections"], 1)
+        self.assertEqual(report["scenes"][0]["open_loops"], [])
 
-    def test_rules_loader(self):
+    def test_motif_recurrence_and_cross_file_callback_are_candidates(self):
+        documents = [
+            ("chapter-01.md", "# Первая глава\n\nПочему рукопись исчезла? Ключ лежал рядом.\n\nЗвонок повторился."),
+            ("chapter-02.md", "# Вторая глава\n\nРукопись снова оказалась на столе. Звонок прозвучал ночью.")
+        ]
+        report = analyze_corpus(documents, RULES)
+        self.assertTrue(any(item["motif"] == "звонк*" for item in report["cross_file_echoes"]))
+        self.assertTrue(any(item["anchor"] == "рукопись" for item in report["candidate_callbacks"]))
+
+    def test_scene_turn_requires_distributed_markers(self):
+        text = "Он хотел уйти. Ему мешал охранник. Он выбрал остаться. Теперь всё изменилось."
+        report = analyze_engagement("scene.md", text, RULES)
+        finding = next(item for item in report["scenes"][0]["findings"] if item["kind"] == "scene_turn")
+        self.assertEqual(finding["confidence"], "средняя")
+
+    def test_prefix_emotion_term_matches_inflections(self):
+        report = analyze_engagement("scene.md", "Страх охватил его. Тревога не отпускала.", RULES)
+        finding = next(item for item in report["scenes"][0]["findings"] if item["kind"] == "emotional_transition")
+        self.assertNotEqual(finding["evidence"], "Словарь эмоциональных маркеров не сработал")
+
+    def test_rules_loader_and_missing_file_defaults(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "rules.json"
             path.write_text(json.dumps({"motifs": ["луна"]}), encoding="utf-8")
             self.assertEqual(load_psycho_rules(path)["motifs"], ["луна"])
+            self.assertIn("open_loop_terms", load_psycho_rules(Path(tmp) / "missing.json"))
 
 
 if __name__ == "__main__":
