@@ -48,10 +48,10 @@ def analyze_text(path: str, text: str, rules: dict) -> dict:
         matches = phrase_occurrences(view, phrase)
         if matches:
             first = matches[0]
-            line = view.count("\n", 0, first.start()) + 1
+            line = line_number_at(first.start(), line_offsets)
             add("phrase_watchlist", "high", line, phrase,
                 f"Выражение «{phrase}» найдено {len(matches)} раз(а). Это не ошибка: проверьте контекст, голос персонажа и накопление повторов.", len(matches))
-            findings[-1]["locations"] = [view.count("\n", 0, match.start()) + 1 for match in matches]
+            findings[-1]["locations"] = [line_number_at(match.start(), line_offsets) for match in matches]
 
     # One sliding window over the token stream keeps this linear in manuscript size.
     stop = {str(x).casefold().replace("ё", "е") for x in rules.get("stop_words", [])}
