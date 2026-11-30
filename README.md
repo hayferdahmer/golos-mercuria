@@ -20,9 +20,10 @@
 - [Референсы и источники](01_WRITING_RULES/references.md)
 - [Редакторская шкала](01_WRITING_RULES/editorial-scorecard.md)
 - [Рабочий процесс](WORKFLOW.md)
-- [Архитектура анализатора](06_TEXT_ANALYZER/architecture.md)
-- [Workflow анализатора](06_TEXT_ANALYZER/workflow.md)
-- [Mercury T | Psycho — анализ читательской вовлечённости](06_TEXT_ANALYZER/psycho-README.md)
+- [Mercury T — техническая и стилистическая диагностика](06_TEXT_ANALYZER/README.md)
+- [Mercury T | Psycho — читательская вовлечённость](06_TEXT_ANALYZER/psycho-README.md)
+- [Архитектура Mercury T](06_TEXT_ANALYZER/architecture.md)
+- [Архитектура Mercury T | Psycho](06_TEXT_ANALYZER/psycho-architecture.md)
 - [Черновик главы I](02_CHAPTER_01/draft/README.md)
 - [Чистовик главы I](02_CHAPTER_01/clean/README.md)
 
