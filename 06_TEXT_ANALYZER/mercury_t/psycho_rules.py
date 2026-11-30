@@ -246,7 +246,7 @@ def analyze_engagement(path: str, text: str, rules: dict) -> dict:
             })
     candidate_callbacks = []
     for scene_index, scene in enumerate(scenes):
-        later_text = " ".join(later_scene["view"] for later_scene in scenes[scene_index + 1:])
+        later_text = " ".join(later_section["view"] for later_section in sections[scene_index + 1:])
         later_words = {token.norm for token in tokenize(later_text)}
         for loop in scene["open_loops"]:
             for anchor in loop.get("anchors", []):
