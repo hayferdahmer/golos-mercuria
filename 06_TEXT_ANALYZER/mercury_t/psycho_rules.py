@@ -123,7 +123,8 @@ def analyze_engagement(path: str, text: str, rules: dict) -> dict:
     motif_hits = [m for m in motifs if lowered.count(m.casefold()) >= 2]
     content_words = [w.casefold() for w in words if len(w) >= 6]
     counts = Counter(content_words)
-    echo_stop = set(rules.get("echo_stop_words", []))\n    echo_candidates = [w for w, c in counts.most_common(30) if c >= 3 and w not in echo_stop and lowered.find(w) >= 0][:10]
+    echo_stop = set(rules.get("echo_stop_words", []))
+    echo_candidates = [w for w, c in counts.most_common(30) if c >= 3 and w not in echo_stop and lowered.find(w) >= 0][:10]
     if motif_hits or echo_candidates:
         add(
             "Мотивы и потенциал перечитывания", 1,
