@@ -7,7 +7,8 @@
     "missing_mention_is_not_a_contradiction": true,
     "all_automated_conflicts_are_review_candidates": true,
     "unconfirmed_details_must_not_be_promoted_to_canon": true,
-    "never_rewrite_manuscript": true
+    "never_rewrite_manuscript": true,
+    "promise_ledger_requires_author_registration": true
   },
   "entities": [
     {
@@ -101,5 +102,6 @@
       "intended_re_read_effect": "При повторном появлении детали читатель может переосмыслить её прежнюю бытовую нейтральность. Конкретный новый смысл не задан и не должен придумываться анализатором.",
       "author_notes": "Не добавлять дыхание, щелчки, шумы или голос. Никита привык к звонкам."
     }
-  ]
+  ],
+  "promises": []
 }
