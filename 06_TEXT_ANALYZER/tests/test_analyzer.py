@@ -21,7 +21,8 @@ class MercuryTTests(unittest.TestCase):
         self.assertIn("не ошибка", finding["message"])
 
     def test_markdown_code_headings_and_notes_are_not_counted_as_prose(self):
-        source = "# Заголовок\n\nОдин обычный абзац.\n\n\`\`\`python\nprint('слово')\n\`\`\`\n\n## Заметки\n\nЭто служебная заметка."
+        fence = chr(96) * 3
+        source = "# Заголовок\n\nОдин обычный абзац.\n\n" + fence + "python\nprint('слово')\n" + fence + "\n\n## Заметки\n\nЭто служебная заметка."
         report = analyze_text("sample.md", source, RULES)
         self.assertEqual(report["metrics"]["words"], 3)
         self.assertNotIn("служебная", " ".join(item["evidence"] for item in report["findings"]))
