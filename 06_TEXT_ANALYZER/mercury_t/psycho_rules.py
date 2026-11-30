@@ -6,7 +6,7 @@ from collections import defaultdict
 from dataclasses import replace
 from pathlib import Path
 
-from .text_utils import WORD_RE, extract_paragraphs, markdown_sections, phrase_occurrences, prose_view, split_sentences, tokenize
+from .text_utils import WORD_RE, extract_paragraphs, line_number_at, markdown_sections, newline_offsets, phrase_occurrences, prose_view, split_sentences, tokenize
 
 DEFAULT_RULES = {
     "open_loop_terms": ["не мог объяснить", "не сходил*", "не совпадал*", "не должен был", "не до конца", "никто не знал", "что-то было не так", "не мог понять", "не помнил, кто", "не помнил, как", "не помнил, откуда", "не помнил, что", "не помнил, почему", "почему", "зачем", "откуда", "кто это"],
@@ -169,6 +169,7 @@ def _scene_analysis(section: dict, rules: dict, stop: set[str]) -> dict:
     # Motifs are candidates only; recurrence does not prove symbolism.
     motif_records = []
     motif_mentions = []
+    line_offsets = newline_offsets(view)
     for motif in rules.get("motifs", []):
         matches = phrase_occurrences(view, motif)
         if matches:
