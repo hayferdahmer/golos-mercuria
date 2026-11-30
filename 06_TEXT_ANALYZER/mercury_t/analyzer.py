@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 
 from .rules import analyze_corpus, load_rules
+from .story_bible import analyze_story_bible, load_story_bible, render_story_intelligence
 from .text_utils import discover_drafts
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def render_markdown(result: dict) -> str:
@@ -60,6 +61,8 @@ def render_markdown(result: dict) -> str:
         "- Кодовые блоки, заголовки и рабочие заметки исключаются из анализа; исходный Markdown остаётся нетронутым.",
         "- Не существует машинного балла человечности или уникальности в этом модуле.", ""
     ]
+    if result.get("story_intelligence"):
+        lines += ["", render_story_intelligence(result["story_intelligence"])]
     return "\n".join(lines)
 
 
@@ -69,6 +72,7 @@ def main() -> int:
     parser.add_argument("--discover-drafts", action="store_true", help="scan 02_CHAPTER_*/draft recursively")
     parser.add_argument("--root", default=".", help="repository root used by --discover-drafts")
     parser.add_argument("--rules", default="06_TEXT_ANALYZER/config/rules.json")
+    parser.add_argument("--story-bible", default="06_TEXT_ANALYZER/config/story_bible.json", help="author-controlled canon and reader-memory registry")
     parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/mercury-t-report.json")
     parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/mercury-t-report.md")
     args = parser.parse_args()
@@ -94,6 +98,7 @@ def main() -> int:
         "mode": "deterministic_stdlib_no_llm",
         "status": "COMPLETED" if documents else "NEUTRAL",
         **corpus,
+        "story_intelligence": analyze_story_bible(documents, load_story_bible(Path(args.story_bible))),
         "missing_inputs": missing,
         "disclaimer": "Сигналы не являются ошибками по умолчанию. Нет автоматического исправления, оценки человечности или уникальности.",
     }
