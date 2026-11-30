@@ -72,6 +72,12 @@ class PsychoTests(unittest.TestCase):
         report = analyze_engagement("chapter.md", text, RULES)
         self.assertEqual(report["metrics"]["sections"], 1)
 
+    def test_yaml_frontmatter_is_not_a_psycho_scene(self):
+        text = "---\ntitle: metadata\n---\n# Глава\n\nХудожественный текст."
+        report = analyze_engagement("chapter.md", text, RULES)
+        self.assertEqual(report["metrics"]["sections"], 1)
+        self.assertEqual(report["scenes"][0]["title"], "Глава")
+
     def test_rules_loader_and_missing_file_defaults(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "rules.json"
