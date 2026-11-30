@@ -5,6 +5,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from .text_utils import prose_view
+
 
 def load_story_bible(path: Path) -> dict:
     if not path.exists():
@@ -53,7 +55,7 @@ def _matches(text: str, patterns: list[str], limit: int = 20) -> list[dict]:
             found.append({"pattern": pattern, "error": str(exc)})
             continue
         for match in regex.finditer(text):
-            key = (match.start(), match.end(), pattern)
+            key = (match.start(), match.end())
             if key in seen:
                 continue
             seen.add(key)
@@ -106,7 +108,8 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
         aliases = entity.get("aliases", [entity.get("name", "")])
         per_file = []
         for path, text in ordered:
-            mentions = _entity_mentions(text, aliases)
+            view = prose_view(text)
+            mentions = _entity_mentions(view, aliases)
             if not mentions:
                 continue
             conflicts = []
@@ -116,8 +119,8 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
                 except re.error as exc:
                     conflicts.append({"rule_id": rule.get("id"), "error": str(exc)})
                     continue
-                for match in regex.finditer(text):
-                    if _paragraph_contains_alias(text, match.start(), aliases):
+                for match in regex.finditer(view):
+                    if _paragraph_contains_alias(view, match.start(), aliases):
                         item = {
                             "entity_id": entity.get("id"),
                             "entity": entity.get("name"),
@@ -125,7 +128,7 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
                             "description": rule.get("description", "Возможное расхождение с каноном."),
                             "path": path,
                             "line": _line_at(text, match.start()),
-                            "evidence": _excerpt(text, match.start(), match.end()),
+                            "evidence": _excerpt(view, match.start(), match.end()),
                             "status": "REVIEW_CANDIDATE",
                             "message": "Это кандидат на проверку, а не доказанная ошибка. Учитывайте цитату, сон, воспоминание, отрицание, ненадёжную точку зрения и хронологию."
                         }
@@ -154,12 +157,12 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
         appearances = []
         patterns = thread.get("patterns", [])
         for path, text in ordered:
-            hits = _matches(text, patterns)
+            hits = _matches(prose_view(text), patterns)
             if hits:
                 appearances.append({"path": path, "mentions": len(hits), "evidence": hits[:8]})
         resolution_appearances = []
         for path, text in ordered:
-            hits = _matches(text, thread.get("resolution_patterns", []))
+            hits = _matches(prose_view(text), thread.get("resolution_patterns", []))
             if hits:
                 resolution_appearances.append({"path": path, "evidence": hits[:8]})
         thread_reports.append({
@@ -181,8 +184,9 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
     for anchor in bible.get("reader_memory", []):
         appearances = []
         for path, text in ordered:
-            seed_hits = _matches(text, anchor.get("seed_patterns", []))
-            callback_hits = _matches(text, anchor.get("callback_patterns", []))
+            view = prose_view(text)
+            seed_hits = _matches(view, anchor.get("seed_patterns", []))
+            callback_hits = _matches(view, anchor.get("callback_patterns", []))
             if seed_hits or callback_hits:
                 appearances.append({
                     "path": path,
@@ -236,7 +240,7 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
     for event in timeline.get("events", []):
         appearances = []
         for path, text in ordered:
-            hits = _matches(text, event.get("patterns", []))
+            hits = _matches(prose_view(text), event.get("patterns", []))
             if hits:
                 appearances.append({"path": path, "evidence": hits[:8]})
         timeline_events.append({
