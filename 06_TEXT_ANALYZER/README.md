@@ -30,7 +30,15 @@
 
 Mercury T и Mercury T | Psycho не определяют влияние конкретных писателей и не рассчитывают проценты стилистического состава. Их эвристики не должны превращаться в требования сглаживать грубость, фрагментарность, языковую игру или другие намеренные решения. Стилистический профиль сцены оценивает автор/редактор; бот может лишь давать технические и структурные сигналы в пределах своих функций.
 
-## Mercury T | Scene Blueprint\n\nНовый детерминированный модуль проверяет карточки сцен: обязательные драматургические поля, пространственные и чувственные якоря, читательское ожидание, состав на 100%, диапазоны основных референсов и плановую реализацию 50–70%. Он не оценивает прозу и не имитирует читательскую реакцию.\n\n- Руководство: [Scene Blueprint](scene-blueprint-README.md)\n- Реестр: `config/scene_cards.json`\n- Workflow: `.github/workflows/mercury-scene-blueprint.yml`\n\n## Mercury Story Intelligence
+## Mercury T | Scene Blueprint
+
+Новый детерминированный модуль проверяет карточки сцен: обязательные драматургические поля, пространственные и чувственные якоря, читательское ожидание, состав на 100%, диапазоны основных референсов и плановую реализацию 50–70%. Он не оценивает прозу и не имитирует читательскую реакцию.
+
+- Руководство: [Scene Blueprint](scene-blueprint-README.md)
+- Реестр: `config/scene_cards.json`
+- Workflow: `.github/workflows/mercury-scene-blueprint.yml`
+
+## Mercury Story Intelligence
 
 Оба бота используют общий авторский реестр `config/story_bible.json`:
 
@@ -51,7 +59,8 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 - Руководство Psycho: psycho-README.md
 - Архитектура Psycho: psycho-architecture.md
 - Диагностическая карта: psycho-scorecard.md
-- Workflow Psycho: psycho-workflow.md\n- Исследовательская библиотека Mercury Psycho Lab: knowledge/psycho_lab/README.md
+- Workflow Psycho: psycho-workflow.md
+- Исследовательская библиотека Mercury Psycho Lab: knowledge/psycho_lab/README.md
 
 ## Запуск локально
 
