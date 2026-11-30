@@ -195,7 +195,8 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
                 })
         first_location = None
         for appearance in appearances:
-            combined = appearance["seed_hits"] + appearance["callback_hits"]
+            combined = list({(hit["line"], hit["excerpt"]): hit
+                             for hit in appearance["seed_hits"] + appearance["callback_hits"]}.values())
             if combined:
                 first_hit = min(combined, key=lambda item: item["line"])
                 first_location = {"path": appearance["path"], "line": first_hit["line"], "excerpt": first_hit["excerpt"]}
@@ -204,7 +205,11 @@ def analyze_story_bible(documents: list[tuple[str, str]], bible: dict) -> dict:
         if first_location:
             passed_first = False
             for appearance in appearances:
-                combined = sorted(appearance["seed_hits"] + appearance["callback_hits"], key=lambda item: item["line"])
+                combined = sorted(
+                    {(hit["line"], hit["excerpt"]): hit
+                     for hit in appearance["seed_hits"] + appearance["callback_hits"]}.values(),
+                    key=lambda item: item["line"]
+                )
                 for hit in combined:
                     is_first = (not passed_first and appearance["path"] == first_location["path"]
                                 and hit["line"] == first_location["line"]
