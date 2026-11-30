@@ -1,23 +1,65 @@
+import tempfile
 import unittest
-from mercury_t.rules import analyze_text
+from pathlib import Path
 
-RULES = {"phrases":[{"phrase":"тишина звенела"}],"stop_words":[],"thresholds":{"paragraph_start_min":3}}
+from mercury_t.rules import analyze_corpus, analyze_text
+from mercury_t.text_utils import discover_drafts, extract_paragraphs, prose_view, split_sentences
 
-class AnalyzerTests(unittest.TestCase):
-    def test_phrase_watchlist_is_warning_not_error(self):
-        report = analyze_text("sample.md", "Тишина звенела. Он сел.", RULES)
-        self.assertEqual(report["findings"][0]["category"], "phrase_watchlist")
-        self.assertEqual(report["findings"][0]["severity"], "LOW")
+RULES = {
+    "phrases": [{"phrase": "тишина звенела"}],
+    "stop_words": ["который", "никита"],
+    "thresholds": {"paragraph_opening_min": 2, "sentence_opening_min": 3, "local_repeat_min": 3, "local_window_words": 50}
+}
 
-    def test_metrics_and_dialogue(self):
-        report = analyze_text("sample.md", "— Привет.\n\nОн вошёл в комнату.", RULES)
-        self.assertEqual(report["metrics"]["words"], 5)
-        self.assertEqual(report["metrics"]["dialogue_lines"], 1)
 
-    def test_no_fake_humanity_score(self):
+class MercuryTTests(unittest.TestCase):
+    def test_phrase_watchlist_is_located_and_non_blocking(self):
+        report = analyze_text("sample.md", "До этого.\n\nТишина звенела в комнате.", RULES)
+        finding = next(item for item in report["findings"] if item["category"] == "phrase_watchlist")
+        self.assertEqual(finding["line"], 3)
+        self.assertEqual(finding["severity"], "REVIEW")
+        self.assertIn("не ошибка", finding["message"])
+
+    def test_markdown_code_headings_and_notes_are_not_counted_as_prose(self):
+        source = "# Заголовок\n\nОдин обычный абзац.\n\n\`\`\`python\nprint('слово')\n\`\`\`\n\n## Заметки\n\nЭто служебная заметка."
+        report = analyze_text("sample.md", source, RULES)
+        self.assertEqual(report["metrics"]["words"], 3)
+        self.assertNotIn("служебная", " ".join(item["evidence"] for item in report["findings"]))
+
+    def test_abbreviations_do_not_create_false_sentence_boundaries(self):
+        view = prose_view("Он приехал в г. Москву. Затем ушёл.")
+        sentences = split_sentences(view, extract_paragraphs(view))
+        self.assertEqual(len(sentences), 2)
+        self.assertIn("г.", sentences[0].text)
+
+    def test_adjacent_duplicate_sentence_is_flagged(self):
+        report = analyze_text("sample.md", "Он открыл дверь. Он открыл дверь.", RULES)
+        self.assertTrue(any(item["category"] == "adjacent_duplicate_sentence" for item in report["findings"]))
+
+    def test_corpus_finds_exact_sentence_repeated_across_files(self):
+        documents = [
+            ("one.md", "Это очень важное предложение повторяется в обоих файлах."),
+            ("two.md", "Это очень важное предложение повторяется в обоих файлах.")
+        ]
+        report = analyze_corpus(documents, RULES)
+        self.assertEqual(len(report["cross_file_repeated_sentences"]), 1)
+
+    def test_no_fake_humanity_or_uniqueness_score(self):
         report = analyze_text("sample.md", "Обычный текст.", RULES)
         self.assertNotIn("humanity_score", report)
         self.assertNotIn("uniqueness_score", report)
+
+    def test_discover_drafts_excludes_readmes_and_sorts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "02_CHAPTER_02" / "draft").mkdir(parents=True)
+            (root / "02_CHAPTER_01" / "draft").mkdir(parents=True)
+            (root / "02_CHAPTER_01" / "draft" / "README.md").write_text("readme")
+            (root / "02_CHAPTER_01" / "draft" / "part-02.md").write_text("a")
+            (root / "02_CHAPTER_02" / "draft" / "part-01.md").write_text("b")
+            found = discover_drafts(tmp)
+            self.assertEqual([Path(item).name for item in found], ["part-02.md", "part-01.md"])
+
 
 if __name__ == "__main__":
     unittest.main()
