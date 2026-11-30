@@ -86,5 +86,18 @@ class PsychoTests(unittest.TestCase):
             self.assertIn("open_loop_terms", load_psycho_rules(Path(tmp) / "missing.json"))
 
 
+
+    def test_multiple_markdown_sections_in_one_file_support_later_callbacks(self):
+        text = (
+            "# Первая сцена\\n\\nПочему рукопись исчезла? Ключ лежал рядом."
+            "\\n\\n# Вторая сцена\\n\\nРукопись снова оказалась на столе."
+        )
+        report = analyze_engagement("merged-chapter.md", text, RULES)
+        self.assertEqual(report["metrics"]["sections"], 2)
+        self.assertTrue(any(
+            item["anchor"] == "рукопись"
+            for item in report["candidate_callbacks"]
+        ))
+
 if __name__ == "__main__":
     unittest.main()
