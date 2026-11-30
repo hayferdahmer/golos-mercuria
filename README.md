@@ -20,9 +20,9 @@
 - [Референсы и источники](01_WRITING_RULES/references.md)
 - [Редакторская шкала](01_WRITING_RULES/editorial-scorecard.md)
 - [Рабочий процесс](WORKFLOW.md)
-- [Автоматический редакторский анализатор](06_TEXT_ANALYZER/README.md)
 - [Архитектура анализатора](06_TEXT_ANALYZER/architecture.md)
-- [Workflow анализатора](06_TEXT_ANALYZER/workflow.md)\n- [Mercury T — бесплатный автоматический анализатор](06_TEXT_ANALYZER/README.md)
+- [Workflow анализатора](06_TEXT_ANALYZER/workflow.md)
+- [Mercury T | Psycho — анализ читательской вовлечённости](06_TEXT_ANALYZER/psycho-README.md)
 - [Черновик главы I](02_CHAPTER_01/draft/README.md)
 - [Чистовик главы I](02_CHAPTER_01/clean/README.md)
 
