@@ -23,7 +23,7 @@
 - [Mercury T — техническая и стилистическая диагностика](06_TEXT_ANALYZER/README.md)
 - [Mercury T | Psycho — читательская вовлечённость](06_TEXT_ANALYZER/psycho-README.md)
 - [Архитектура Mercury T](06_TEXT_ANALYZER/architecture.md)
-- [Архитектура Mercury T | Psycho](06_TEXT_ANALYZER/psycho-architecture.md)
+- [Архитектура Mercury T | Psycho](06_TEXT_ANALYZER/psycho-architecture.md)\n- [Mercury Psycho Lab — исследовательская библиотека вовлечения](06_TEXT_ANALYZER/knowledge/psycho_lab/README.md)
 - [Mercury Story Intelligence — канон, непрерывность и память читателя](06_TEXT_ANALYZER/story-intelligence.md)
 - [Черновик главы I](02_CHAPTER_01/draft/README.md)
 - [Чистовик главы I](02_CHAPTER_01/clean/README.md)
