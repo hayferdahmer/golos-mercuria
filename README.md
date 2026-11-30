@@ -24,6 +24,7 @@
 - [Mercury T | Psycho — читательская вовлечённость](06_TEXT_ANALYZER/psycho-README.md)
 - [Архитектура Mercury T](06_TEXT_ANALYZER/architecture.md)
 - [Архитектура Mercury T | Psycho](06_TEXT_ANALYZER/psycho-architecture.md)
+- [Mercury Story Intelligence — канон, непрерывность и память читателя](06_TEXT_ANALYZER/story-intelligence.md)
 - [Черновик главы I](02_CHAPTER_01/draft/README.md)
 - [Чистовик главы I](02_CHAPTER_01/clean/README.md)
 
