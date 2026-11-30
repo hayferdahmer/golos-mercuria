@@ -56,6 +56,12 @@ class PsychoTests(unittest.TestCase):
         finding = next(item for item in report["scenes"][0]["findings"] if item["kind"] == "emotional_transition")
         self.assertNotEqual(finding["evidence"], "Словарь эмоциональных маркеров не сработал")
 
+    def test_heading_inside_fenced_code_does_not_split_scene(self):
+        fence = chr(96) * 3
+        text = "# Глава\n\nТекст до блока.\n\n" + fence + "markdown\n## Поддельная сцена\n" + fence + "\n\nТекст после блока."
+        report = analyze_engagement("chapter.md", text, RULES)
+        self.assertEqual(report["metrics"]["sections"], 1)
+
     def test_rules_loader_and_missing_file_defaults(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "rules.json"
