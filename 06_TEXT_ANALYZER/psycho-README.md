@@ -51,6 +51,12 @@ Psycho использует общий `config/story_bible.json`. Для каж�
 Подробности: psycho-architecture.md, psycho-scorecard.md, psycho-workflow.md.
 
 
+## Mercury T 2.0 Foundation
+
+Psycho 1.3.0 добавляет эвристический анализ сочетаний механизмов в сцене. В общий отчёт также включён Promise Ledger, который читает только зарегистрированные автором обещания, и Reader Feedback, который сопоставляет агрегированные ответы тестовых читателей с сигналами по ключу сцены.
+
+Для загрузки отзывов передайте аргумент --reader-feedback с путём к JSON. Контракт и правила приватности описаны в reader-feedback.md. Без данных статус остаётся NO_DATA.
+
 ## Mercury Psycho Lab — исследовательская библиотека
 
 Полная библиотека расположена в `knowledge/psycho_lab/`:
