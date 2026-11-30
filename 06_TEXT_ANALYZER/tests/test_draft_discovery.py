@@ -19,17 +19,16 @@ class DraftDiscoveryTests(unittest.TestCase):
                 "История изменений Git сохраняет предыдущую редакцию.",
                 encoding="utf-8",
             )
-            self.assertEqual(
-                discover_drafts(tmp),
-                ["02_CHAPTER_01/draft/part-01.md"],
-            )
+            found = [Path(path).relative_to(tmp).as_posix() for path in discover_drafts(tmp)]
+            self.assertEqual(found, ["02_CHAPTER_01/draft/part-01.md"])
 
     def test_short_real_scene_is_not_filtered_by_length(self):
         with tempfile.TemporaryDirectory() as tmp:
             draft = Path(tmp) / "02_CHAPTER_01" / "draft"
             draft.mkdir(parents=True)
             (draft / "scene.md").write_text("Он вошёл. Сел. Подождал. Потом ушёл.", encoding="utf-8")
-            self.assertEqual(discover_drafts(tmp), ["02_CHAPTER_01/draft/scene.md"])
+            found = [Path(path).relative_to(tmp).as_posix() for path in discover_drafts(tmp)]
+            self.assertEqual(found, ["02_CHAPTER_01/draft/scene.md"])
 
 
 if __name__ == "__main__":
