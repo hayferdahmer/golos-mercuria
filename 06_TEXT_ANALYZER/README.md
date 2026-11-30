@@ -24,6 +24,20 @@
 - Reader Feedback: схема обезличенных отзывов и агрегатор сопоставления с сигналами; реальные данные пока не включены.
 - Общая архитектура: [MERCURY_T_MASTER_ARCHITECTURE.md](MERCURY_T_MASTER_ARCHITECTURE.md).
 
+## Стилистический состав и границы автоматического анализа
+
+Обязательная художественная модель: [Стилистический состав романа](../01_WRITING_RULES/style-composition.md). Она задаёт отдельный профиль каждой сцены на 100% и плановую интенсивность реализации 50–70%.
+
+Mercury T и Mercury T | Psycho не определяют влияние конкретных писателей и не рассчитывают проценты стилистического состава. Их эвристики не должны превращаться в требования сглаживать грубость, фрагментарность, языковую игру или другие намеренные решения. Стилистический профиль сцены оценивает автор/редактор; бот может лишь давать технические и структурные сигналы в пределах своих функций.
+
+## Mercury T | Scene Blueprint
+
+Новый детерминированный модуль проверяет карточки сцен: обязательные драматургические поля, пространственные и чувственные якоря, читательское ожидание, состав на 100%, диапазоны основных референсов и плановую реализацию 50–70%. Он не оценивает прозу и не имитирует читательскую реакцию.
+
+- Руководство: [Scene Blueprint](scene-blueprint-README.md)
+- Реестр: `config/scene_cards.json`
+- Workflow: `.github/workflows/mercury-scene-blueprint.yml`
+
 ## Mercury Story Intelligence
 
 Оба бота используют общий авторский реестр `config/story_bible.json`:
@@ -45,7 +59,8 @@
 - Руководство Psycho: psycho-README.md
 - Архитектура Psycho: psycho-architecture.md
 - Диагностическая карта: psycho-scorecard.md
-- Workflow Psycho: psycho-workflow.md\n- Исследовательская библиотека Mercury Psycho Lab: knowledge/psycho_lab/README.md
+- Workflow Psycho: psycho-workflow.md
+- Исследовательская библиотека Mercury Psycho Lab: knowledge/psycho_lab/README.md
 
 ## Запуск локально
 
@@ -53,6 +68,7 @@
 
     PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer --discover-drafts
     PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer --discover-drafts
+    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.scene_blueprint
 
 Можно передать отдельные файлы вместо --discover-drafts. Параметры --rules, --output и --summary позволяют выбрать конфигурацию и пути отчётов.
 
@@ -64,10 +80,11 @@
 
 ## Результаты GitHub Actions
 
-Оба workflow запускаются при изменении Markdown в 02_CHAPTER_*/draft/, изменении анализатора или вручную через Actions → Run workflow.
+Три workflow запускаются при изменении Markdown в 02_CHAPTER_*/draft/, изменении анализатора или вручную через Actions → Run workflow.
 
 - mercury-t-report — JSON и Markdown от Mercury T.
 - mercury-t-psycho-report — JSON и Markdown от Psycho.
+- mercury-scene-blueprint-report — JSON и Markdown от Scene Blueprint.
 - Markdown-отчёты также добавляются в Summary соответствующего запуска.
 - Артефакты хранятся 14 дней.
 
