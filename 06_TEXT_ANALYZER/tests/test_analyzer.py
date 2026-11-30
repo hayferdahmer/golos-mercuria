@@ -27,6 +27,11 @@ class MercuryTTests(unittest.TestCase):
         self.assertEqual(report["metrics"]["words"], 3)
         self.assertNotIn("служебная", " ".join(item["evidence"] for item in report["findings"]))
 
+    def test_yaml_frontmatter_is_not_treated_as_a_scene_or_prose(self):
+        source = "---\ntitle: Secret metadata\n---\n# Глава\n\nХудожественный текст начинается здесь."
+        report = analyze_text("sample.md", source, RULES)
+        self.assertEqual(report["metrics"]["words"], 4)
+
     def test_abbreviations_do_not_create_false_sentence_boundaries(self):
         view = prose_view("Он приехал в г. Москву. Затем ушёл.")
         sentences = split_sentences(view, extract_paragraphs(view))
