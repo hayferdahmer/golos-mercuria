@@ -42,7 +42,7 @@ class PsychoTests(unittest.TestCase):
             ("chapter-02.md", "# Вторая глава\n\nРукопись снова оказалась на столе. Звонок прозвучал ночью.")
         ]
         report = analyze_corpus(documents, RULES)
-        self.assertTrue(any(item["motif"] == "звонк*" for item in report["cross_file_echoes"]))
+        self.assertTrue(any(item["motif"] == "звонок" for item in report["cross_file_echoes"]))
         self.assertTrue(any(item["anchor"] == "рукопись" for item in report["candidate_callbacks"]))
 
     def test_scene_turn_requires_distributed_markers(self):
