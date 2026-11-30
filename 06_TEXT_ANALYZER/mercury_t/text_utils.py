@@ -194,8 +194,8 @@ def phrase_pattern(phrase: str) -> re.Pattern[str]:
             pieces.append(re.escape(piece))
     if not pieces:
         return re.compile(r"(?!)")
-    return re.compile(r"(?<![А-Яа-яЁёA-Za-z0-9])" + r"\s+".join(pieces) +
-                      r"(?![А-Яа-яЁёA-Za-z0-9])", re.I)
+    return re.compile(r"(?<![А-Яа-яЁёA-Za-z0-9‑’'-])" + r"\s+".join(pieces) +
+                      r"(?![А-Яа-яЁёA-Za-z0-9‑’'-])", re.I)
 
 
 def phrase_occurrences(view: str, phrase: str) -> list[re.Match[str]]:
