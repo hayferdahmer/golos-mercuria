@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from .text_utils import WORD_RE, extract_paragraphs, line_excerpt, phrase_occurrences, prose_view, split_sentences, tokenize
+from .text_utils import WORD_RE, extract_paragraphs, line_excerpt, line_number_at, newline_offsets, phrase_occurrences, prose_view, split_sentences, tokenize
 
 DEFAULT_RULES = {"phrases": [], "stop_words": [], "thresholds": {"local_window_words": 80, "local_repeat_min": 3, "paragraph_opening_min": 2, "sentence_opening_min": 4}}
 
@@ -40,6 +40,7 @@ def analyze_text(path: str, text: str, rules: dict) -> dict:
         })
 
     # Phrase watchlist: exact phrase boundaries, with every occurrence located.
+    line_offsets = newline_offsets(view)
     for rule in rules.get("phrases", []):
         phrase = rule.get("phrase", "") if isinstance(rule, dict) else str(rule)
         if not phrase.strip():
