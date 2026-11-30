@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .psycho_rules import analyze_corpus, load_psycho_rules
+from .psycho_knowledge import DEFAULT_KNOWLEDGE_DIR, enrich_report_with_knowledge, load_knowledge_bundle
 from .story_bible import analyze_story_bible, load_story_bible, render_story_intelligence
 from .text_utils import discover_drafts
 
@@ -47,6 +48,20 @@ def render_markdown(result: dict) -> str:
                     f"**{finding['kind']}** · строка {finding['line']} · уверенность: {finding['confidence']}",
                     f"> {finding['evidence']}", "", finding["message"], ""
                 ]
+                for recommendation in finding.get("knowledge", []):
+                    lines += [
+                        f"**Psycho Lab · {recommendation['mechanism']}** · уровень источников: {recommendation['evidence_level']}",
+                        recommendation["interpretation"],
+                    ]
+                    if recommendation.get("editor_questions"):
+                        lines.append("Вопросы автору: " + " / ".join(recommendation["editor_questions"][:3]))
+                    if recommendation.get("techniques"):
+                        lines.append("Приёмы: " + "; ".join(item["name"] for item in recommendation["techniques"]))
+                    if recommendation.get("references"):
+                        lines.append("Источники: " + "; ".join(
+                            f"{item['title']} ({item.get('year') or 'б. д.'})" for item in recommendation["references"]
+                        ))
+                    lines.append("")
             if scene["open_loops"]:
                 lines.append("**Возможные открытые петли:**")
                 for loop in scene["open_loops"]:
@@ -68,6 +83,12 @@ def render_markdown(result: dict) -> str:
             lines.append(f"- **{callback['anchor']}**: {callback['opened_in']} → {callback['returned_in']}. {callback['message']}")
         lines.append("")
     lines += [
+        "## Mercury Psycho Lab", "",
+        f"- Механизмов в библиотеке: {result.get('knowledge_base', {}).get('mechanisms', 0)}",
+        f"- Литературных техник: {result.get('knowledge_base', {}).get('techniques', 0)}",
+        f"- Научных и теоретических источников: {result.get('knowledge_base', {}).get('references', 0)}",
+        f"- Концепций НЛП/риторики для критического разбора: {result.get('knowledge_base', {}).get('nlp_concepts', 0)}",
+        "- Карточки в анализе — контекстные редакторские ориентиры, а не рекомендации по гарантированному воздействию.", "",
         "## Читательская проверка", "",
         "Автоматический отчёт не заменяет тестовых читателей. Для проверки конкретного фрагмента фиксируйте: где читатель захотел продолжить; где захотел остановиться; какой вопрос запомнил; какую деталь вспомнил спустя время; захотел ли перечитать и почему.", "",
         "## Ограничения", ""
@@ -91,6 +112,7 @@ def main() -> int:
     parser.add_argument("--root", default=".")
     parser.add_argument("--rules", default="06_TEXT_ANALYZER/config/psycho_rules.json")
     parser.add_argument("--story-bible", default="06_TEXT_ANALYZER/config/story_bible.json", help="author-controlled canon and reader-memory registry")
+    parser.add_argument("--knowledge-dir", default=str(DEFAULT_KNOWLEDGE_DIR), help="Mercury Psycho Lab knowledge directory")
     parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/psycho-report.json")
     parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/psycho-report.md")
     args = parser.parse_args()
@@ -106,11 +128,23 @@ def main() -> int:
         else:
             missing.append(raw)
     corpus = analyze_corpus(documents, rules)
+    knowledge = load_knowledge_bundle(Path(args.knowledge_dir))
+    for file_report in corpus["files"]:
+        enrich_report_with_knowledge(file_report, knowledge)
     result = {
         "schema_version": "1.0", "analyzer": "Mercury T | Psycho", "version": VERSION,
         "mode": "deterministic_structural_heuristics_no_llm",
         "status": "COMPLETED" if documents else "NEUTRAL",
         **corpus,
+        "knowledge_base": {
+            "name": "Mercury Psycho Lab", "version": "1.0",
+            "mechanisms": len(knowledge["mechanism_index"]),
+            "techniques": len(knowledge["technique_index"]),
+            "references": len(knowledge["reference_index"]),
+            "nlp_concepts": len(knowledge["nlp"]["concepts"]),
+            "evidence_levels": len(knowledge["evidence_levels"]["levels"]),
+            "disclaimer": "Редакторские ориентиры, не измерение читательского эффекта."
+        },
         "story_intelligence": analyze_story_bible(documents, load_story_bible(Path(args.story_bible))),
         "missing_inputs": missing,
         "limitations": [
