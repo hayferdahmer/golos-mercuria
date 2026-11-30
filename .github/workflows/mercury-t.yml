@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mercury-t-\${{ github.ref }}
+  group: mercury-t-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
