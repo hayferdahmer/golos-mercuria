@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "references": [
+    {
+      "id": "green_appel_2024",
+      "title": "Narrative transportation: How stories shape how we see ourselves and the world",
+      "authors": [
+        "Melanie C. Green",
+        "Markus Appel"
+      ],
+      "year": 2024,
+      "venue": "Advances in Experimental Social Psychology, 70, 1–82",
+      "doi": "10.1016/bs.aesp.2024.03.002",
+      "url": "https://doi.org/10.1016/bs.aesp.2024.03.002",
+      "evidence_level": "C",
+      "topics": [
+        "narrative_transportation",
+        "immersion",
+        "cognitive_engagement",
+        "emotion"
+      ],
+      "note": "Обзорная глава о погружении в повествование, его предпосылках, индивидуальных различиях и последствиях. Не является рецептом для гарантированного удержания."
+    },
+    {
+      "id": "bermejo_berros_2022",
+      "title": "Inducing narrative tension in the viewer through suspense, surprise, and curiosity",
+      "authors": [
+        "Jesús Bermejo-Berros",
+        "Jaime Lopez-Diez",
+        "Miguel Angel Gil Martínez"
+      ],
+      "year": 2022,
+      "venue": "Poetics, 93, 101664",
+      "doi": "10.1016/j.poetic.2022.101664",
+      "url": "https://doi.org/10.1016/j.poetic.2022.101664",
+      "evidence_level": "B",
+      "topics": [
+        "suspense",
+        "surprise",
+        "curiosity",
+        "rereading"
+      ],
+      "note": "Эмпирическое исследование четырёх вариантов аудиовизуального повествования. При переносе выводов на прозу требуется осторожность."
+    },
+    {
+      "id": "sturt_2012_nlp",
+      "title": "Neurolinguistic programming: a systematic review of the effects on health outcomes",
+      "authors": [
+        "Jackie Sturt",
+        "Saima Ali",
+        "Wendy Robertson",
+        "David Metcalfe",
+        "Amy Grove",
+        "Claire Bourne",
+        "Chris Bridle"
+      ],
+      "year": 2012,
+      "venue": "British Journal of General Practice, 62(604), e757–e764",
+      "doi": "10.3399/bjgp12X658287",
+      "pmid": "23211179",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3481516/",
+      "evidence_level": "A",
+      "topics": [
+        "nlp_critical_review",
+        "evidence_quality"
+      ],
+      "note": "Обзор десяти экспериментальных исследований медицинских исходов; авторы сообщают о малом объёме и низком/неопределённом качестве доказательств. Это не прямое исследование художественного чтения."
+    },
+    {
+      "id": "green_brock_2000",
+      "title": "The role of transportation in the persuasiveness of public narratives",
+      "authors": [
+        "Melanie C. Green",
+        "Timothy C. Brock"
+      ],
+      "year": 2000,
+      "venue": "Journal of Personality and Social Psychology, 79(5), 701–721",
+      "doi": "10.1037/0022-3514.79.5.701",
+      "url": "https://doi.org/10.1037/0022-3514.79.5.701",
+      "evidence_level": "B",
+      "topics": [
+        "narrative_transportation",
+        "persuasion"
+      ],
+      "note": "Классическая эмпирическая работа о транспортировке в повествование и убеждающем воздействии; не трактовать как инструкцию по скрытому убеждению."
+    },
+    {
+      "id": "oatley_djikic_2018",
+      "title": "Psychology of Narrative Art",
+      "authors": [
+        "Keith Oatley",
+        "Maja Djikic"
+      ],
+      "year": 2018,
+      "venue": "Review of General Psychology, 22(2)",
+      "doi": "10.1037/gpr0000113",
+      "url": "https://doi.org/10.1037/gpr0000113",
+      "evidence_level": "C",
+      "topics": [
+        "empathy",
+        "character",
+        "indirect_communication"
+      ],
+      "note": "Теоретический обзор психологических аспектов повествовательного искусства, эмоций, персонажа и косвенной коммуникации."
+    },
+    {
+      "id": "green_2021",
+      "title": "Transportation into Narrative Worlds",
+      "authors": [
+        "Melanie C. Green"
+      ],
+      "year": 2021,
+      "venue": "Entertainment-Education Behind the Scenes, pp. 87–101",
+      "doi": "10.1007/978-3-030-63614-2_6",
+      "url": "https://doi.org/10.1007/978-3-030-63614-2_6",
+      "evidence_level": "C",
+      "topics": [
+        "narrative_transportation",
+        "emotion",
+        "mental_imagery"
+      ],
+      "note": "Открытая обзорная глава о когнитивных, эмоциональных и образных компонентах погружения."
+    },
+    {
+      "id": "van_laer_2014",
+      "title": "The Extended Transportation-Imagery Model: A Meta-Analysis of the Antecedents and Consequences of Consumers' Narrative Transportation",
+      "authors": [
+        "Tom van Laer",
+        "Ko de Ruyter",
+        "Luca M. Visconti",
+        "Martin Wetzels"
+      ],
+      "year": 2014,
+      "venue": "Journal of Consumer Research, 40(5)",
+      "doi": "10.1086/673383",
+      "url": "https://doi.org/10.1086/673383",
+      "evidence_level": "A",
+      "topics": [
+        "narrative_transportation",
+        "imagery"
+      ],
+      "note": "Метааналитическая модель нарративной транспортировки преимущественно в потребительских/убеждающих контекстах; перенос на художественную прозу должен быть оговорён."
+    }
+  ]
+}
