@@ -68,6 +68,7 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 
     PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer --discover-drafts
     PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer --discover-drafts
+    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.scene_blueprint
 
 Можно передать отдельные файлы вместо --discover-drafts. Параметры --rules, --output и --summary позволяют выбрать конфигурацию и пути отчётов.
 
@@ -79,10 +80,11 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 
 ## Результаты GitHub Actions
 
-Оба workflow запускаются при изменении Markdown в 02_CHAPTER_*/draft/, изменении анализатора или вручную через Actions → Run workflow.
+Три workflow запускаются при изменении Markdown в 02_CHAPTER_*/draft/, изменении анализатора или вручную через Actions → Run workflow.
 
 - mercury-t-report — JSON и Markdown от Mercury T.
 - mercury-t-psycho-report — JSON и Markdown от Psycho.
+- mercury-scene-blueprint-report — JSON и Markdown от Scene Blueprint.
 - Markdown-отчёты также добавляются в Summary соответствующего запуска.
 - Артефакты хранятся 14 дней.
 
