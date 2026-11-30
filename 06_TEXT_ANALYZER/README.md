@@ -36,7 +36,7 @@
 - Руководство Psycho: psycho-README.md
 - Архитектура Psycho: psycho-architecture.md
 - Диагностическая карта: psycho-scorecard.md
-- Workflow Psycho: psycho-workflow.md
+- Workflow Psycho: psycho-workflow.md\n- Исследовательская библиотека Mercury Psycho Lab: knowledge/psycho_lab/README.md
 
 ## Запуск локально
 
