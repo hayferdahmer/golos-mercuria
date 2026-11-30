@@ -8,7 +8,7 @@ from .rules import analyze_corpus, load_rules
 from .story_bible import analyze_story_bible, load_story_bible, render_story_intelligence
 from .text_utils import discover_drafts
 
-VERSION = "1.1.0"
+VERSION = "2.0.0"
 
 
 def render_markdown(result: dict) -> str:
