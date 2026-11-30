@@ -67,7 +67,7 @@ class StoryBibleTests(unittest.TestCase):
     def test_markdown_renderer_mentions_limitations(self):
         report = analyze_story_bible([], BIBLE)
         rendered = render_story_intelligence(report)
-        self.assertIn("Кандидаты на противоречие", rendered)
+        self.assertIn("Кандидатов на противоречие", rendered)
         self.assertIn("не доказывает", rendered)
 
     def test_missing_registry_loads_safe_empty_defaults(self):
