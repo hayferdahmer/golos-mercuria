@@ -1,0 +1,74 @@
+name: Mercury T | Psycho — reader engagement diagnostics
+
+on:
+  push:
+    paths:
+      - "02_CHAPTER_*/draft/**/*.md"
+      - "02_CHAPTER_*/draft/*.md"
+      - "06_TEXT_ANALYZER/**"
+      - ".github/workflows/mercury-t-psycho.yml"
+  pull_request:
+    paths:
+      - "02_CHAPTER_*/draft/**/*.md"
+      - "02_CHAPTER_*/draft/*.md"
+      - "06_TEXT_ANALYZER/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mercury-t-psycho-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  psycho:
+    name: Mercury T | Psycho review
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Psycho unit tests
+        working-directory: 06_TEXT_ANALYZER
+        run: python -m unittest discover -s tests -p "test_psycho.py" -v
+
+      - name: Find draft Markdown files
+        shell: bash
+        run: |
+          mapfile -t files < <(find 02_CHAPTER_* -type f \( -path "*/draft/*.md" -o -path "*/draft/**/*.md" \) 2>/dev/null | sort)
+          printf '%s\n' "${files[@]}" > /tmp/mercury-psycho-files.txt
+
+      - name: Analyze reader engagement
+        run: |
+          mapfile -t files < /tmp/mercury-psycho-files.txt
+          if [ "${#files[@]}" -eq 0 ] || [ -z "${files[0]}" ]; then
+            PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer
+          else
+            PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer --rules 06_TEXT_ANALYZER/config/psycho_rules.json "${files[@]}"
+          fi
+
+      - name: Publish report to workflow summary
+        if: always()
+        run: |
+          if [ -f 06_TEXT_ANALYZER/psycho-report.md ]; then
+            cat 06_TEXT_ANALYZER/psycho-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Mercury T | Psycho report was not generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mercury-t-psycho-report
+          path: |
+            06_TEXT_ANALYZER/psycho-report.json
+            06_TEXT_ANALYZER/psycho-report.md
+          if-no-files-found: ignore
+          retention-days: 14
