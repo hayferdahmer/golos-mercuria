@@ -4,93 +4,122 @@ import argparse
 import json
 from pathlib import Path
 
-from .psycho_rules import analyze_engagement, load_psycho_rules
+from .psycho_rules import analyze_corpus, load_psycho_rules
+from .text_utils import discover_drafts
+
+VERSION = "1.0.0"
 
 
 def render_markdown(result: dict) -> str:
     lines = [
-        "# Mercury T | Psycho — отчёт вовлечённости",
-        "",
-        f"**Режим:** {result['mode']}",
-        f"**Статус:** {result['status']}",
-        "",
-        "> Отчёт выявляет текстовые признаки потенциальной вовлечённости. Он не измеряет подсознательное воздействие и не предсказывает реакцию реального читателя.",
-        "> Все замечания — гипотезы для авторской проверки. Бот не переписывает текст и не требует добавлять приёмы механически.",
-        "",
+        "# Mercury T | Psycho — карта читательской вовлечённости", "",
+        f"**Версия:** {result['version']}  ",
+        f"**Режим:** {result['mode']}  ",
+        f"**Статус:** {result['status']}", "",
+        "> Это диагностика потенциальных литературных механизмов, а не измерение подсознательного воздействия или прогноз дочитывания.",
+        "> Бот не пишет текст за автора, не требует клиффхэнгеров и не меняет исходные файлы. Все выводы — гипотезы для проверки чтением.", "",
+        "## Сводка корпуса", "",
+        f"- Файлов: {result['corpus_metrics']['files']}",
+        f"- Слов: {result['corpus_metrics']['words']}",
+        f"- Структурных разделов: {result['corpus_metrics']['sections']}",
+        f"- Сквозных мотивов-кандидатов: {len(result['cross_file_echoes'])}",
+        f"- Кандидатов отложенных возвратов: {len(result['candidate_callbacks'])}", ""
     ]
-    if not result["files"]:
-        lines.append("Анализируемые Markdown-файлы не найдены.")
     for item in result["files"]:
+        metrics = item["metrics"]
         lines += [
-            f"## {item['path']}",
-            "",
-            f"**Объём:** {item['metrics']['words']} слов · {item['metrics']['paragraphs']} абзацев · {item['metrics']['sentences']} предложений",
-            "",
-            "### Карта вовлечения",
-            "",
-            "| Направление | Статус | Наблюдение |",
-            "|---|---|---|",
+            f"## {item['path']}", "",
+            f"**Объём:** {metrics['words']} слов · {metrics['paragraphs']} абзацев · {metrics['sentences']} предложений · {metrics['sections']} структурных разделов", "",
+            "### Карта вовлечения", "", "| Направление | Статус | Наблюдение |", "|---|---|---|"
         ]
         for axis in item["axes"]:
-            lines.append(f"| {axis['name']} | **{axis['status']}** | {axis['summary']} |")
-        lines += ["", "### Диагностические сигналы", ""]
-        if not item["findings"]:
-            lines.append("По текущим правилам выраженных сигналов не найдено. Это не доказывает ни наличие, ни отсутствие сильного читательского эффекта.")
-        for finding in item["findings"]:
+            lines.append(f"| {axis['name']} | **{axis['status']}** | {axis['observation']} |")
+        lines += ["", "### Анализ разделов", ""]
+        for scene in item["scenes"]:
+            scene_metrics = scene["metrics"]
             lines += [
-                f"#### {finding['kind']} · строка {finding['line']} · {finding['confidence']}",
-                f"> {finding['evidence']}",
-                "",
-                finding["message"],
-                "",
+                f"#### {scene['title']} · строка {scene['start_line']}",
+                f"{scene_metrics['words']} слов · {scene_metrics['paragraphs']} абзацев · {scene_metrics['sentences']} предложений · средняя длина {scene_metrics['mean_sentence_words']} слова", ""
             ]
-        lines += [
-            "### Вопросы редактору",
-            "",
-            "- Возникает ли у читателя конкретный вопрос, на который хочется получить ответ?",
-            "- Меняется ли положение героя или наше понимание происходящего к концу сцены?",
-            "- Есть ли у сцены эмоциональная цена, а не только информация?",
-            "- Получает ли читатель хотя бы одну частичную награду до следующей интриги?",
-            "- Есть ли детали, смысл которых может измениться при перечитывании?",
-            "",
-        ]
+            for finding in scene["findings"]:
+                lines += [
+                    f"**{finding['kind']}** · строка {finding['line']} · уверенность: {finding['confidence']}",
+                    f"> {finding['evidence']}", "", finding["message"], ""
+                ]
+            if scene["open_loops"]:
+                lines.append("**Возможные открытые петли:**")
+                for loop in scene["open_loops"]:
+                    lines.append(f"- Строка {loop['line']}: {loop['text']}")
+                lines.append("")
+        if item["corpus_findings"]:
+            lines += ["### Сквозные мотивы-кандидаты внутри файла", ""]
+            for finding in item["corpus_findings"]:
+                lines.append(f"- **{finding['evidence']}** — {finding['message']}")
+            lines.append("")
+    if result["cross_file_echoes"]:
+        lines += ["## Возвращающиеся детали между файлами", ""]
+        for echo in result["cross_file_echoes"]:
+            lines.append(f"- **{echo['motif']}** — {', '.join(echo['files'])}. {echo['message']}")
+        lines.append("")
+    if result["candidate_callbacks"]:
+        lines += ["## Возможные отложенные возвраты", ""]
+        for callback in result["candidate_callbacks"]:
+            lines.append(f"- **{callback['anchor']}**: {callback['opened_in']} → {callback['returned_in']}. {callback['message']}")
+        lines.append("")
+    lines += [
+        "## Читательская проверка", "",
+        "Автоматический отчёт не заменяет тестовых читателей. Для проверки конкретного фрагмента фиксируйте: где читатель захотел продолжить; где захотел остановиться; какой вопрос запомнил; какую деталь вспомнил спустя время; захотел ли перечитать и почему.", "",
+        "## Ограничения", ""
+    ]
+    for limitation in result["limitations"]:
+        lines.append(f"- {limitation}")
+    lines += [
+        "- Словари и точные совпадения не распознают сарказм, метафору, подтекст, синонимы и сложные грамматические формы.",
+        "- Структурный раздел Markdown не всегда совпадает с художественной сценой; при отсутствии разделителей анализируется глава/файл целиком.",
+        "- Никаких числовых коэффициентов «зависимости», психологической силы или вероятности дочитывания не рассчитывается.", ""
+    ]
     return "\n".join(lines)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Mercury T | Psycho — deterministic engagement diagnostics")
-    parser.add_argument("paths", nargs="*", help="Markdown files to analyze")
+    parser = argparse.ArgumentParser(description="Mercury T | Psycho — cross-section and cross-chapter engagement diagnostics")
+    parser.add_argument("paths", nargs="*", help="Markdown manuscript files")
+    parser.add_argument("--discover-drafts", action="store_true", help="scan 02_CHAPTER_*/draft recursively")
+    parser.add_argument("--root", default=".")
     parser.add_argument("--rules", default="06_TEXT_ANALYZER/config/psycho_rules.json")
-    parser.add_argument("--output", default="06_TEXT_ANALYZER/psycho-report.json")
-    parser.add_argument("--summary", default="06_TEXT_ANALYZER/psycho-report.md")
+    parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/psycho-report.json")
+    parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/psycho-report.md")
     args = parser.parse_args()
 
+    paths = list(dict.fromkeys(list(args.paths) + (discover_drafts(args.root) if args.discover_drafts else [])))
     rules = load_psycho_rules(Path(args.rules))
-    reports = []
-    for raw in args.paths:
+    documents = []
+    missing = []
+    for raw in paths:
         path = Path(raw)
-        if path.is_file() and path.suffix.lower() == ".md":
-            reports.append(analyze_engagement(path.as_posix(), path.read_text(encoding="utf-8"), rules))
-
+        if path.is_file() and path.suffix.casefold() == ".md":
+            documents.append((path.as_posix(), path.read_text(encoding="utf-8-sig")))
+        else:
+            missing.append(raw)
+    corpus = analyze_corpus(documents, rules)
     result = {
-        "schema_version": "1.0",
-        "analyzer": "Mercury T | Psycho",
-        "version": "0.1.0",
-        "mode": "deterministic_heuristics_no_llm",
-        "status": "COMPLETED" if reports else "NEUTRAL",
-        "files": reports,
+        "schema_version": "1.0", "analyzer": "Mercury T | Psycho", "version": VERSION,
+        "mode": "deterministic_structural_heuristics_no_llm",
+        "status": "COMPLETED" if documents else "NEUTRAL",
+        **corpus,
+        "missing_inputs": missing,
         "limitations": [
-            "Не измеряет подсознательное воздействие, удовольствие, зависимость или вероятность дочитать книгу.",
-            "Не присваивает балл психологической силы и не подменяет читательское тестирование.",
-            "Лексические и структурные признаки требуют проверки в контексте.",
-            "Не изменяет исходные файлы."
-        ]
+            "Не измеряет подсознательное воздействие, удовольствие, зависимость или вероятность дочитать.",
+            "Не подменяет реальных читателей и не распознаёт подтекст с человеческой надёжностью.",
+            "Не изменяет исходные файлы; все предупреждения требуют авторской проверки."
+        ],
     }
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.summary).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    output, summary = Path(args.output), Path(args.summary)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    summary.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     markdown = render_markdown(result)
-    Path(args.summary).write_text(markdown, encoding="utf-8")
+    summary.write_text(markdown, encoding="utf-8")
     print(markdown)
     return 0
 
