@@ -38,6 +38,12 @@ class MercuryTTests(unittest.TestCase):
         self.assertEqual(len(sentences), 2)
         self.assertIn("г.", sentences[0].text)
 
+    def test_common_indefinite_pronoun_refrain_is_not_flagged(self):
+        rules = dict(RULES)
+        rules["stop_words"] = list(RULES["stop_words"]) + ["кто-то"]
+        report = analyze_text("sample.md", "Кто-то пришёл. Кто-то ушёл. Кто-то вернулся.", rules)
+        self.assertFalse(any(item["category"] == "local_word_repetition" for item in report["findings"]))
+
     def test_adjacent_duplicate_sentence_is_flagged(self):
         report = analyze_text("sample.md", "Он открыл дверь. Он открыл дверь.", RULES)
         self.assertTrue(any(item["category"] == "adjacent_duplicate_sentence" for item in report["findings"]))
