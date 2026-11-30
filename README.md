@@ -20,6 +20,7 @@
 - [Референсы и источники](01_WRITING_RULES/references.md)
 - [Редакторская шкала](01_WRITING_RULES/editorial-scorecard.md)
 - [Рабочий процесс](WORKFLOW.md)
+- [Mercury T 2.0 — единая архитектура](06_TEXT_ANALYZER/MERCURY_T_MASTER_ARCHITECTURE.md)
 - [Mercury T — техническая и стилистическая диагностика](06_TEXT_ANALYZER/README.md)
 - [Mercury T | Psycho — читательская вовлечённость](06_TEXT_ANALYZER/psycho-README.md)
 - [Архитектура Mercury T](06_TEXT_ANALYZER/architecture.md)
