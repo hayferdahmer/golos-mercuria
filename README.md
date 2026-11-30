@@ -13,6 +13,7 @@
 - [Канон](00_ARCHITECTURE/canon.md)
 - [Концепция романа](00_ARCHITECTURE/novel-concept.md)
 - [Архитектура главы I](00_ARCHITECTURE/chapter-01-architecture.md)
+- [Стилевая хартия — главный нормативный документ](01_WRITING_RULES/style-charter.md)
 - [Голос и стиль](01_WRITING_RULES/author-voice.md)
 - [Практический метод письма и проверка человечности/уникальности](01_WRITING_RULES/practical-method.md)
 - [Библиотека писательского мастерства](01_WRITING_RULES/craft-library.md)
