@@ -13,7 +13,7 @@ def load_rules(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 def normalize(value: str) -> str:
-    return re.sub(r"\s+", " ", value.casefold()).strip(" .,!?:;—–-«»\\"'")
+    return re.sub(r"\\s+", " ", value.casefold()).strip(" .,!?:;—–-«»" + chr(34) + "'")
 
 def analyze_text(path: str, text: str, rules: dict) -> dict:
     lines = text.splitlines()
