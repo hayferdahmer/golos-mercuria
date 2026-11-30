@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 
 from .psycho_rules import analyze_corpus, load_psycho_rules
+from .story_bible import analyze_story_bible, load_story_bible, render_story_intelligence
 from .text_utils import discover_drafts
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def render_markdown(result: dict) -> str:
@@ -78,6 +79,8 @@ def render_markdown(result: dict) -> str:
         "- Структурный раздел Markdown не всегда совпадает с художественной сценой; при отсутствии разделителей анализируется глава/файл целиком.",
         "- Никаких числовых коэффициентов «зависимости», психологической силы или вероятности дочитывания не рассчитывается.", ""
     ]
+    if result.get("story_intelligence"):
+        lines += ["", render_story_intelligence(result["story_intelligence"])]
     return "\n".join(lines)
 
 
@@ -87,6 +90,7 @@ def main() -> int:
     parser.add_argument("--discover-drafts", action="store_true", help="scan 02_CHAPTER_*/draft recursively")
     parser.add_argument("--root", default=".")
     parser.add_argument("--rules", default="06_TEXT_ANALYZER/config/psycho_rules.json")
+    parser.add_argument("--story-bible", default="06_TEXT_ANALYZER/config/story_bible.json", help="author-controlled canon and reader-memory registry")
     parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/psycho-report.json")
     parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/psycho-report.md")
     args = parser.parse_args()
@@ -107,6 +111,7 @@ def main() -> int:
         "mode": "deterministic_structural_heuristics_no_llm",
         "status": "COMPLETED" if documents else "NEUTRAL",
         **corpus,
+        "story_intelligence": analyze_story_bible(documents, load_story_bible(Path(args.story_bible))),
         "missing_inputs": missing,
         "limitations": [
             "Не измеряет подсознательное воздействие, удовольствие, зависимость или вероятность дочитать.",
