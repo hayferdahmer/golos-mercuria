@@ -1,22 +1,35 @@
 {
   "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "title":"Mercury T Reader Feedback",
-  "description":"Pseudonymous, consent-based structured reactions to a manuscript scene.",
+  "title":"Mercury T Reader Feedback Dataset",
+  "description":"Pseudonymous, consent-based structured reactions to manuscript scenes.",
   "type":"object",
-  "required":["schema_version","scene_key","consent_for_aggregate"],
+  "required":["schema_version","responses"],
   "properties":{
     "schema_version":{"const":"1.0"},
-    "reader_id":{"type":"string","maxLength":80,"description":"Pseudonymous identifier only."},
-    "scene_key":{"type":"string","minLength":1,"maxLength":240},
-    "consent_for_aggregate":{"type":"boolean"},
-    "wanted_to_continue":{"type":["boolean","null"]},
-    "engagement_1_to_5":{"type":["integer","null"],"minimum":1,"maximum":5},
-    "stop_point":{"type":["string","null"],"maxLength":1000},
-    "remembered_questions":{"type":"array","items":{"type":"string","maxLength":500},"maxItems":20},
-    "recalled_details":{"type":"array","items":{"type":"string","maxLength":500},"maxItems":20},
-    "character_connection":{"type":["string","null"],"maxLength":1000},
-    "reread_interest":{"enum":["yes","no","unsure",null]},
-    "notes":{"type":["string","null"],"maxLength":2000}
+    "responses":{
+      "type":"array",
+      "items":{"$ref":"#/$defs/response"}
+    }
+  },
+  "$defs":{
+    "response":{
+      "type":"object",
+      "required":["scene_key","consent_for_aggregate"],
+      "properties":{
+        "reader_id":{"type":"string","maxLength":80,"description":"Pseudonymous identifier only."},
+        "scene_key":{"type":"string","minLength":1,"maxLength":240},
+        "consent_for_aggregate":{"type":"boolean"},
+        "wanted_to_continue":{"type":["boolean","null"]},
+        "engagement_1_to_5":{"type":["integer","null"],"minimum":1,"maximum":5},
+        "stop_point":{"type":["string","null"],"maxLength":1000},
+        "remembered_questions":{"type":"array","items":{"type":"string","maxLength":500},"maxItems":20},
+        "recalled_details":{"type":"array","items":{"type":"string","maxLength":500},"maxItems":20},
+        "character_connection":{"type":["string","null"],"maxLength":1000},
+        "reread_interest":{"enum":["yes","no","unsure",null]},
+        "notes":{"type":["string","null"],"maxLength":2000}
+      },
+      "additionalProperties":false
+    }
   },
   "additionalProperties":false
 }
