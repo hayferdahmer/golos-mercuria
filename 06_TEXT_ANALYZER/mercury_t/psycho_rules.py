@@ -2,193 +2,324 @@ from __future__ import annotations
 
 import json
 import re
-from collections import Counter
+from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
-WORD_RE = re.compile(r"[А-Яа-яЁёA-Za-z0-9]+(?:[-’'][А-Яа-яЁёA-Za-z0-9]+)*")
-SENTENCE_RE = re.compile(r"[^.!?…]+[.!?…]+|[^.!?…]+$")
-PARAGRAPH_RE = re.compile(r"(?m)(?:^\s*\n)+|(?=^\s*#{1,6}\s)")
-QUESTION_RE = re.compile(r"\?")
-QUOTE_LINE_RE = re.compile(r"(?m)^\s*[—–-]\s*\S+")
+from .text_utils import WORD_RE, extract_paragraphs, markdown_sections, phrase_occurrences, prose_view, split_sentences, tokenize
+
+DEFAULT_RULES = {
+    "open_loop_terms": ["не мог объяснить", "не помнил*", "не сходил*", "не совпадал*", "не должен был", "не до конца", "никто не знал", "что-то было не так", "не мог понять", "почему", "зачем", "откуда"],
+    "scene_cues": {
+        "goal": ["хотел*", "решил*", "пытал*", "намеревал*", "собирал*", "искал*", "нужно было"],
+        "obstacle": ["однако", "отказал*", "не позволил", "не смог*", "мешал*", "преградил*", "сорвал*"],
+        "choice": ["выбрал*", "согласил*", "отказал*", "соврал*", "признал*", "сделал выбор"],
+        "change": ["после этого", "с тех пор", "теперь", "впервые", "больше не", "уже не", "обнаружил*", "оказал*", "выяснил*"]
+    },
+    "stakes_terms": ["риск*", "угроз*", "последств*", "заплатить", "необратим*", "не успел*", "ответственност*", "потерять", "потерял*", "предал*", "виноват*", "цена ошибки"],
+    "emotion_groups": {
+        "страх и тревога": ["страх*", "боял*", "тревог*", "ужас*", "испуг*", "паник*"],
+        "гнев и раздражение": ["злил*", "ярост*", "раздраж*", "ненавид*", "гнев*"],
+        "близость и тепло": ["любил*", "нежност*", "тепл*", "забот*", "обнял*", "скучал*"],
+        "стыд и вина": ["стыд*", "вин*", "совест*", "унижен*", "неловк*"],
+        "интерес и удивление": ["интерес*", "любопыт*", "удивил*", "заинтерес*", "непонят*"]
+    },
+    "motifs": ["тишин*", "звонк*", "зеркал*", "ключ*", "двер*", "голос*", "памят*", "имя", "рукопис*", "меркур*"],
+    "closure_terms": ["нашёл*", "нашла", "объяснил*", "ответил*", "оказал*", "выяснил*", "вернул*", "вспомнил*", "узнал*", "наконец", "признал*", "решил*"],
+    "ending_turn_terms": ["в этот момент", "впервые за", "никто не ответил", "на экране появилось", "дверь открылась", "оказал*", "выяснил*", "он решил", "она решила", "он отказался", "она отказалась", "он понял", "она поняла"],
+    "echo_stop_words": ["никита", "человек", "женщина", "мужчина", "время", "который", "которая", "которые", "сказал", "посмотрел", "сейчас", "самый", "самая", "самые", "может", "будто", "словно", "просто", "всегда", "иногда", "снова", "потом", "сразу", "однако", "потому", "когда", "тогда", "ничего", "никогда", "каждый", "другой", "другая", "другие", "этого", "этот", "эта", "эти", "свой", "свои", "себя", "него", "неё", "ними", "было", "были", "есть", "будет", "стал", "стала", "стали", "делать", "говорить", "думать", "знать", "видеть", "мог", "могла", "могли"]
+}
 
 
 def load_psycho_rules(path: Path) -> dict:
     if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+        return DEFAULT_RULES
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Psycho rules must be a JSON object: {path}")
+    merged = dict(DEFAULT_RULES)
+    merged.update(data)
+    return merged
 
 
-def _paragraphs_with_lines(text: str) -> list[tuple[int, str]]:
-    result = []
-    for match in re.finditer(r"(?ms)^.*?(?=\n\s*\n|\Z)", text):
-        value = match.group().strip()
-        if not value or value.startswith("#"):
+def _has_term(text: str, term: str) -> bool:
+    return bool(phrase_occurrences(text, term))
+
+
+def _term_hits(text: str, terms: list[str]) -> list[str]:
+    return [term for term in terms if _has_term(text, term)]
+
+
+def _sections(text: str) -> list[dict]:
+    raw_sections = markdown_sections(text)
+    sections = []
+    for index, (title, start_line, body) in enumerate(raw_sections, 1):
+        if title.strip().casefold() in {"заметки", "авторские заметки", "рабочие заметки", "редакторские заметки"}:
             continue
-        result.append((text.count("\n", 0, match.start()) + 1, value))
-    return result
+        view = prose_view(body)
+        local_paragraphs = extract_paragraphs(view)
+        local_sentences = split_sentences(view, local_paragraphs)
+        if not tokenize(view):
+            continue
+        paragraphs = [replace(p, line=p.line + start_line - 1) for p in local_paragraphs]
+        sentences = [replace(s, line=s.line + start_line - 1) for s in local_sentences]
+        sections.append({"id": index, "title": title, "start_line": start_line,
+                         "view": view, "paragraphs": paragraphs, "sentences": sentences})
+    if not sections and tokenize(prose_view(text)):
+        view = prose_view(text)
+        paragraphs = extract_paragraphs(view)
+        sentences = split_sentences(view, paragraphs)
+        sections = [{"id": 1, "title": "Текст без явного деления на сцены", "start_line": 1,
+                     "view": view, "paragraphs": paragraphs, "sentences": sentences}]
+    return sections
 
 
-def _axis(name: str, count: int, summary: str, minimum: int = 1) -> dict:
-    if count >= minimum:
-        status = "Есть признаки"
-    elif count == 0:
-        status = "Не обнаружено"
+def _scene_analysis(section: dict, rules: dict, stop: set[str]) -> dict:
+    view = section["view"]
+    paragraphs = section["paragraphs"]
+    sentences = section["sentences"]
+    findings = []
+
+    def add(kind: str, line: int, evidence: str, message: str, confidence: str = "низкая", count: int = 1) -> None:
+        findings.append({"kind": kind, "line": line,
+                         "evidence": re.sub(r"\s+", " ", evidence).strip()[:260],
+                         "message": message, "confidence": confidence, "occurrences": count})
+
+    # Open-loop candidates are explicit questions and selected unresolved/anomaly cues.
+    loop_candidates = []
+    for sentence in sentences:
+        sentence_text = sentence.text
+        hits = _term_hits(sentence_text, rules.get("open_loop_terms", []))
+        if "?" in sentence_text or hits:
+            words = [token.norm for token in tokenize(sentence_text)
+                     if len(token.norm) >= 6 and token.norm not in stop]
+            loop_candidates.append({"line": sentence.line, "text": sentence_text[:220], "terms": hits,
+                                    "anchors": list(dict.fromkeys(words))[:5]})
+    if loop_candidates:
+        add("open_loops", loop_candidates[0]["line"], loop_candidates[0]["text"],
+            f"Найдено {len(loop_candidates)} возможных открытых вопроса/аномалии. Проверьте, понимает ли читатель, чего именно он ждёт, и получает ли позже частичный ответ.",
+            "средняя", len(loop_candidates))
     else:
-        status = "Слабый сигнал"
-    return {"name": name, "status": status, "summary": summary, "evidence_count": count}
+        add("open_loops", section["start_line"], "Явные вопросительные или заданные словарём аномальные конструкции не обнаружены",
+            "Любопытство может создаваться действием, образом или противоречием без вопросительного знака. Проверьте, что именно читатель хочет узнать после сцены.")
+
+    # A scene turn is only suggested when cue groups occur in distinct sentences.
+    cue_groups = rules.get("scene_cues", {})
+    cue_sentence_map = {}
+    for group, terms in cue_groups.items():
+        matched = []
+        for sentence_index, sentence in enumerate(sentences):
+            hits = _term_hits(sentence.text, terms)
+            if hits:
+                matched.append({"line": sentence.line, "sentence_index": sentence_index, "hits": hits})
+        cue_sentence_map[group] = matched
+    active_groups = [group for group, hits in cue_sentence_map.items() if hits]
+    distinct_sentences = {item["sentence_index"] for group in cue_sentence_map.values() for item in group}
+    if len(active_groups) >= 3 and len(distinct_sentences) >= 3:
+        evidence = "; ".join(
+            f"{group}: {', '.join(term for item in hits[:2] for term in item['hits'][:2])}"
+            for group, hits in cue_sentence_map.items() if hits
+        )
+        add("scene_turn", section["start_line"], evidence,
+            "Маркеры цели/сопротивления/выбора/изменения распределены по нескольким предложениям. Это ещё не доказывает причинную дугу: проверьте, меняет ли выбор положение героя.",
+            "средняя", len(active_groups))
+    else:
+        add("scene_turn", section["start_line"], f"Группы с маркерами: {', '.join(active_groups) if active_groups else 'нет'}",
+            "Автоматически не подтверждена полная цепочка цели → сопротивления → выбора → изменения. Она может быть показана невербально; проверьте, чего персонаж добивается и что к концу стало иначе.")
+
+    stakes = _term_hits(view, rules.get("stakes_terms", []))
+    if stakes:
+        add("stakes", section["start_line"], ", ".join(stakes[:8]),
+            f"Найдено {len(stakes)} словесных маркеров цены/последствий. Проверьте конкретно: что герой может потерять, кто заплатит и почему это важно сейчас.",
+            "средняя", len(stakes))
+    else:
+        add("stakes", section["start_line"], "Явные маркеры цены/последствий не обнаружены",
+            "Ставки могут быть тихими и личными. Проверьте, есть ли эмоциональная, социальная, профессиональная или моральная цена происходящего.")
+
+    # Emotional change is a transition between paragraph-level affect groups.
+    emotion_groups = rules.get("emotion_groups", {})
+    paragraph_emotions = []
+    for paragraph in paragraphs:
+        groups = [name for name, terms in emotion_groups.items() if _term_hits(paragraph.text, terms)]
+        if groups:
+            paragraph_emotions.append({"line": paragraph.line, "groups": groups})
+    transitions = []
+    for previous, current in zip(paragraph_emotions, paragraph_emotions[1:]):
+        if set(previous["groups"]) != set(current["groups"]):
+            transitions.append((previous, current))
+    if transitions:
+        previous, current = transitions[0]
+        add("emotional_transition", current["line"],
+            f"{', '.join(previous['groups'])} → {', '.join(current['groups'])}",
+            f"Обнаружено {len(transitions)} возможных переходов между эмоциональными полями соседних отмеченных абзацев. Проверьте, проживается ли изменение в действии, а не только обозначается словами.",
+            "средняя", len(transitions))
+    elif paragraph_emotions:
+        add("emotional_transition", paragraph_emotions[0]["line"], ", ".join(paragraph_emotions[0]["groups"]),
+            "Эмоциональные маркеры есть, но алгоритм не нашёл явного перехода между абзацами. Сдержанность или одно устойчивое состояние могут быть намеренными.")
+    else:
+        add("emotional_transition", section["start_line"], "Словарь эмоциональных маркеров не сработал",
+            "Это не означает эмоциональную пустоту: чувства могут выражаться жестом, выбором, ритмом и тем, что персонаж не говорит.")
+
+    # Motifs are candidates only; recurrence does not prove symbolism.
+    motif_records = []
+    motif_mentions = []
+    for motif in rules.get("motifs", []):
+        matches = phrase_occurrences(view, motif)
+        if matches:
+            lines = [view.count("\n", 0, match.start()) + section["start_line"] for match in matches]
+            motif_mentions.append({"motif": motif, "count": len(matches), "lines": lines})
+            if len(matches) >= 2:
+                motif_records.append({"motif": motif, "count": len(matches), "lines": lines})
+    if motif_records:
+        top = motif_records[:8]
+        add("motif_echoes", top[0]["lines"][0],
+            "; ".join(f"{item['motif']} ×{item['count']}" for item in top),
+            "Повторяющиеся детали-кандидаты обнаружены. Повтор станет мотивом только если контекст меняет или наращивает их смысл; не приписывайте символику автоматически.",
+            "средняя", sum(item["count"] for item in top))
+
+    closure_hits = _term_hits(view, rules.get("closure_terms", []))
+    if loop_candidates and not closure_hits:
+        add("promise_payoff_balance", loop_candidates[0]["line"],
+            f"Открытых петель: {len(loop_candidates)}; явных маркеров частичного закрытия: 0",
+            "Проверьте баланс обещаний и вознаграждений: читатель получает хотя бы один локальный ответ, эмоциональный сдвиг или завершённое действие, пока ждёт большой разгадки?")
+    elif closure_hits:
+        add("promise_payoff_balance", section["start_line"], ", ".join(closure_hits[:8]),
+            f"Есть {len(closure_hits)} возможных маркеров раскрытия/завершения. Проверьте, действительно ли они закрывают ранее возникший вопрос, а не просто встречаются в тексте.",
+            "низкая", len(closure_hits))
+
+    # No generic cliffhanger requirement: inspect only explicit cues in the last sentence.
+    if sentences:
+        ending = sentences[-1]
+        end_hits = _term_hits(ending.text, rules.get("ending_turn_terms", []))
+        if "?" in ending.text or end_hits:
+            add("ending_impulse", ending.line, ending.text,
+                "В последнем предложении есть явный вопрос или маркер поворота. Проверьте, хочется ли читателю продолжить именно из-за возникшего смысла, а не из-за искусственного обрыва.",
+                "средняя")
+        else:
+            add("ending_impulse", ending.line, ending.text,
+                "Лексический маркер поворота не найден. Тихий образ, жест, пауза или завершённая эмоция тоже могут удерживать внимание; оцените финальную ноту без требования клиффхэнгера.")
+
+    lengths = [len(WORD_RE.findall(sentence.text)) for sentence in sentences]
+    dialogue_lines = sum(1 for line in view.splitlines() if re.match(r"^\s*[—–-]\s+\S", line))
+    words = tokenize(view)
+    return {
+        "id": section["id"], "title": section["title"], "start_line": section["start_line"],
+        "metrics": {"words": len(words), "paragraphs": len(paragraphs), "sentences": len(sentences),
+                    "dialogue_lines": dialogue_lines,
+                    "mean_sentence_words": round(sum(lengths) / len(lengths), 2) if lengths else 0},
+        "open_loops": loop_candidates,
+        "motifs": motif_records,
+        "motif_mentions": motif_mentions,
+        "closure_markers": closure_hits,
+        "findings": findings,
+    }
 
 
 def analyze_engagement(path: str, text: str, rules: dict) -> dict:
-    words = WORD_RE.findall(text)
-    paragraphs = _paragraphs_with_lines(text)
-    sentences = [s.strip() for s in SENTENCE_RE.findall(text) if WORD_RE.search(s)]
-    findings: list[dict] = []
-
-    def add(kind: str, line: int, evidence: str, message: str, confidence: str = "низкая") -> None:
-        findings.append({
-            "kind": kind,
-            "line": line,
-            "evidence": re.sub(r"\s+", " ", evidence)[:260],
-            "message": message,
-            "confidence": confidence,
-        })
-
-    lowered = text.casefold()
-    question_count = len(QUESTION_RE.findall(text))
-    curiosity_terms = rules.get("curiosity_terms", [])
-    curiosity_hits = [term for term in curiosity_terms if term.casefold() in lowered]
-    question_lines = [i + 1 for i, line in enumerate(text.splitlines()) if "?" in line]
-    if question_count:
-        add(
-            "Вопросы и незакрытые петли",
-            question_lines[0] if question_lines else 1,
-            "Вопросительные конструкции присутствуют в тексте",
-            f"Найдено вопросительных знаков: {question_count}; лексических маркеров любопытства: {len(curiosity_hits)}. Проверьте, создают ли они у читателя конкретный вопрос, а не просто риторическую интонацию."
-        )
-    else:
-        add(
-            "Вопросы и незакрытые петли", 1, "Явных вопросительных знаков нет",
-            "Это не недостаток само по себе. Проверьте, возникает ли любопытство через действие, странную деталь, противоречие или обещание будущего ответа."
-        )
-
-    # Scene movement: lexical cues are deliberately broad and treated as weak evidence.
-    cue_groups = rules.get("scene_cues", {})
-    cue_hits = {}
-    for group, terms in cue_groups.items():
-        hits = [term for term in terms if term.casefold() in lowered]
-        cue_hits[group] = hits
-    movement_count = sum(bool(v) for v in cue_hits.values())
-    if movement_count < 3:
-        add(
-            "Движение сцены", 1, "Автоматические маркеры цели / препятствия / выбора / изменения выражены слабо",
-            "Проверьте сцену по цепочке: чего персонаж хочет сейчас → что мешает → что он делает → что меняется. Маркеры могут быть выражены поступком и не обязаны называться словами."
-        )
-    else:
-        add(
-            "Движение сцены", 1, "Обнаружены маркеры: " + "; ".join(f"{k}: {', '.join(v[:3])}" for k, v in cue_hits.items() if v),
-            "Есть текстовые признаки движения сцены. Проверьте причинную связь: приводит ли препятствие к выбору или последствию, меняющему ситуацию?"
-        )
-
-    # Stakes and cost.
-    stakes_terms = rules.get("stakes_terms", [])
-    stakes_hits = [term for term in stakes_terms if term.casefold() in lowered]
-    if not stakes_hits:
-        add(
-            "Ставки и цена", 1, "Словарь явных маркеров последствий не сработал",
-            "Проверьте, что герой может потерять, кому причинит вред его выбор и почему происходящее важно именно сейчас. Ставки могут быть тихими и личными."
-        )
-    else:
-        add(
-            "Ставки и цена", 1, ", ".join(stakes_hits[:8]),
-            f"Найдены возможные маркеры последствий ({len(stakes_hits)}). Само наличие слов не доказывает, что читатель почувствует цену происходящего."
-        )
-
-    # Emotional range and contrast.
-    emotion = rules.get("emotion_groups", {})
-    emotion_hits = {group: [term for term in terms if term.casefold() in lowered] for group, terms in emotion.items()}
-    active_emotions = [group for group, hits in emotion_hits.items() if hits]
-    if len(active_emotions) < 2:
-        add(
-            "Эмоциональная динамика", 1, "Недостаточно разных эмоциональных маркеров для автоматического сопоставления",
-            "Проверьте, меняется ли эмоциональное состояние персонажа в самой сцене. Не добавляйте эмоции ради отчёта: сдержанность и эмоциональная пустота тоже могут быть намеренными."
-        )
-    else:
-        add(
-            "Эмоциональная динамика", 1, "Эмоциональные группы: " + ", ".join(active_emotions),
-            "В тексте встречаются разные эмоциональные поля. Проверьте, есть ли переход, конфликт чувств или разрыв между внешним поведением и внутренним состоянием."
-        )
-
-    # Motif / rereadability candidates: repeated configured motifs and spaced lexical echoes.
-    motifs = rules.get("motifs", [])
-    motif_hits = [m for m in motifs if lowered.count(m.casefold()) >= 2]
-    content_words = [w.casefold() for w in words if len(w) >= 6]
-    counts = Counter(content_words)
-    echo_stop = set(rules.get("echo_stop_words", []))
-    echo_candidates = [w for w, c in counts.most_common(30) if c >= 3 and w not in echo_stop and lowered.find(w) >= 0][:10]
-    if motif_hits or echo_candidates:
-        add(
-            "Мотивы и потенциал перечитывания", 1,
-            "Повторяющиеся мотивы: " + ", ".join(motif_hits[:8]) + "; лексические эхо-кандидаты: " + ", ".join(echo_candidates[:8]),
-            "Повтор может связывать удалённые эпизоды и менять смысл при перечитывании, но может быть и случайностью. Проверьте, возвращается ли деталь в новом контексте и получает ли дополнительный смысл."
-        )
-    else:
-        add(
-            "Мотивы и потенциал перечитывания", 1, "Устойчивые повторяющиеся мотивы по текущему словарю не обнаружены",
-            "Проверьте, есть ли ранние детали, которые позднее приобретают второй смысл. Это может быть предмет, жест, фраза, документ, образ или противоречие."
-        )
-
-    # Paragraph / sentence rhythm variation.
-    sentence_lengths = [len(WORD_RE.findall(s)) for s in sentences]
-    paragraph_lengths = [len(WORD_RE.findall(p)) for _, p in paragraphs]
-    rhythm_variety = len(set(sentence_lengths)) if sentence_lengths else 0
-    paragraph_variety = len(set(paragraph_lengths)) if paragraph_lengths else 0
-    if len(sentences) >= 6 and rhythm_variety <= 2:
-        add(
-            "Ритм и смена темпа", 1, f"Различных длин предложений: {rhythm_variety}",
-            "Возможна монотонность синтаксического рисунка. Но ровный ритм может быть осознанным голосом или состоянием героя — проверяйте чтением вслух, не статистикой."
-        )
-    else:
-        add(
-            "Ритм и смена темпа", 1, f"Различных длин предложений: {rhythm_variety}; длин абзацев: {paragraph_variety}",
-            "Статистика показывает вариативность формы, но не оценивает музыкальность прозы. Проверьте, совпадает ли темп с напряжением сцены."
-        )
-
-    # Ending hook: inspect only the last non-heading paragraph, with cautious pattern cues.
-    ending = paragraphs[-1] if paragraphs else (1, "")
-    ending_line, ending_text = ending
-    ending_words = WORD_RE.findall(ending_text)
-    hook_patterns = rules.get("ending_hook_terms", [])
-    ending_hits = [term for term in hook_patterns if term.casefold() in ending_text.casefold()]
-    ending_has_question = "?" in ending_text
-    if ending_has_question or ending_hits:
-        add(
-            "Финальный импульс сцены", ending_line, ending_text,
-            "Финал содержит возможный крючок (вопрос или маркер решения / угрозы / открытия). Проверьте, рождает ли он желание продолжить, а не только обрывает сцену."
-        )
-    else:
-        add(
-            "Финальный импульс сцены", ending_line, ending_text,
-            "Явный лексический маркер крючка не найден. Это не приговор: сильный финал может быть образом, поступком, эмоциональным сдвигом или тихим осознанием. Оцените его после короткой паузы."
-        )
-
+    stop = {str(item).casefold().replace("ё", "е") for item in rules.get("echo_stop_words", [])}
+    sections = _sections(text)
+    scenes = [_scene_analysis(section, rules, stop) for section in sections]
+    total_words = sum(scene["metrics"]["words"] for scene in scenes)
+    total_paragraphs = sum(scene["metrics"]["paragraphs"] for scene in scenes)
+    total_sentences = sum(scene["metrics"]["sentences"] for scene in scenes)
+    loops = [loop for scene in scenes for loop in scene["open_loops"]]
+    motif_summary: dict[str, dict] = {}
+    for scene in scenes:
+        for motif in scene["motif_mentions"]:
+            item = motif_summary.setdefault(motif["motif"], {"count": 0, "sections": []})
+            item["count"] += motif["count"]
+            item["sections"].append(scene["title"])
+    corpus_findings = []
+    for motif, item in motif_summary.items():
+        if len(set(item["sections"])) >= 2:
+            corpus_findings.append({
+                "kind": "сквозной мотив-кандидат",
+                "evidence": f"{motif}: {item['count']} упоминаний в {len(set(item['sections']))} разделах",
+                "message": "Проверьте, меняется ли значение детали при возвращении. Частотность сама по себе не доказывает мотив."
+            })
+    candidate_callbacks = []
+    for scene_index, scene in enumerate(scenes):
+        later_text = " ".join(later_scene["view"] for later_scene in scenes[scene_index + 1:])
+        later_words = {token.norm for token in tokenize(later_text)}
+        for loop in scene["open_loops"]:
+            for anchor in loop.get("anchors", []):
+                if len(anchor) >= 7 and anchor not in stop and anchor in later_words:
+                    candidate_callbacks.append({
+                        "anchor": anchor, "opened_in_section": scene["title"],
+                        "returned_in_later_section": True,
+                        "message": "Слово из возможной открытой петли возвращается в более позднем разделе. Проверьте, связан ли возврат с тем же вопросом и получает ли он ответ."
+                    })
+    recurrent_motifs = [motif for motif, item in motif_summary.items()
+                        if item["count"] >= 2 and (len(set(item["sections"])) >= 2 or item["count"] >= 2)]
     axes = [
-        _axis("Любопытство и открытые вопросы", question_count + len(curiosity_hits), f"Вопросительные знаки: {question_count}; маркеры любопытства: {len(curiosity_hits)}"),
-        _axis("Цель, препятствие и изменение", movement_count, f"Групп сценического движения с маркерами: {movement_count}", 3),
-        _axis("Ставки и последствия", len(stakes_hits), f"Найдено маркеров: {len(stakes_hits)}"),
-        _axis("Эмоциональная динамика", len(active_emotions), f"Эмоциональных групп с маркерами: {len(active_emotions)}", 2),
-        _axis("Мотивы и перечитываемость", len(motif_hits) + len(echo_candidates), f"Мотивов: {len(motif_hits)}; эхо-кандидатов: {len(echo_candidates)}"),
-        _axis("Импульс продолжить чтение", int(ending_has_question or bool(ending_hits)), "Есть вопрос или словесный маркер крючка" if ending_has_question or ending_hits else "Автоматический маркер финального крючка не найден"),
+        {"name": "Любопытство и открытые петли", "status": "Есть кандидаты" if loops else "Не обнаружены",
+         "observation": f"Возможных вопросов/аномалий: {len(loops)}"},
+        {"name": "Движение сцен", "status": "Проверить вручную",
+         "observation": f"Структурных разделов для анализа: {len(scenes)}"},
+        {"name": "Ставки и последствия", "status": "Проверить вручную",
+         "observation": "См. сигналы каждой сцены; словесные маркеры не равны реальным ставкам"},
+        {"name": "Эмоциональная динамика", "status": "Проверить вручную",
+         "observation": "Ищутся переходы между эмоциональными полями, а не количество слов об эмоциях"},
+        {"name": "Мотивы и перечитываемость", "status": "Есть кандидаты" if recurrent_motifs else "Не обнаружены",
+         "observation": f"Повторяющихся мотивов-кандидатов: {len(recurrent_motifs)}; сквозных: {len(corpus_findings)}"},
+        {"name": "Отложенные ответы", "status": "Есть кандидаты" if candidate_callbacks else "Проверить вручную",
+         "observation": f"Открытых петель: {len(loops)}; возможных точных возвратов в следующих разделах: {len(candidate_callbacks)}"},
+        {"name": "Импульс продолжить", "status": "Проверить вручную",
+         "observation": "Анализируются последние предложения разделов; клиффхэнгер не является обязательным"},
     ]
-
     return {
         "path": path,
-        "metrics": {
-            "words": len(words),
-            "sentences": len(sentences),
-            "paragraphs": len(paragraphs),
-            "dialogue_lines": len(QUOTE_LINE_RE.findall(text)),
-            "questions": question_count,
-        },
+        "metrics": {"words": total_words, "paragraphs": total_paragraphs,
+                    "sentences": total_sentences, "sections": len(scenes)},
         "axes": axes,
-        "findings": findings,
+        "scenes": scenes,
+        "corpus_findings": corpus_findings,
+        "candidate_callbacks": candidate_callbacks,
+        "limitations": [
+            "Не измеряет подсознательное воздействие, удовольствие, зависимость или вероятность дочитать.",
+            "Не понимает подтекст и не определяет художественную силу; словарные совпадения — только кандидаты.",
+            "Не исправляет исходный текст и не навязывает клиффхэнгеры, конфликт или эмоциональные слова."
+        ],
+    }
+
+
+def analyze_corpus(documents: list[tuple[str, str]], rules: dict) -> dict:
+    """Analyze files and find configured motif echoes across chapters."""
+    reports = [analyze_engagement(path, text, rules) for path, text in documents]
+    global_motifs: dict[str, list[str]] = defaultdict(list)
+    for report in reports:
+        for scene in report["scenes"]:
+            for motif in scene["motif_mentions"]:
+                global_motifs[motif["motif"]].append(report["path"])
+    echoes = []
+    for motif, paths in sorted(global_motifs.items()):
+        unique_paths = list(dict.fromkeys(paths))
+        if len(unique_paths) >= 2:
+            echoes.append({
+                "motif": motif, "files": unique_paths, "mentions_in_analyzed_sections": len(paths),
+                "message": "Деталь возвращается в разных файлах. Проверьте, возникает ли новый смысловой слой и не является ли повтор случайным."
+            })
+    callbacks = [
+        dict(callback, opened_in=report["path"], returned_in="поздний раздел того же файла")
+        for report in reports for callback in report.get("candidate_callbacks", [])
+    ]
+    for index, report in enumerate(reports):
+        for scene in report["scenes"]:
+            for loop in scene["open_loops"]:
+                for anchor in loop.get("anchors", []):
+                    if len(anchor) < 7 or anchor in {"никита", "человек", "женщина", "мужчина", "время", "история"}:
+                        continue
+                    for later_path, later_text in documents[index + 1:]:
+                        later_words = {token.norm for token in tokenize(prose_view(later_text))}
+                        if anchor in later_words:
+                            callbacks.append({
+                                "anchor": anchor, "opened_in": report["path"], "returned_in": later_path,
+                                "message": "Слово из возможной открытой петли встречается в более позднем файле. Проверьте, связан ли возврат с тем же вопросом и получает ли он ответ."
+                            })
+    return {
+        "files": reports, "cross_file_echoes": echoes, "candidate_callbacks": callbacks,
+        "corpus_metrics": {
+            "files": len(reports), "words": sum(report["metrics"]["words"] for report in reports),
+            "sections": sum(report["metrics"]["sections"] for report in reports)
+        }
     }
