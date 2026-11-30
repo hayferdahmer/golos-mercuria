@@ -1,0 +1,74 @@
+name: Mercury T | Scene Blueprint — scene architecture validation
+
+on:
+  push:
+    paths:
+      - "02_CHAPTER_*/draft/**/*.md"
+      - "02_CHAPTER_*/draft/*.md"
+      - "06_TEXT_ANALYZER/config/scene_cards*.json"
+      - "06_TEXT_ANALYZER/mercury_t/scene_blueprint.py"
+      - "06_TEXT_ANALYZER/tests/**"
+      - ".github/workflows/mercury-scene-blueprint.yml"
+  pull_request:
+    paths:
+      - "02_CHAPTER_*/draft/**/*.md"
+      - "02_CHAPTER_*/draft/*.md"
+      - "06_TEXT_ANALYZER/config/scene_cards*.json"
+      - "06_TEXT_ANALYZER/mercury_t/scene_blueprint.py"
+      - "06_TEXT_ANALYZER/tests/**"
+      - ".github/workflows/mercury-scene-blueprint.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mercury-scene-blueprint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate author-controlled scene blueprints
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full analyzer test suite
+        working-directory: 06_TEXT_ANALYZER
+        run: |
+          python -m compileall -q mercury_t tests
+          python -m unittest discover -s tests -v
+
+      - name: Validate scene blueprint registry
+        run: |
+          PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.scene_blueprint \
+            --cards 06_TEXT_ANALYZER/config/scene_cards.json \
+            --output 06_TEXT_ANALYZER/reports/scene-blueprint-report.json \
+            --summary 06_TEXT_ANALYZER/reports/scene-blueprint-report.md
+
+      - name: Publish report
+        if: always()
+        run: |
+          if [ -f 06_TEXT_ANALYZER/reports/scene-blueprint-report.md ]; then
+            cat 06_TEXT_ANALYZER/reports/scene-blueprint-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Scene Blueprint report was not generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mercury-scene-blueprint-report
+          path: |
+            06_TEXT_ANALYZER/reports/scene-blueprint-report.json
+            06_TEXT_ANALYZER/reports/scene-blueprint-report.md
+          if-no-files-found: warn
+          retention-days: 14
