@@ -30,6 +30,16 @@ class PsychoTests(unittest.TestCase):
         self.assertNotIn("psychological_impact_score", report)
         self.assertNotIn("addiction_score", report)
 
+    def test_everyday_dialogue_questions_are_not_open_loops(self):
+        text = "— Никит, ты домой? — С кем? — А чего там опять?"
+        report = analyze_engagement("dialogue.md", text, RULES)
+        self.assertEqual(report["scenes"][0]["open_loops"], [])
+
+    def test_hyphenated_rhetorical_pochemu_to_is_not_an_open_loop(self):
+        text = "Он почему-то вспомнил старую историю."
+        report = analyze_engagement("narration.md", text, RULES)
+        self.assertEqual(report["scenes"][0]["open_loops"], [])
+
     def test_notes_section_is_not_analyzed(self):
         text = "# Глава\n\nНикита вошёл в комнату.\n\n## Заметки\n\nПочему он не помнил ключ? Звонок звенел."
         report = analyze_engagement("chapter.md", text, RULES)
