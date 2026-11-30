@@ -55,11 +55,10 @@ jobs:
         run: |
           mapfile -t files < /tmp/mercury-files.txt
           if [ "${#files[@]}" -eq 0 ] || [ -z "${files[0]}" ]; then
-            python -m mercury_t.analyzer --rules 06_TEXT_ANALYZER/config/rules.json
+            PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer --rules 06_TEXT_ANALYZER/config/rules.json
           else
-            python -m mercury_t.analyzer --rules 06_TEXT_ANALYZER/config/rules.json "${files[@]}"
+            PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer --rules 06_TEXT_ANALYZER/config/rules.json "${files[@]}"
           fi
-        working-directory: 06_TEXT_ANALYZER
 
       - name: Publish report to workflow summary
         if: always()
