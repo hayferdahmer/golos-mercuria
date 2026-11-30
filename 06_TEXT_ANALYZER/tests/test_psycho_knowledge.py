@@ -38,7 +38,7 @@ class PsychoKnowledgeTests(unittest.TestCase):
 
     def test_nlp_concepts_are_explicitly_evidence_labeled(self):
         for concept in self.bundle["nlp"]["concepts"]:
-            self.assertIn(concept["evidence_level"], {"A", "B", "C", "D", "E"})
+            self.assertEqual(concept["evidence_level"], "E")
             self.assertTrue(concept.get("critical_note"))
 
 
