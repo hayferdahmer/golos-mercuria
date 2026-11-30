@@ -22,7 +22,7 @@
 - [Рабочий процесс](WORKFLOW.md)
 - [Автоматический редакторский анализатор](06_TEXT_ANALYZER/README.md)
 - [Архитектура анализатора](06_TEXT_ANALYZER/architecture.md)
-- [Workflow анализатора](06_TEXT_ANALYZER/workflow.md)
+- [Workflow анализатора](06_TEXT_ANALYZER/workflow.md)\n- [Mercury T — бесплатный автоматический анализатор](06_TEXT_ANALYZER/README.md)
 - [Черновик главы I](02_CHAPTER_01/draft/README.md)
 - [Чистовик главы I](02_CHAPTER_01/clean/README.md)
 
