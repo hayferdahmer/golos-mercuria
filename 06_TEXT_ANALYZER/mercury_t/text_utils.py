@@ -6,6 +6,7 @@ to understand semantics, grammar, subtext, or authorial intent.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from bisect import bisect_right
 import re
 
 WORD_RE = re.compile(r"[А-Яа-яЁёA-Za-z0-9]+(?:[-‑’'][А-Яа-яЁёA-Za-z0-9]+)*")
@@ -40,6 +41,14 @@ class Token:
     line: int
     start: int
     end: int
+
+
+def newline_offsets(text: str) -> list[int]:
+    return [match.start() for match in re.finditer("\\n", text)]
+
+
+def line_number_at(offset: int, offsets: list[int]) -> int:
+    return bisect_right(offsets, offset) + 1
 
 
 def _mask_range(chars: list[str], start: int, end: int) -> None:
@@ -127,22 +136,25 @@ def prose_view(text: str, exclude_note_sections: bool = True) -> str:
 
 def extract_paragraphs(view: str) -> list[Paragraph]:
     result: list[Paragraph] = []
+    offsets = newline_offsets(view)
     for match in re.finditer(r"\S(?:.*?\S)?(?=\n\s*\n|\Z)", view, flags=re.S):
         value = match.group().strip()
         if value:
-            result.append(Paragraph(value, view.count("\n", 0, match.start()) + 1, match.start(), match.end()))
+            result.append(Paragraph(value, line_number_at(match.start(), offsets), match.start(), match.end()))
     return result
 
 
 def tokenize(view: str) -> list[Token]:
+    offsets = newline_offsets(view)
     return [Token(m.group(), m.group().casefold().replace("ё", "е"),
-                  view.count("\n", 0, m.start()) + 1, m.start(), m.end())
+                  line_number_at(m.start(), offsets), m.start(), m.end())
             for m in WORD_RE.finditer(view)]
 
 
 def split_sentences(view: str, paragraphs: list[Paragraph] | None = None) -> list[Sentence]:
     """Conservative sentence segmentation with common Russian abbreviations protected."""
     paragraphs = paragraphs if paragraphs is not None else extract_paragraphs(view)
+    offsets = newline_offsets(view)
     result: list[Sentence] = []
     for p_index, paragraph in enumerate(paragraphs):
         s = paragraph.text
@@ -167,7 +179,7 @@ def split_sentences(view: str, paragraphs: list[Paragraph] | None = None) -> lis
                     leading = len(s[start:j]) - len(s[start:j].lstrip())
                     actual_start = paragraph.start + start + leading
                     actual_end = paragraph.start + j
-                    result.append(Sentence(raw, view.count("\n", 0, actual_start) + 1,
+                    result.append(Sentence(raw, line_number_at(actual_start, offsets),
                                            actual_start, actual_end, p_index))
                 start = j
                 i = j
@@ -178,7 +190,7 @@ def split_sentences(view: str, paragraphs: list[Paragraph] | None = None) -> lis
             raw = s[start:].strip()
             leading = len(s[start:]) - len(s[start:].lstrip())
             actual_start = paragraph.start + start + leading
-            result.append(Sentence(raw, view.count("\n", 0, actual_start) + 1,
+            result.append(Sentence(raw, line_number_at(actual_start, offsets),
                                    actual_start, paragraph.end, p_index))
     return result
 
