@@ -3,7 +3,7 @@
 **Версия:** 3.0  
 **Статус:** сводная редакторская архитектура; рабочий документ для авторского согласования  
 **Назначение:** объединить уже написанную первую часть, архитектуру сцен 3–10 и клиническую карту пациента в один план главы.  
-**Связанные документы:** `00_ARCHITECTURE/canon.md`; `00_ARCHITECTURE/chapter-01-architecture.md`; `00_ARCHITECTURE/chapter-01-continuation-scenes-v1.md`; `01_WRITING_RULES/style-charter.md`.  
+**Связанные документы:** `00_ARCHITECTURE/canon.md`; `00_ARCHITECTURE/chapter-01-architecture.md`; `00_ARCHITECTURE/chapter-01-continuation-scenes-v1.md`; `01_WRITING_RULES/style-charter.md`; `01_WRITING_RULES/adult-content-and-physicality.md`.  
 **Граница:** документ не переписывает художественный текст и сам по себе не переводит редакторские гипотезы в канон.
 
 ---
