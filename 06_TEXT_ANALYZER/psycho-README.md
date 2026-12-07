@@ -10,9 +10,13 @@
 
     PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer --discover-drafts
 
-Для отдельного файла:
+Для текущей главы целиком:
 
-    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer 02_CHAPTER_01/draft/part-01.md
+    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer 02_CHAPTER_01/draft/chapter-01-full-draft-v1.md
+
+Для всех активных черновиков:
+
+    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer --discover-drafts
 
 Тесты:
 
