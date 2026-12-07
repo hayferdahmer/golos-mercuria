@@ -3,7 +3,6 @@
 Рабочий репозиторий романа Захарова Ярослава.
 
 ## Текущий статус
-
 - Название: **Голос Меркурия**.
 - Автор: **Захаров Ярослав**.
 - Главный герой: **Никита**, 30 лет, психиатр.
@@ -12,7 +11,6 @@
 - Текущая интеграционная линия: PR #7; до авторского решения ничего не считать слитым.
 
 ## Канон и авторские решения
-
 - [Канон — подтверждённые факты](00_ARCHITECTURE/canon.md)
 - [Авторские решения по итогам интервью](00_ARCHITECTURE/author-interview-decisions-v1.md)
 - [Рабочая разработка Ильи и Романа](00_ARCHITECTURE/character-development.md)
@@ -20,7 +18,6 @@
 - [Концепция романа](00_ARCHITECTURE/novel-concept.md)
 
 ## Архитектура первой главы
-
 - [Краткая архитектура главы I](00_ARCHITECTURE/chapter-01-architecture.md)
 - [Сводный Chapter Blueprint v3.0](00_ARCHITECTURE/chapter-01-blueprint-v3.md)
 - [Подробная архитектура сцен 3–10](00_ARCHITECTURE/chapter-01-continuation-scenes-v1.md)
@@ -29,7 +26,6 @@
 - [Каталог проблем и профилактики](00_ARCHITECTURE/chapter-01-problem-taxonomy-v1.md)
 
 ## Художественные стандарты
-
 - [Стилевая хартия](01_WRITING_RULES/style-charter.md) — основной нормативный документ.
 - [Стилистический состав романа](01_WRITING_RULES/style-composition.md) — диапазоны референсов, 100% состава и 50–70% интенсивности.
 - [Архитектура сцены и читательский опыт](01_WRITING_RULES/scene-design.md)
@@ -41,14 +37,12 @@
 - [Библиотека писательского мастерства](01_WRITING_RULES/craft-library.md)
 
 ## Рукопись
-
 - [Единый черновик главы I — десять сцен](02_CHAPTER_01/draft/chapter-01-full-draft-v1.md)
 - [Навигация по черновику и архиву исходных версий](02_CHAPTER_01/draft/README.md)
 - [Исходные сцены до единого прохода](02_CHAPTER_01/source-scenes/pre-editorial-pass/)
 - [Чистовик главы I](02_CHAPTER_01/clean/README.md) — пока пуст; перенос только после одобрения.
 
 ## Mercury T
-
 - [Общая архитектура Mercury T 2.0](06_TEXT_ANALYZER/MERCURY_T_MASTER_ARCHITECTURE.md)
 - [Mercury T — техническая диагностика](06_TEXT_ANALYZER/README.md)
 - [Mercury T | Psycho](06_TEXT_ANALYZER/psycho-README.md)
@@ -59,7 +53,6 @@
 - [Исследовательская библиотека Psycho Lab](06_TEXT_ANALYZER/knowledge/psycho_lab/README.md)
 
 ## Управление проектом
-
 - [Рабочий процесс](WORKFLOW.md)
 - [Аудит репозитория, веток и PR](00_ARCHITECTURE/repository-audit-and-consolidation-v1.md)
 
