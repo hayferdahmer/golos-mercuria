@@ -23,6 +23,15 @@
 
 </details>
 
+<details open>
+<summary><strong>Глава II — утверждённый чистовик</strong></summary>
+
+[**Читать главу целиком →**](02_CHAPTER_02/clean/chapter-02-final.md)
+
+Шесть авторски утверждённых сцен. Сквозная редактура завершена; Mercury T, Psycho, Scene Blueprint и Human Voice успешно проверили текст на merge commit `de440afd36b52e90aaee9b90575fccbd5ea7364b`. Итоговый аудит: [chapter-02-final-review-v1.md](00_ARCHITECTURE/chapter-02-final-review-v1.md).
+
+</details>
+
 ## С чего начать
 
 | Если нужно… | Открыть |
@@ -37,12 +46,13 @@
 ## Состояние проекта
 
 <details open>
-<summary><strong>Глава I · редакторский этап завершён</strong></summary>
+<summary><strong>Главы I–II · авторски утверждены</strong></summary>
 
 - Глава I v4 утверждена автором и перенесена в `clean/` без художественных изменений.
 - Итог второго рецензента: 8,3/10; редакторский цикл закрыт.
-- PR [#7](https://github.com/hayferdahmer/golos-mercuria/pull/7) слит в `main` 8 декабря 2026 года.
-- Три анализатора успешно завершились на точном художественном blob SHA; технические проверки не заменяют литературную оценку.
+- Глава II состоит из шести сцен; PR [#15](https://github.com/hayferdahmer/golos-mercuria/pull/15) слит в `main` 8 декабря 2026 года.
+- Для главы II все четыре анализатора успешно завершились на merge commit `de440afd36b52e90aaee9b90575fccbd5ea7364b`; технические проверки не заменяют литературную оценку.
+- Следующий этап — разработка отдельного Blueprint главы III. Blueprint главы II не переносится автоматически на следующую главу.
 - Исследовательская база психиатрии и клинической достоверности находится в `03_RESEARCH/psychiatry-clinical-sources.md`.
 
 </details>
