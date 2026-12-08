@@ -80,11 +80,12 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 
 ## Результаты GitHub Actions
 
-Три workflow запускаются при изменении Markdown в 02_CHAPTER_*/draft/, изменении анализатора или вручную через Actions → Run workflow.
+Четыре workflow запускаются при изменении соответствующих Markdown-файлов, конфигурации или анализатора, а также вручную через Actions → Run workflow.
 
 - mercury-t-report — JSON и Markdown от Mercury T.
 - mercury-t-psycho-report — JSON и Markdown от Psycho.
 - mercury-scene-blueprint-report — JSON и Markdown от Scene Blueprint.
+- `mercury-human-voice-report` — JSON и Markdown от Mercury T | Human Voice.
 - Markdown-отчёты также добавляются в Summary соответствующего запуска.
 - Артефакты хранятся 14 дней.
 
