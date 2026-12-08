@@ -271,13 +271,33 @@ def markdown_sections(text: str) -> list[tuple[str, int, str]]:
 def discover_drafts(root: str | None = None) -> list[str]:
     from pathlib import Path
     base = Path(root or ".")
+
+    def is_redirect_stub(path: Path) -> bool:
+        """Exclude editorial pointer files that redirect to a merged manuscript section."""
+        try:
+            content = path.read_text(encoding="utf-8-sig").casefold()
+        except OSError:
+            return False
+        first_line = content.splitlines()[0] if content.splitlines() else ""
+        return (
+            "прежняя часть" in first_line
+            and "материал объединён" in content
+            and "не является самостоятельным продолжением" in content
+        )
+
     files = []
     for chapter in base.glob("02_CHAPTER_*"):
         draft = chapter / "draft"
         if draft.is_dir():
-            files.extend(p for p in draft.rglob("*.md")
-                         if p.is_file() and p.name.casefold() not in {"readme.md", "index.md"})
+            files.extend(
+                path for path in draft.rglob("*.md")
+                if path.is_file()
+                and path.name.casefold() not in {"readme.md", "index.md"}
+                and not is_redirect_stub(path)
+            )
+
     def natural_key(path):
         return [int(part) if part.isdigit() else part.casefold()
                 for part in re.split(r"(\d+)", path.as_posix())]
-    return [p.as_posix() for p in sorted(files, key=natural_key)]
+
+    return [path.as_posix() for path in sorted(files, key=natural_key)]

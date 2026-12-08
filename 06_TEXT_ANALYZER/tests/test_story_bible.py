@@ -21,13 +21,13 @@ BIBLE = {
     "timeline": {"events": [], "note": "Не заполнена."},
     "plot_threads": [{
         "id": "call", "title": "Звонок", "status": "unresolved",
-        "reader_question": "Что значит звонок?", "patterns": ["неизвестн\w* номер"],
+        "reader_question": "Что значит звонок?", "patterns": [r"неизвестн\w* номер"],
         "resolution_patterns": []
     }],
     "reader_memory": [{
         "id": "call", "title": "Тихий звонок", "importance": "high",
-        "seed_patterns": ["неизвестн\w* номер"],
-        "callback_patterns": ["неизвестн\w* номер"],
+        "seed_patterns": [r"неизвестн\w* номер"],
+        "callback_patterns": [r"неизвестн\w* номер"],
         "intended_re_read_effect": "Переосмысление."
     }]
 }
