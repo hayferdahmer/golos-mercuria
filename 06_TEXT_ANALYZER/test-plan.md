@@ -32,7 +32,7 @@
 
 ## CI
 
-Оба GitHub Actions workflow выполняют compileall и весь набор unit-тестов, затем сканируют все Markdown-файлы в 02_CHAPTER_*/draft/ и публикуют два отчёта.
+Четыре GitHub Actions workflow проверяют систему разными слоями: Mercury T, Psycho и Scene Blueprint выполняют `compileall` и полный набор unit-тестов; Human Voice выполняет `compileall` и целевой `test_human_voice.py`. Mercury T/Psycho сканируют draft-корпус, Scene Blueprint валидирует карточки, Human Voice анализирует draft и clean. Каждый workflow публикует собственный отчёт.
 
 ## Критерии готовности
 
