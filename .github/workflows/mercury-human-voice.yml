@@ -46,7 +46,7 @@ jobs:
         working-directory: 06_TEXT_ANALYZER
         run: |
           python -m compileall -q mercury_t tests
-          python -m unittest tests.test_human_voice -v
+          python -m unittest discover -s tests -p 'test_human_voice.py' -v
       - name: Analyze all manuscript drafts and clean chapters
         run: |
           PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.human_voice \
