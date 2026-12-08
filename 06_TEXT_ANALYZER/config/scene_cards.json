@@ -344,7 +344,7 @@
     {
       "id": "ch02-scene-01-after-line",
       "title": "После реплики Воронова",
-      "source": "02_CHAPTER_02/draft/chapter-02-scene-01-v1.md",
+      "source": "02_CHAPTER_02/source-scenes/scene-01-after-reply-v1.md",
       "status": "author_approved",
       "dramatic": {
         "purpose": "Продолжить разговор непосредственно после финальной реплики главы I; показать, как Никита удерживает профессиональную рамку, не подтверждая и не опровергая невозможное для него воспоминание, и подготовить корректное завершение контакта.",
@@ -378,7 +378,7 @@
     {
       "id": "ch02-scene-02-close-contact",
       "title": "Завершение контакта с Вороновым",
-      "source": "02_CHAPTER_02/draft/chapter-02-scene-01-v1.md",
+      "source": "02_CHAPTER_02/source-scenes/scene-02-close-contact-v1.md",
       "status": "author_approved",
       "dramatic": {
         "purpose": "Завершить беседу без ложного подтверждения, конфронтации или преждевременной интерпретации; показать профессиональную компетентность Никиты в конкретном разговоре и сохранить человеческий контакт.",
@@ -412,7 +412,7 @@
     {
       "id": "ch02-scene-03-working-reality",
       "title": "Рабочая реальность клиники",
-      "source": "02_CHAPTER_02/draft/chapter-02-scene-01-v1.md",
+      "source": "02_CHAPTER_02/source-scenes/scene-03-working-reality-v1.md",
       "status": "author_approved",
       "dramatic": {
         "purpose": "Вернуть Никиту и читателя из комнаты беседы в действующую клинику; столкнуть внутреннее последствие разговора с обычной административной задачей и показать, что работа требует точного различения событий, записей и их интерпретаций.",
@@ -446,7 +446,7 @@
     {
       "id": "ch02-scene-04-fixation",
       "title": "Фиксация фактов и решение сообщить",
-      "source": "02_CHAPTER_02/draft/chapter-02-scene-01-v1.md",
+      "source": "02_CHAPTER_02/source-scenes/scene-04-fact-fixation-v1.md",
       "status": "author_approved",
       "dramatic": {
         "purpose": "Превратить остаточное сомнение Никиты в конкретное профессиональное решение: точно разделить слова пациента, собственную память и гипотезу, а затем сообщить о наблюдении ответственному специалисту.",
@@ -480,7 +480,7 @@
     {
       "id": "ch02-scene-05-handoff",
       "title": "Передача наблюдения Соколову",
-      "source": "02_CHAPTER_02/draft/chapter-02-scene-01-v1.md",
+      "source": "02_CHAPTER_02/source-scenes/scene-05-handoff-v1.md",
       "status": "author_approved",
       "dramatic": {
         "purpose": "Перевести принятое Никитой решение в реальное профессиональное действие: передать наблюдение Соколову и выдержать уточняющие вопросы, не подменяя пробел в памяти объяснением.",
@@ -514,7 +514,7 @@
     {
       "id": "ch02-scene-06-end-of-night",
       "title": "Выход и конец ночи",
-      "source": "02_CHAPTER_02/draft/chapter-02-scene-01-v1.md",
+      "source": "02_CHAPTER_02/source-scenes/scene-06-end-of-night-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Завершить главу последствиями разговора с Соколовым и показать, как Никита возвращается к обычной работе и выходит из клиники, не получив объяснения и не отказавшись от собственной неопределённости.",
