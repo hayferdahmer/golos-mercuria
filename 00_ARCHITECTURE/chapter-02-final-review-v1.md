@@ -3,7 +3,8 @@
 **Дата:** 8 декабря 2026 года  
 **Статус:** все шесть сцен авторски утверждены; единый текст сформирован в clean; четыре анализатора завершили проверку успешно.  
 **PR:** [#15 — Chapter II: six scenes and full-draft editorial pass](https://github.com/hayferdahmer/golos-mercuria/pull/15)  
-**Рабочая ветка:** `draft/chapter-02-scene-06-v1-20261208`  
+**Рабочая ветка до интеграции:** `draft/chapter-02-scene-06-v1-20261208`  
+**Интеграция в main:** PR [#15](https://github.com/hayferdahmer/golos-mercuria/pull/15) слит 8 декабря 2026 года; merge commit `de440afd36b52e90aaee9b90575fccbd5ea7364b`.  
 **Commit SHA Mercury T / Psycho / Scene Blueprint:** `ba5fe5ee4a2faf6dc5310d53c3611281477cfd93`  
 **Commit SHA дополнительной проверки Human Voice по синхронизированному clean:** `ba6ee384c5f3bc5accc43987f5d4eb0ce7f87c2a`  
 **Blob SHA текста:** `862eaa2d5446f91d1bd7703bc1f342393f0bcc8c`
@@ -54,14 +55,14 @@
 
 ## 3. Четыре анализатора
 
-Mercury T, Psycho и Scene Blueprint завершились `completed / success` на коммите с финальным текстом `ba5fe5ee4a2faf6dc5310d53c3611281477cfd93`. После синхронизации clean-файла Human Voice отдельно повторно проверил точную версию clean на коммите `ba6ee384c5f3bc5accc43987f5d4eb0ce7f87c2a`; результат также `completed / success`.
+После интеграции все четыре workflow повторно завершились `completed / success` на точном merge commit `de440afd36b52e90aaee9b90575fccbd5ea7364b`, который находится в `main`. Это подтверждает проверки именно интегрированной версии. Предыдущие прогоны на PR-коммитах сохранены в истории Actions.
 
 | Проверка | Run | Результат |
 |---|---:|---|
-| Mercury T | [48117782094](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48117782094) | success |
-| Mercury T \| Psycho | [48117782037](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48117782037) | success |
-| Mercury T \| Scene Blueprint | [48117782287](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48117782287) | success |
-| Mercury T \| Human Voice | [48117840794](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48117840794) | success |
+| Mercury T | [48118691179](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691179) | success |
+| Mercury T \| Psycho | [48118691295](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691295) | success |
+| Mercury T \| Scene Blueprint | [48118691208](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691208) | success |
+| Mercury T \| Human Voice | [48118691528](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691528) | success |
 
 ### Mercury T
 
@@ -97,6 +98,6 @@ Mercury T, Psycho и Scene Blueprint завершились `completed / success
 - Единый чистовик главы II сформирован: `02_CHAPTER_02/clean/chapter-02-final.md`.
 - Он идентичен собранному draft и всем шести отдельным сценам.
 - Сквозная редактура завершена; четыре анализатора завершили проверку успешно; реальные замечания устранены.
-- PR #15 остаётся открытым draft PR и не слит в `main`. Никакие ветки и исторические файлы не удалялись.
-- Этот документ фиксирует редакторский аудит и техническую проверку; он не заменяет авторское решение о дальнейшем продвижении PR.
+- PR #15 слит в `main`; все четыре workflow повторно прошли на merge commit. Никакие ветки и исторические файлы не удалялись.
+- Текущий clean blob SHA: `862eaa2d5446f91d1bd7703bc1f342393f0bcc8c`.
 
