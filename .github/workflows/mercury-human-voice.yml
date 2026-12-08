@@ -27,7 +27,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mercury-human-voice
+  group: mercury-human-voice-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
