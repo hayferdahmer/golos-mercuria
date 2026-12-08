@@ -315,3 +315,8 @@ PR #7 не сливать и не переводить в ready-for-review бе�
 ### CI на PR head после обновления документации
 
 На `b6b3b053a5b58a84e4884cfaa0c35baa51fa2585` три workflow завершились `completed / success`: Mercury T (run 47971218810), Mercury T | Psycho (run 47971218729), Mercury T | Scene Blueprint (run 47971218744). Эти проверки подтверждают завершение анализаторов, но не заменяют человеческую оценку.
+
+
+### 12. Интеграция в main
+
+PR [#7](https://github.com/hayferdahmer/golos-mercuria/pull/7) успешно слит в `main` 8 декабря 2026 года. Merge commit: `a438afc153fe831d174ded01bc3e00942208838d`. После слияния проверено совпадение blob SHA draft и clean: `6623628fbec1bef466631197775d3687c137e4ec`; содержимое файлов полностью идентично. Отдельные workflow на merge commit не запускались; три анализа завершились success на предыдущем PR head, где художественный draft и анализаторная конфигурация уже соответствовали финальной версии.
