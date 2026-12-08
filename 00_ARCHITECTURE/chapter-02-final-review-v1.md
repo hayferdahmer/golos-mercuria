@@ -4,7 +4,7 @@
 **Статус:** все шесть сцен авторски утверждены; единый текст сформирован в clean; четыре анализатора завершили проверку успешно.  
 **PR:** [#15 — Chapter II: six scenes and full-draft editorial pass](https://github.com/hayferdahmer/golos-mercuria/pull/15)  
 **Рабочая ветка:** `draft/chapter-02-scene-06-v1-20261208`  
-**Финальный HEAD SHA:** `5594af8bfc248035205e1244068af9538637b21c`  
+**Commit SHA, на котором выполнены четыре проверки рукописи:** `5594af8bfc248035205e1244068af9538637b21c`  
 **Blob SHA текста:** `24d45b4a077ce27c2e17eb5b477d4a0e43b87e4b`
 
 ## 1. Состав и целостность
