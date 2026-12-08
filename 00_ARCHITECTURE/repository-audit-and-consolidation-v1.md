@@ -127,7 +127,7 @@ PR #2, #3, #4, #5 и #6 уже закрыты. Они не являются ка
 
 ### Python и тесты
 
-В репозитории 23 Python-файла: 13 файлов модулей Mercury T (включая пакетный `__init__.py`) и 10 unit-test файлов. Четыре workflow после merge прошли успешно; тестовые job выполняют `compileall` и `unittest discover`.
+В репозитории 23 Python-файла: 13 файлов модулей Mercury T (включая пакетный `__init__.py`) и 10 unit-test файлов. Четыре workflow после merge прошли успешно. Mercury T, Psycho и Scene Blueprint выполняют `compileall` и полный `unittest discover`; Human Voice выполняет `compileall` и целевой набор `test_human_voice.py`.
 
 ## 7. Документация — найденные несоответствия и обновления
 
