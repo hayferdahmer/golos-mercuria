@@ -102,6 +102,8 @@ def analyze_text(path: str, raw: str) -> dict:
         findings.append(finding("CONTRAST_TEMPLATE", "REVIEW", line_no, phrase,
             "Проверить, выражает ли противопоставление реальную мысль или автоматически придаёт фразе значительность."))
     def is_compact_list(phrase: str) -> bool:
+        if re.search(r"\bно\s+и\b", phrase, re.I):
+            return False
         parts = re.split(r",\s*|\s+(?:и|а также)\s+", phrase, flags=re.I)
         if len(parts) != 3:
             return False
@@ -109,7 +111,7 @@ def analyze_text(path: str, raw: str) -> dict:
             tokens = WORD_RE.findall(part)
             if not tokens or len(tokens) > 3:
                 return False
-            if re.search(r"\b[А-Яа-яЁё]+(?:ит|ут|ют|ал|ала|али|ил|ила|или|ает|яют|лся|лась|лись)\b", part, re.I):
+            if re.search(r"\b[А-Яа-яЁё]+(?:ит|ут|ют|ал|ала|али|ил|ила|или|ает|яют|ел|ела|ели|ёл|ёла|ёли|лся|лась|лись)\b", part, re.I):
                 return False
         return True
 
