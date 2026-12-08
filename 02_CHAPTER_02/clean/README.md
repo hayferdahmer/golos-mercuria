@@ -10,7 +10,7 @@
 
 ## Финальные проверки на PR HEAD
 
-Проверенный HEAD: `5594af8bfc248035205e1244068af9538637b21c`.
+Commit SHA, на котором выполнены четыре проверки рукописи: `5594af8bfc248035205e1244068af9538637b21c`.
 
 - [Mercury T — success](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48117238750)
 - [Mercury T | Psycho — success](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48117238677)
