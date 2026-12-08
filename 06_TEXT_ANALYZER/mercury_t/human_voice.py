@@ -42,7 +42,7 @@ def paragraphs_with_lines(text: str) -> list[tuple[int, str]]:
                 start = number
             chunk.append(line.strip())
         elif chunk:
-            result.append((start or number, " ".join(chunk)))
+            result.append((start or number, "\n".join(chunk)))
             start, chunk = None, []
     if chunk:
         result.append((start or 1, " ".join(chunk)))
@@ -76,7 +76,8 @@ def analyze_text(path: str, raw: str) -> dict:
 
     dash_rate = len(narrative_dashes) * 1000 / max(word_count, 1)
     for line_no, paragraph in paragraphs:
-        count = paragraph.count("—")
+        narrative_paragraph = "\n".join(line for line in paragraph.split("\n") if not re.match(r"^\s*—\s*", line))
+        count = narrative_paragraph.count("—")
         if count >= 2:
             findings.append(finding("DASH_CLUSTER", "REVIEW", line_no, paragraph,
                 f"В одном авторском абзаце {count} длинных тире. Проверить функцию каждой паузы; не заменять автоматически."))
