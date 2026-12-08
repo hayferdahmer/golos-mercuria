@@ -109,7 +109,7 @@ def analyze_text(path: str, raw: str) -> dict:
             tokens = WORD_RE.findall(part)
             if not tokens or len(tokens) > 3:
                 return False
-            if re.search(r"\b[А-Яа-яЁё]+(?:ет|ёт|ит|ут|ют|ал|ала|али|ил|ила|или|ает|яют|лся|лась|лись)\b", part, re.I):
+            if re.search(r"\b[А-Яа-яЁё]+(?:ит|ут|ют|ал|ала|али|ил|ила|или|ает|яют|лся|лась|лись)\b", part, re.I):
                 return False
         return True
 
