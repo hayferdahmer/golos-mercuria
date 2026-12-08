@@ -45,7 +45,7 @@ def paragraphs_with_lines(text: str) -> list[tuple[int, str]]:
             result.append((start or number, "\n".join(chunk)))
             start, chunk = None, []
     if chunk:
-        result.append((start or 1, " ".join(chunk)))
+        result.append((start or 1, "\n".join(chunk)))
     return result
 
 
