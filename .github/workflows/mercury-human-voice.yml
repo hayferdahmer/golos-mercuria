@@ -1,0 +1,73 @@
+name: Mercury T | Human Voice — authorial voice diagnostics
+
+on:
+  push:
+    paths:
+      - "02_CHAPTER_*/draft/**/*.md"
+      - "02_CHAPTER_*/draft/*.md"
+      - "02_CHAPTER_*/clean/**/*.md"
+      - "02_CHAPTER_*/clean/*.md"
+      - "01_WRITING_RULES/human-voice-standard.md"
+      - "06_TEXT_ANALYZER/mercury_t/human_voice.py"
+      - "06_TEXT_ANALYZER/tests/test_human_voice.py"
+      - ".github/workflows/mercury-human-voice.yml"
+  pull_request:
+    paths:
+      - "02_CHAPTER_*/draft/**/*.md"
+      - "02_CHAPTER_*/draft/*.md"
+      - "02_CHAPTER_*/clean/**/*.md"
+      - "02_CHAPTER_*/clean/*.md"
+      - "01_WRITING_RULES/human-voice-standard.md"
+      - "06_TEXT_ANALYZER/mercury_t/human_voice.py"
+      - "06_TEXT_ANALYZER/tests/test_human_voice.py"
+      - ".github/workflows/mercury-human-voice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mercury-human-voice
+  cancel-in-progress: true
+
+jobs:
+  human-voice:
+    name: Human Voice pattern review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run analyzer tests
+        working-directory: 06_TEXT_ANALYZER
+        run: |
+          python -m compileall -q mercury_t tests
+          python -m unittest tests.test_human_voice -v
+      - name: Analyze all manuscript drafts and clean chapters
+        run: |
+          PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.human_voice \
+            --root . \
+            --output 06_TEXT_ANALYZER/reports/human-voice-report.json \
+            --summary 06_TEXT_ANALYZER/reports/human-voice-report.md
+      - name: Publish report to workflow summary
+        if: always()
+        run: |
+          if [ -f 06_TEXT_ANALYZER/reports/human-voice-report.md ]; then
+            cat 06_TEXT_ANALYZER/reports/human-voice-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Human Voice report was not generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mercury-human-voice-report
+          path: |
+            06_TEXT_ANALYZER/reports/human-voice-report.json
+            06_TEXT_ANALYZER/reports/human-voice-report.md
+          if-no-files-found: warn
+          retention-days: 14
