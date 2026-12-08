@@ -101,8 +101,21 @@ def analyze_text(path: str, raw: str) -> dict:
     for line_no, phrase in contrasts:
         findings.append(finding("CONTRAST_TEMPLATE", "REVIEW", line_no, phrase,
             "Проверить, выражает ли противопоставление реальную мысль или автоматически придаёт фразе значительность."))
+    def is_compact_list(phrase: str) -> bool:
+        parts = re.split(r",\\s*|\\s+(?:и|а также)\\s+", phrase, flags=re.I)
+        if len(parts) != 3:
+            return False
+        for part in parts:
+            tokens = WORD_RE.findall(part)
+            if not tokens or len(tokens) > 3:
+                return False
+            if re.search(r"\\b[А-Яа-яЁё]+(?:ет|ёт|ит|ут|ют|ал|ала|али|ил|ила|или|ает|яют|лся|лась|лись)\\b", part, re.I):
+                return False
+        return True
+
+    triples = [(line_no, phrase) for line_no, phrase in triples if is_compact_list(phrase)]
     triple_rate = len(triples) * 1000 / max(word_count, 1)
-    if len(triples) >= 4 and triple_rate >= 0.8:
+    if len(triples) >= 3 and triple_rate >= 0.5:
         for line_no, phrase in triples[:12]:
             findings.append(finding("TRIADIC_LIST", "REVIEW", line_no, phrase,
                 "Тройка сама по себе нормальна. Проверить накопление одинаковых перечислений и необходимость каждого элемента."))
@@ -196,12 +209,18 @@ def main() -> int:
     parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/human-voice-report.json")
     parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/human-voice-report.md")
     args = parser.parse_args()
-    files = []
+    unique_documents = {}
     for path in discover_manuscripts(Path(args.root)):
         try:
-            files.append(analyze_text(path.as_posix(), path.read_text(encoding="utf-8-sig")))
+            raw = path.read_text(encoding="utf-8-sig")
         except OSError:
             continue
+        import hashlib
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        previous = unique_documents.get(digest)
+        if previous is None or (path.parent.name == "clean" and previous[0].parent.name != "clean"):
+            unique_documents[digest] = (path, raw)
+    files = [analyze_text(path.as_posix(), raw) for path, raw in unique_documents.values()]
     result = {
         "schema_version": "1.0", "analyzer": "Mercury T | Human Voice", "version": VERSION,
         "mode": "deterministic_stdlib_no_llm", "total_words": sum(x["words"] for x in files),
