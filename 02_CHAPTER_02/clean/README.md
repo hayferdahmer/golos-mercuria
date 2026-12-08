@@ -1,27 +1,20 @@
 # Глава II — чистовик
 
-**Статус:** единая авторски утверждённая редакция главы; сквозная редактура завершена; четыре анализатора завершили проверку успешно.
+**Статус:** единая авторски утверждённая редакция главы; PR #17 добавляет четыре отбивки на крупных переходах и синхронизирует draft. Повторные проверки после merge PR #17 обязательны.
 
 ## Канонический текст главы
 
 [Глава II — полный чистовик](chapter-02-final.md)
 
-В chapter-02-final.md собраны все шесть авторски утверждённых сцен. Текст синхронизирован с рабочим собранным черновиком и отдельными файлами сцен. Объём: 41 840 символов; 6 574 слова по пробельному подсчёту. Blob SHA текста: `862eaa2d5446f91d1bd7703bc1f342393f0bcc8c`.
+В chapter-02-final.md собран единый читательский текст без названий и нумерации сцен. Внутренняя архитектура шести сцен остаётся в Blueprint и отдельных редакторских файлах. PR #17 добавляет четыре отбивки на крупных переходах; draft синхронизирован с clean. Итоговые объём и SHA будут записаны после merge.
 
-## Финальные проверки
+## Проверки
 
-После merge все четыре workflow повторно завершились `completed / success` на merge commit `de440afd36b52e90aaee9b90575fccbd5ea7364b`. Это проверки именно той версии, которая находится в `main`.
-
-- [Mercury T — success](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691179)
-- [Mercury T | Psycho — success](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691295)
-- [Mercury T | Scene Blueprint — success](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691208)
-- [Mercury T | Human Voice — success](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48118691528)
-
-Подробный ручной разбор отчётов и сквозной редакторский аудит: [chapter-02-final-review-v1.md](../../00_ARCHITECTURE/chapter-02-final-review-v1.md).
+Четыре workflow на merge commit PR #16 относятся к версии до отбивок. После merge PR #17 все четыре анализатора должны быть повторно запущены на итоговом commit.
 
 ## Интеграция
 
-PR [#15](https://github.com/hayferdahmer/golos-mercuria/pull/15) слит в `main`. Merge commit: `de440afd36b52e90aaee9b90575fccbd5ea7364b`.
+PR #16 слит в main. PR #17 содержит отбивки и синхронизацию документации.
 
 ## История версий
 
