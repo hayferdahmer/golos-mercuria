@@ -3,14 +3,15 @@
 > **«Голос Меркурия»** · роман Захарова Ярослава  
 > Карта документов и правил. Сначала — короткий маршрут, ниже — подробные разделы, которые можно раскрыть по необходимости.
 
-**Состояние:** глава I завершена, утверждённая редакция v4 перенесена в `02_CHAPTER_01/clean/`; проект перешёл к разработке главы II.  
-**Интеграция:** PR [#7](https://github.com/hayferdahmer/golos-mercuria/pull/7) слит в `main` 8 декабря 2026 года; merge commit `a438afc153fe831d174ded01bc3e00942208838d`.
+**Состояние:** глава I утверждена и находится в clean после Human Voice прохода; в главе II утверждены сцены 1–5, следующие сцены ещё предстоит написать. Обложка всего романа находится на этапе переработки исходного авторского изображения.  
+**Интеграция:** PR [#7](https://github.com/hayferdahmer/golos-mercuria/pull/7), [#8](https://github.com/hayferdahmer/golos-mercuria/pull/8), [#9](https://github.com/hayferdahmer/golos-mercuria/pull/9), [#13](https://github.com/hayferdahmer/golos-mercuria/pull/13) и [#14](https://github.com/hayferdahmer/golos-mercuria/pull/14) слиты в `main`. PR #14 merge commit: `1ec2df05a056dbb6ece11306f77bbf315d067b6b`.
 
 ## Быстрый маршрут
 
 | Задача | Документ |
 |---|---|
 | Читать чистовик главы I | [Глава I — финальная редакция](../02_CHAPTER_01/clean/chapter-01-final.md) |
+| Читать утверждённые сцены главы II | [Сцены 1–5 — частичный чистовик](../02_CHAPTER_02/clean/chapter-02-scenes-01-05-author-approved-v1.md) |
 | Проверить архитектуру главы II | [Полный Blueprint главы II v1.1](chapter-02-blueprint-v1.1.md) |
 | Читать историю подготовки главы II | [Предварительная архитектура главы II — архив](chapter-02-architecture-draft-v0.1.md) |
 | Читать историю редакторской работы | [Единый draft главы I](../02_CHAPTER_01/draft/chapter-01-full-draft-v1.md) |
