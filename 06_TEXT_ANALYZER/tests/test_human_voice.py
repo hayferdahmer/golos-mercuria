@@ -11,6 +11,12 @@ class HumanVoiceTests(unittest.TestCase):
         self.assertEqual(result["narrative_dashes"], 0)
         self.assertEqual(result["dialogue_inner_dashes"], 1)
 
+
+    def test_dialogue_only_dash_clusters_are_not_flagged(self):
+        text = "— Реплика, — сказал он. — Продолжение.\n— Ещё одна реплика."
+        result = analyze_text("sample.md", text)
+        self.assertNotIn("DASH_CLUSTER", {x["category"] for x in result["findings"]})
+
     def test_narrative_dash_is_counted_separately(self):
         result = analyze_text("sample.md", "Он посмотрел на дверь — там никого не было.")
         self.assertEqual(result["narrative_dashes"], 1)
