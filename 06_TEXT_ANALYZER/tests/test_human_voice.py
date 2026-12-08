@@ -39,6 +39,17 @@ class HumanVoiceTests(unittest.TestCase):
         self.assertNotIn("важно отметить", cleaned)
         self.assertNotIn("реплика", cleaned)
 
+
+    def test_clause_chain_is_not_a_three_item_list(self):
+        text = "Он услышал, как в батарее что-то щёлкнуло, и посмотрел на неё."
+        result = analyze_text("sample.md", text)
+        self.assertNotIn("TRIADIC_LIST", {x["category"] for x in result["findings"]})
+
+    def test_compact_three_item_list_is_reviewed_only_after_repetition(self):
+        text = "Холод, страх и усталость. Свет, шум и запах. Пыль, грязь и сырость."
+        result = analyze_text("sample.md", text)
+        self.assertIn("TRIADIC_LIST", {x["category"] for x in result["findings"]})
+
     def test_report_does_not_assign_humanity_score(self):
         result = analyze_text("sample.md", "Он открыл дверь.")
         self.assertNotIn("humanity_score", result)
