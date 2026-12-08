@@ -5,8 +5,8 @@
 **PR:** [#15 — Chapter II: six scenes and full-draft editorial pass](https://github.com/hayferdahmer/golos-mercuria/pull/15)  
 **Рабочая ветка до интеграции:** `draft/chapter-02-scene-06-v1-20261208`  
 **Интеграция в main:** PR [#15](https://github.com/hayferdahmer/golos-mercuria/pull/15) слит 8 декабря 2026 года; merge commit `de440afd36b52e90aaee9b90575fccbd5ea7364b`.  
-**Commit SHA Mercury T / Psycho / Scene Blueprint:** `ba5fe5ee4a2faf6dc5310d53c3611281477cfd93`  
-**Commit SHA дополнительной проверки Human Voice по синхронизированному clean:** `ba6ee384c5f3bc5accc43987f5d4eb0ce7f87c2a`  
+**Предварительные проверки до merge:** Mercury T / Psycho / Scene Blueprint — commit `ba5fe5ee4a2faf6dc5310d53c3611281477cfd93`; дополнительный Human Voice по синхронизированному clean — commit `ba6ee384c5f3bc5accc43987f5d4eb0ce7f87c2a`.  
+**Итоговые проверки интегрированной версии:** все четыре workflow повторно завершились success на merge commit `de440afd36b52e90aaee9b90575fccbd5ea7364b` (см. таблицу ниже).  
 **Blob SHA текста:** `862eaa2d5446f91d1bd7703bc1f342393f0bcc8c`
 
 ## 1. Состав и целостность
