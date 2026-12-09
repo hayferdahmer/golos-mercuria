@@ -6,7 +6,7 @@
 **Рабочая ветка до интеграции:** `draft/chapter-02-scene-06-v1-20261208`  
 **Интеграция в main:** PR #16 слит 8 декабря 2026 года; merge commit `ccb0711747dffeef7cea3c2d953549cb5d4a052c`. PR #17 слит 8 декабря 2026 года; merge commit `1d7632dfae2700e897a1191b12a27ab120eae11a`.  
 **Предварительные проверки до merge:** Mercury T / Psycho / Scene Blueprint — commit `ba5fe5ee4a2faf6dc5310d53c3611281477cfd93`; дополнительный Human Voice по синхронизированному clean — commit `ba6ee384c5f3bc5accc43987f5d4eb0ce7f87c2a`.  
-**Проверки версии до отбивок:** четыре workflow успешно завершились на merge commit PR #16. Они не являются проверкой редакции PR #17. Post-merge CI PR #17 будет зафиксирован отдельно.  
+**Проверки версии до отбивок:** четыре workflow успешно завершились на merge commit PR #16. Они не являются проверкой редакции PR #17. Post-merge CI PR #17 зафиксирован в разделе 5 ниже.  
 **Blob SHA до PR #17:** `1d2d86416addd7dbe31f47b023d558117bac062b`. Итоговый clean/draft blob SHA после PR #17: `7193934a85318e5968e5c9496e1765682d54e9d5`.
 
 ## 1. Состав и целостность
