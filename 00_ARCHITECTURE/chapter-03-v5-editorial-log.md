@@ -28,7 +28,7 @@
 
 ## Канон и реестр
 
-Отчество «Сергеевич» синхронизировано в трёх документах: `00_ARCHITECTURE/canon.md`, `00_ARCHITECTURE/chapter-03-continuity-ledger-v0.1.md`, `00_ARCHITECTURE/chapter-03-blueprint-v0.1.md`. Андрей Викторович Лебедев в каноне главы I не затронут. Story Bible не содержит записи о Морозове, поэтому новая сущность туда не добавлялась.
+Отчество «Сергеевич» синхронизировано в трёх документах: `00_ARCHITECTURE/canon.md`, `00_ARCHITECTURE/chapter-03-continuity-ledger-v0.1.md`, `00_ARCHITECTURE/chapter-03-blueprint-v0.1.md`. Лебедев Андрей Викторович в каноне главы I не затронут. Story Bible не содержит записи о Морозове, поэтому новая сущность туда не добавлялась.
 
 ## Что сохранено
 
