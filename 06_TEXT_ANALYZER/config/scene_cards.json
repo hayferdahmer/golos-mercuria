@@ -4,7 +4,7 @@
     {
       "id": "ch01-part01-apartment-call",
       "title": "Квартира, картина и ночной звонок",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Представить повседневный мир Никиты, его привычку к контролю и одиночеству, художественное занятие и повторяющийся безмолвный звонок; показать внутреннее сопротивление встрече с друзьями и привести героя к решению выйти из дома.",
@@ -38,7 +38,7 @@
     {
       "id": "ch01-part02-dinner",
       "title": "Вечер с друзьями в Марьино",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Показать живую дружбу троих мужчин через бытовой разговор и совместную память; раскрыть отношение Никиты к новой работе и дать почувствовать, как она начинает отнимать у него время с близкими. Подготовить естественный переход к ночной поездке в клинику.",
@@ -72,7 +72,7 @@
     {
       "id": "ch01-scene-03-night-train",
       "title": "Ночная электричка",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Перевести Никиту из дружеского регистра в рабочий и прожить дорогу к новой клинике.",
@@ -106,7 +106,7 @@
     {
       "id": "ch01-scene-04-station-road",
       "title": "Станция и дорога до клиники",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Провести героя через порог между общественным пространством и закрытой территорией.",
@@ -140,7 +140,7 @@
     {
       "id": "ch01-scene-05-first-clinic",
       "title": "Первое знакомство с клиникой",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Представить клинику как самостоятельный живой мир.",
@@ -174,7 +174,7 @@
     {
       "id": "ch01-scene-06-lebedev",
       "title": "Андрей Викторович Лебедев",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Ввести руководителя через компетентность и отношения с людьми.",
@@ -208,7 +208,7 @@
     {
       "id": "ch01-scene-07-night-admin",
       "title": "Ночная административная работа",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Показать работу учреждения и компетентность Никиты через документы и сотрудников.",
@@ -242,7 +242,7 @@
     {
       "id": "ch01-scene-08-first-discrepancies",
       "title": "Первые несоответствия",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Показать приёмное подразделение и сомнение без хоррор-аттракциона.",
@@ -276,7 +276,7 @@
     {
       "id": "ch01-scene-09-voronov-intro",
       "title": "Человек за медицинской записью",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Включить Никиту в клиническую ситуацию и показать пациента человеком.",
@@ -310,7 +310,7 @@
     {
       "id": "ch01-scene-10-first-interview",
       "title": "Первая беседа",
-      "source": "02_CHAPTER_01/draft/chapter-01-full-draft-v1.md",
+      "source": "02_CHAPTER_01/draft/chapter-01-human-voice-pass-v1.md",
       "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Создать психологически напряжённую встречу и завершить главу неоднозначной репликой.",
