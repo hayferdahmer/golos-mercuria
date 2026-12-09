@@ -116,7 +116,7 @@
 | Проверка | Run | Результат |
 |---|---:|---|
 | Mercury T | [48129367466](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48129367466) | success |
-| Mercury T | Psycho | [48129367420](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48129367420) | success |
+| Mercury T \| Psycho | [48129367420](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48129367420) | success |
 | Scene Blueprint | [48129367386](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48129367386) | success |
 | Human Voice | [48129367165](https://github.com/hayferdahmer/golos-mercuria/actions/runs/48129367165) | success |
 
