@@ -20,7 +20,7 @@
 | Текущее оглавление книги | [Живой реестр оглавления](book-contents.md) |
 | Проектировать оглавление и документальные вставки | [Архитектура книги и документальных материалов](book-form-and-documentary-layer-v1.md) |
 | Проверить архитектуру и итоговый аудит главы II | [Blueprint v1.1](chapter-02-blueprint-v1.1.md) · [итоговый аудит](chapter-02-final-review-v1.md) |
-| Сквозной социальный и клинический аудит глав I–III | [Аудит от 10 декабря 2026 года](cross-chapter-social-audit-2026-12-10.md) |
+| Социальная достоверность и клиническая фактура | [Российская социальная достоверность](../01_WRITING_RULES/russian-social-realism.md) · [исследования соседских отношений](../03_RESEARCH/russian-neighbour-relations.md) · [клинические источники](../03_RESEARCH/psychiatry-clinical-sources.md) |
 | Глава III — текущая сборка и архитектура | [Утверждённый clean v6](../02_CHAPTER_03/clean/chapter-03-final.md) · [релизный аудит v6](chapter-03-v6-release-audit.md) · [Blueprint](chapter-03-blueprint-v0.1.md) · [Continuity Ledger](chapter-03-continuity-ledger-v0.1.md) · [карточки сцен](chapter-03-scene-cards-v0.1.md) · [итоговый аудит главы](chapter-03-whole-chapter-review-v1.md) |
 | Читать историю подготовки главы II | [Предварительная архитектура главы II — архив](chapter-02-architecture-draft-v0.1.md) |
 | Читать историю редакторской работы | [Единый draft главы I](../02_CHAPTER_01/draft/chapter-01-full-draft-v1.md) |
