@@ -15,7 +15,7 @@
 ## Открыть книгу
 
 <details open>
-<summary><strong>Глава I — утверждённый чистовик</strong></summary>
+<summary><strong>Глава I — «Всё по порядку» · утверждённый чистовик</strong></summary>
 
 [**Читать главу целиком →**](02_CHAPTER_01/clean/chapter-01-final.md)
 
@@ -24,7 +24,7 @@
 </details>
 
 <details open>
-<summary><strong>Глава II — утверждённый чистовик</strong></summary>
+<summary><strong>Глава II — «Устная часть» · утверждённый чистовик</strong></summary>
 
 [**Читать главу целиком →**](02_CHAPTER_02/clean/chapter-02-final.md)
 
@@ -33,7 +33,7 @@
 </details>
 
 <details open>
-<summary><strong>Глава III — утверждённый чистовик</strong></summary>
+<summary><strong>Глава III — «Остальное по чеку» · утверждённый чистовик</strong></summary>
 
 [**Читать главу целиком →**](02_CHAPTER_03/clean/chapter-03-final.md)
 
