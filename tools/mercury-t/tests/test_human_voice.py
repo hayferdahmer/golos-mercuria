@@ -9,9 +9,9 @@ class HumanVoiceTests(unittest.TestCase):
         from pathlib import Path
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            old = root / "02_CHAPTER_03" / "draft"
-            clean = root / "02_CHAPTER_03" / "clean"
-            iv = root / "03_CHAPTER_04" / "draft"
+            old = root / "manuscript/chapters/03" / "draft"
+            clean = root / "manuscript/chapters/03" / "clean"
+            iv = root / "manuscript/chapters/04" / "draft"
             old.mkdir(parents=True)
             clean.mkdir(parents=True)
             iv.mkdir(parents=True)
@@ -22,9 +22,9 @@ class HumanVoiceTests(unittest.TestCase):
             (iv / "scene-06-caesia-insert-v3.md").write_text("Отдельная сцена.", encoding="utf-8")
             found = [p.relative_to(root).as_posix() for p in discover_manuscripts(root)]
             self.assertEqual(found, [
-                "02_CHAPTER_03/draft/scene-v1.md",
-                "02_CHAPTER_03/clean/chapter-03-final.md",
-                "03_CHAPTER_04/draft/chapter-04-full-draft-v0.4.md",
+                "manuscript/chapters/03/draft/scene-v1.md",
+                "manuscript/chapters/03/clean/chapter-03-final.md",
+                "manuscript/chapters/04/draft/chapter-04-full-draft-v0.4.md",
             ])
 
     def test_dialogue_opening_dashes_are_not_narrative_dashes(self):
