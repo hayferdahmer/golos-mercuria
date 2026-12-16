@@ -114,5 +114,17 @@
       "привязан*"
     ]
   },
-  "candidate_scan_note": "Навигационный словарь, не морфологический анализатор и не классификатор смысла. Совпадения не дают баллов."
+  "candidate_scan_note": "Навигационный словарь, не морфологический анализатор и не классификатор смысла. Совпадения не дают баллов.",
+  "artistic_methods": [
+    "direct_depiction",
+    "subjective_perception",
+    "sensory_specificity",
+    "dialogue_behavior",
+    "relationship_dynamics",
+    "consequences",
+    "documentary_form",
+    "contrast",
+    "ellipsis_fragmentation",
+    "altered_state"
+  ]
 }
