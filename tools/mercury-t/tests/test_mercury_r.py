@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 from mercury_t.mercury_r import analyze, calculate_score, load_config, sha256_text
+from mercury_t.mercury_r_knowledge import load_library, search_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = load_config(ROOT / "config" / "mercury_r_rubric.json")
@@ -85,6 +86,13 @@ class MercuryRTests(unittest.TestCase):
         }
         with self.assertRaises(ValueError):
             analyze("sample.md", text, CONFIG, adjudication)
+
+
+    def test_curated_source_library_is_searchable_and_dimension_scoped(self):
+        library = load_library(ROOT / "knowledge" / "mercury_r" / "sources.json")
+        results = search_sources(library, "position bias")
+        self.assertTrue(any("position bias" in item["role"].casefold() for item in results))
+        self.assertTrue(search_sources(library, dimension="adult_emotional_intensity"))
 
 if __name__ == "__main__":
     unittest.main()
