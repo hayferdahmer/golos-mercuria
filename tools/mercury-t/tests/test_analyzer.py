@@ -70,11 +70,11 @@ class MercuryTTests(unittest.TestCase):
     def test_discover_drafts_excludes_readmes_and_sorts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "02_CHAPTER_02" / "draft").mkdir(parents=True)
+            (root / "manuscript/chapters/02" / "draft").mkdir(parents=True)
             (root / "manuscript/chapters/01" / "draft").mkdir(parents=True)
             (root / "manuscript/chapters/01" / "draft" / "README.md").write_text("readme")
             (root / "manuscript/chapters/01" / "draft" / "part-02.md").write_text("a")
-            (root / "02_CHAPTER_02" / "draft" / "part-01.md").write_text("b")
+            (root / "manuscript/chapters/02" / "draft" / "part-01.md").write_text("b")
             found = discover_drafts(tmp)
             self.assertEqual([Path(item).name for item in found], ["part-02.md", "part-01.md"])
 
