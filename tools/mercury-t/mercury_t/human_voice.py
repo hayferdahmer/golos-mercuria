@@ -21,12 +21,17 @@ TRIPLE_RE = re.compile(r"\b[^,.;:!?()\n]{1,45},\s*[^,.;:!?()\n]{1,45}\s+(?:и|а
 def discover_manuscripts(root: Path) -> list[Path]:
     root = root.resolve()
     found = []
+    discovered_drafts = [Path(path) for path in discover_drafts(str(root))]
     for chapter_dir in sorted((root / "manuscript" / "chapters").glob("*")):
+        draft = chapter_dir / "draft"
+        if draft.is_dir():
+            if chapter_dir.name == "04":
+                found.extend(path for path in discovered_drafts if path.parent == draft)
+            else:
+                found.extend(p for p in sorted(draft.rglob("*.md")) if p.name not in SKIP_NAMES)
         clean = chapter_dir / "clean"
         if clean.is_dir():
             found.extend(p for p in sorted(clean.rglob("*.md")) if p.name not in SKIP_NAMES)
-    # Draft discovery applies the chapter-IV latest-full-build rule centrally.
-    found.extend(Path(path) for path in discover_drafts(str(root)))
     return found
 
 def visible_markdown(text: str) -> str:
