@@ -7,8 +7,6 @@ on:
       - "02_CHAPTER_*/draft/*.md"
       - "03_CHAPTER_*/draft/**/*.md"
       - "03_CHAPTER_*/draft/*.md"
-      - "03_CHAPTER_*/draft/**/*.md"
-      - "03_CHAPTER_*/draft/*.md"
       - "02_CHAPTER_*/clean/**/*.md"
       - "02_CHAPTER_*/clean/*.md"
       - "01_WRITING_RULES/human-voice-standard.md"
