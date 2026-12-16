@@ -7,8 +7,6 @@ on:
       - "02_CHAPTER_*/draft/*.md"
       - "03_CHAPTER_*/draft/**/*.md"
       - "03_CHAPTER_*/draft/*.md"
-      - "03_CHAPTER_*/draft/**/*.md"
-      - "03_CHAPTER_*/draft/*.md"
       - "06_TEXT_ANALYZER/config/scene_cards*.json"
       - "06_TEXT_ANALYZER/mercury_t/scene_blueprint.py"
       - "06_TEXT_ANALYZER/tests/**"
