@@ -269,11 +269,11 @@ def markdown_sections(text: str) -> list[tuple[str, int, str]]:
 
 
 def discover_drafts(root: str | None = None) -> list[str]:
+    """Discover chapter drafts without double-counting chapter-IV scene fragments."""
     from pathlib import Path
     base = Path(root or ".")
 
     def is_redirect_stub(path: Path) -> bool:
-        """Exclude editorial pointer files that redirect to a merged manuscript section."""
         try:
             content = path.read_text(encoding="utf-8-sig").casefold()
         except OSError:
@@ -285,19 +285,35 @@ def discover_drafts(root: str | None = None) -> list[str]:
             and "не является самостоятельным продолжением" in content
         )
 
-    files = []
-    for chapter in base.glob("02_CHAPTER_*"):
-        draft = chapter / "draft"
-        if draft.is_dir():
-            files.extend(
-                path for path in draft.rglob("*.md")
-                if path.is_file()
-                and path.name.casefold() not in {"readme.md", "index.md"}
-                and not is_redirect_stub(path)
-            )
+    def eligible(path: Path) -> bool:
+        return (
+            path.is_file()
+            and path.suffix.casefold() == ".md"
+            and path.name.casefold() not in {"readme.md", "index.md"}
+            and not is_redirect_stub(path)
+        )
 
     def natural_key(path):
         return [int(part) if part.isdigit() else part.casefold()
                 for part in re.split(r"(\d+)", path.as_posix())]
+
+    files = []
+    for chapter in base.glob("02_CHAPTER_*"):
+        draft = chapter / "draft"
+        if draft.is_dir():
+            files.extend(path for path in draft.rglob("*.md") if eligible(path))
+
+    for chapter in base.glob("03_CHAPTER_*"):
+        draft = chapter / "draft"
+        if not draft.is_dir():
+            continue
+        full_drafts = sorted(
+            (path for path in draft.glob("chapter-*-full-draft-v*.md") if eligible(path)),
+            key=natural_key,
+        )
+        if full_drafts:
+            files.append(full_drafts[-1])
+        else:
+            files.extend(path for path in draft.rglob("*.md") if eligible(path))
 
     return [path.as_posix() for path in sorted(files, key=natural_key)]
