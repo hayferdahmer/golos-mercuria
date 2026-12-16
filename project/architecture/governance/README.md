@@ -14,6 +14,8 @@
 - [Карта документального слоя](documentary-layer-map-v0.1.md).
 
 ## Стандарты и аудит
+- [Художественная полнота и Mercury-R](../../writing-rules/artistic-fullness-and-mercury-r.md) — обязательный стандарт взрослого диапазона.
+- [Обязательные требования к Blueprint](../chapters/blueprint-requirements-v1.md) — сквозные требования к проектированию глав.
 - [Неморализаторский редакторский стандарт](non-moralizing-editorial-standard-v0.1.md).
 - [Аудит живого авторского голоса рукописи](human-voice-manuscript-audit-20261208-v1.md).
 - [Аудит репозитория и консолидация](repository-audit-and-consolidation-v1.md).
