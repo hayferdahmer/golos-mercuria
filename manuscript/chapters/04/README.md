@@ -7,7 +7,7 @@
 - Утверждённый чистовик: [clean/chapter-04-v-rabote.md](clean/chapter-04-v-rabote.md)
 - Редакционная версия: [draft/chapter-04-full-draft-v0.7.md](draft/chapter-04-full-draft-v0.7.md)
 - Историческая версия: [draft/chapter-04-full-draft-v0.6.md](draft/chapter-04-full-draft-v0.6.md) — не изменять.
-- Blueprint: [chapter-04-blueprint-v0.4.md](../00_ARCHITECTURE/chapter-04-blueprint-v0.4.md)
+- Blueprint: [chapter-04-blueprint-v0.4.md](../../../project/architecture/chapters/chapter-04-blueprint-v0.4.md)
 - Редакционный журнал: [chapter-04-editorial-revision-log-v0.7.md](chapter-04-editorial-revision-log-v0.7.md)
 - Аудит выпуска: [chapter-04-release-audit-v0.1.md](chapter-04-release-audit-v0.1.md)
 - Аудит Цезии: [chapter-04-caesia-fragment-audit-v0.6.md](chapter-04-caesia-fragment-audit-v0.6.md)

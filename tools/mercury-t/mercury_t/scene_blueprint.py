@@ -33,8 +33,8 @@ def validate_scene(scene: dict, root: Path) -> list[dict]:
         rel = Path(source)
         if rel.is_absolute() or ".." in rel.parts or "draft" not in rel.parts or not source.endswith(".md"):
             issue("unsafe_source", "Источник должен указывать на Markdown-файл внутри каталога главы /draft/.")
-        elif not rel.parts[0].startswith(("02_CHAPTER_", "03_CHAPTER_")):
-            issue("source_outside_chapter", "Источник карточки должен находиться в каталоге 02_CHAPTER_* или 03_CHAPTER_*.")
+        elif len(rel.parts) < 4 or rel.parts[0] != "manuscript" or rel.parts[1] != "chapters":
+            issue("source_outside_chapter", "Источник карточки должен находиться в manuscript/chapters/<номер>/draft/." )
         elif not (root / rel).is_file():
             issue("source_missing", f"Файл рукописи не найден: {source}")
 
@@ -136,7 +136,7 @@ def render_markdown(result: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate author-controlled scene blueprints.")
     parser.add_argument("--root", default=".")
-    parser.add_argument("--cards", default="06_TEXT_ANALYZER/config/scene_cards.json")
+    parser.add_argument("--cards", default="tools/mercury-t/config/scene_cards.json")
     parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/scene-blueprint-report.json")
     parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/scene-blueprint-report.md")
     args = parser.parse_args()

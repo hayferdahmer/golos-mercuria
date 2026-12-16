@@ -12,20 +12,20 @@
 <details>
 <summary><strong>❧ &nbsp; ОГЛАВЛЕНИЕ &nbsp; <sup>01</sup></strong></summary>
 
-- [I. Всё по порядку](02_CHAPTER_01/clean/chapter-01-final.md) — утверждённый чистовик
-- [II. Устная часть](02_CHAPTER_02/clean/chapter-02-final.md) — утверждённый чистовик
-- [III. Остальное по чеку](02_CHAPTER_03/clean/chapter-03-final.md) — утверждённая редакция v6
-- [IV. В работе](03_CHAPTER_04/clean/chapter-04-v-rabote.md) — утверждённая редакция v0.7
+- [I. Всё по порядку](manuscript/chapters/01/clean/chapter-01-final.md) — утверждённый чистовик
+- [II. Устная часть](manuscript/chapters/02/clean/chapter-02-final.md) — утверждённый чистовик
+- [III. Остальное по чеку](manuscript/chapters/03/clean/chapter-03-final.md) — утверждённая редакция v6
+- [IV. В работе](manuscript/chapters/04/clean/chapter-04-v-rabote.md) — утверждённая редакция v0.7
 
 </details>
 
 <details>
 <summary><strong>⌘ &nbsp; НАВИГАЦИЯ &nbsp; <sup>02</sup></strong></summary>
 
-- [Навигация по проекту](00_ARCHITECTURE/START_HERE.md) — карта материалов, решений и рабочих источников.
+- [Навигация по проекту](project/architecture/START_HERE.md) — карта материалов, решений и рабочих источников.
 - [Рабочий процесс](WORKFLOW.md) — порядок работы над рукописью.
-- [Канон романа](00_ARCHITECTURE/canon.md) — подтверждённые факты и авторские решения.
-- [Оглавление и состав книги](00_ARCHITECTURE/book-contents.md) — реестр утверждённых глав и документальных материалов.
+- [Канон романа](project/architecture/governance/canon.md) — подтверждённые факты и авторские решения.
+- [Оглавление и состав книги](project/architecture/governance/book-contents.md) — реестр утверждённых глав и документальных материалов.
 
 </details>
 
@@ -41,9 +41,9 @@
 <details>
 <summary><strong>☷ &nbsp; РАБОЧАЯ ДОКУМЕНТАЦИЯ &nbsp; <sup>04</sup></strong></summary>
 
-Внутренние материалы вынесены из читательского маршрута. Они включают архитектуру глав, правила письма, исследовательские источники, устройство Цезии и инструменты анализа текста.
+Внутренние материалы разделены по назначению: рукопись, архитектура и канон, правила письма, исследования, визуальная система и инструменты анализа.
 
-Начать с [центральной навигации](00_ARCHITECTURE/START_HERE.md). Структура и назначение основных каталогов описаны в [карте репозитория](00_ARCHITECTURE/README.md).
+Начать с [центральной навигации](project/architecture/START_HERE.md). Структура репозитория описана в [карте проекта](project/architecture/README.md).
 
 </details>
 

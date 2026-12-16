@@ -298,21 +298,19 @@ def discover_drafts(root: str | None = None) -> list[str]:
                 for part in re.split(r"(\d+)", path.as_posix())]
 
     files = []
-    for chapter in base.glob("02_CHAPTER_*"):
-        draft = chapter / "draft"
-        if draft.is_dir():
-            files.extend(path for path in draft.rglob("*.md") if eligible(path))
-
-    for chapter in base.glob("03_CHAPTER_*"):
+    for chapter in base.glob("manuscript/chapters/*"):
         draft = chapter / "draft"
         if not draft.is_dir():
             continue
-        full_drafts = sorted(
-            (path for path in draft.glob("chapter-*-full-draft-v*.md") if eligible(path)),
-            key=natural_key,
-        )
-        if full_drafts:
-            files.append(full_drafts[-1])
+        if chapter.name == "04":
+            full_drafts = sorted(
+                (path for path in draft.glob("chapter-*-full-draft-v*.md") if eligible(path)),
+                key=natural_key,
+            )
+            if full_drafts:
+                files.append(full_drafts[-1])
+            else:
+                files.extend(path for path in draft.rglob("*.md") if eligible(path))
         else:
             files.extend(path for path in draft.rglob("*.md") if eligible(path))
 

@@ -6,10 +6,10 @@
 - Исходная сборка v6: [draft/chapter-03-full-draft-v6.md](draft/chapter-03-full-draft-v6.md)
 - Blob SHA исходной сборки: `0cd2e456ac1c486ae83bc8ab919922c8b81ad61e`
 - Версии семи сцен: v4 / v3 / v3 / v3 / v5 / v5 / v1.4.
-- Релизный аудит: [chapter-03-v6-release-audit.md](../00_ARCHITECTURE/chapter-03-v6-release-audit.md)
-- Continuity Ledger: [chapter-03-continuity-ledger-v0.1.md](../00_ARCHITECTURE/chapter-03-continuity-ledger-v0.1.md)
-- Blueprint: [chapter-03-blueprint-v0.1.md](../00_ARCHITECTURE/chapter-03-blueprint-v0.1.md)
-- Карточки сцен: [chapter-03-scene-cards-v0.1.md](../00_ARCHITECTURE/chapter-03-scene-cards-v0.1.md)
+- Релизный аудит: [chapter-03-v6-release-audit.md](../../../project/architecture/chapters/chapter-03-v6-release-audit.md)
+- Continuity Ledger: [chapter-03-continuity-ledger-v0.1.md](../../../project/architecture/chapters/chapter-03-continuity-ledger-v0.1.md)
+- Blueprint: [chapter-03-blueprint-v0.1.md](../../../project/architecture/chapters/chapter-03-blueprint-v0.1.md)
+- Карточки сцен: [chapter-03-scene-cards-v0.1.md](../../../project/architecture/chapters/chapter-03-scene-cards-v0.1.md)
 
 ## Читательский тест
 

@@ -19,25 +19,15 @@ TRIPLE_RE = re.compile(r"\b[^,.;:!?()\n]{1,45},\s*[^,.;:!?()\n]{1,45}\s+(?:и|а
 
 
 def discover_manuscripts(root: Path) -> list[Path]:
-    found = []
-    for chapter_dir in sorted(root.glob("02_CHAPTER_*")):
-        for folder in ("draft", "clean"):
-            base = chapter_dir / folder
-            if base.exists():
-                found.extend(p for p in sorted(base.rglob("*.md")) if p.name not in SKIP_NAMES)
-    # Chapter IV has a canonical full build under 03_CHAPTER_04/draft.
-    # Reuse the selector to exclude old full versions and individual scene fragments.
     root = root.resolve()
-    for path in discover_drafts(str(root)):
-        candidate = Path(path)
-        try:
-            relative = candidate.relative_to(root)
-        except ValueError:
-            continue
-        if relative.parts and relative.parts[0].startswith("03_CHAPTER_"):
-            found.append(candidate)
+    found = []
+    for chapter_dir in sorted((root / "manuscript" / "chapters").glob("*")):
+        clean = chapter_dir / "clean"
+        if clean.is_dir():
+            found.extend(p for p in sorted(clean.rglob("*.md")) if p.name not in SKIP_NAMES)
+    # Draft discovery applies the chapter-IV latest-full-build rule centrally.
+    found.extend(Path(path) for path in discover_drafts(str(root)))
     return found
-
 
 def visible_markdown(text: str) -> str:
     fence = chr(96) * 3
@@ -221,8 +211,8 @@ def render_markdown(result: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Mercury T | Human Voice — deterministic prose diagnostics")
     parser.add_argument("--root", default=".")
-    parser.add_argument("--output", default="06_TEXT_ANALYZER/reports/human-voice-report.json")
-    parser.add_argument("--summary", default="06_TEXT_ANALYZER/reports/human-voice-report.md")
+    parser.add_argument("--output", default="tools/mercury-t/reports/human-voice-report.json")
+    parser.add_argument("--summary", default="tools/mercury-t/reports/human-voice-report.md")
     args = parser.parse_args()
     unique_documents = {}
     for path in discover_manuscripts(Path(args.root)):

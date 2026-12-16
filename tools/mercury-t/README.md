@@ -26,7 +26,7 @@
 
 ## Стилистический состав и границы автоматического анализа
 
-Обязательная художественная модель: [Стилистический состав романа](../01_WRITING_RULES/style-composition.md). Она задаёт отдельный профиль каждой сцены на 100% и плановую интенсивность реализации 50–70%.
+Обязательная художественная модель: [Стилистический состав романа](../../project/writing-rules/style-composition.md). Она задаёт отдельный профиль каждой сцены на 100% и плановую интенсивность реализации 50–70%.
 
 Mercury T и Mercury T | Psycho не определяют влияние конкретных писателей и не рассчитывают проценты стилистического состава. Их эвристики не должны превращаться в требования сглаживать грубость, фрагментарность, языковую игру или другие намеренные решения. Стилистический профиль сцены оценивает автор/редактор; бот может лишь давать технические и структурные сигналы в пределах своих функций.
 
@@ -36,7 +36,7 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 
 - Руководство: [Scene Blueprint](scene-blueprint-README.md)
 - Реестр: `config/scene_cards.json`
-- Workflow: `.github/workflows/mercury-scene-blueprint.yml`
+- Workflow: `../../.github/workflows/mercury-scene-blueprint.yml`
 
 ## Mercury Story Intelligence
 
@@ -66,15 +66,15 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 
 Из корня репозитория:
 
-    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.analyzer --discover-drafts
-    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer --discover-drafts
-    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.scene_blueprint
+    PYTHONPATH=tools/mercury-t python -m mercury_t.analyzer --discover-drafts
+    PYTHONPATH=tools/mercury-t python -m mercury_t.psycho_analyzer --discover-drafts
+    PYTHONPATH=tools/mercury-t python -m mercury_t.scene_blueprint
 
 Можно передать отдельные файлы вместо --discover-drafts. Параметры --rules, --output и --summary позволяют выбрать конфигурацию и пути отчётов.
 
 Тесты:
 
-    cd 06_TEXT_ANALYZER
+    cd tools/mercury-t
     python -m compileall -q mercury_t tests
     python -m unittest discover -s tests -v
 
@@ -91,7 +91,7 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 
 ## Каталог редакторских проблем
 
-Повторяющиеся дефекты непрерывности, драматургии, стиля и логики, а также типовые ложные срабатывания собраны в [общем каталоге редакторских проблем](../00_ARCHITECTURE/chapter-01-problem-taxonomy-v1.md). Коды DR/ST/CT применяются ко всем главам; примеры каталога пополняются по мере работы. Перед редактурой проверяйте этот каталог; не исправляйте намеренные художественные повторы ради уменьшения числа сигналов. Состояние веток, PR и документации фиксируется отдельно в [аудите репозитория](../00_ARCHITECTURE/repository-audit-and-consolidation-v1.md). Перед интеграцией версии обязательно сверять этот документ с текущим PR и точным SHA. Полная навигация по нормативным и рабочим документам собрана в корневом `README.md`.
+Повторяющиеся дефекты непрерывности, драматургии, стиля и логики, а также типовые ложные срабатывания собраны в [общем каталоге редакторских проблем](../../project/architecture/chapters/chapter-01-problem-taxonomy-v1.md). Коды DR/ST/CT применяются ко всем главам; примеры каталога пополняются по мере работы. Перед редактурой проверяйте этот каталог; не исправляйте намеренные художественные повторы ради уменьшения числа сигналов. Состояние веток, PR и документации фиксируется отдельно в [аудите репозитория](../../project/architecture/governance/repository-audit-and-consolidation-v1.md). Перед интеграцией версии обязательно сверять этот документ с текущим PR и точным SHA. Полная навигация по нормативным и рабочим документам собрана в корневом `README.md`.
 
 ## Честные ограничения
 
@@ -113,14 +113,14 @@ Mercury T и Mercury T | Psycho не определяют влияние кон�
 
 ## Mercury T | Human Voice
 
-Второй слой авторского контроля, обязательный для черновиков и clean-глав. Руководствуется [Стандартом живого авторского голоса](../01_WRITING_RULES/human-voice-standard.md).
+Второй слой авторского контроля, обязательный для черновиков и clean-глав. Руководствуется [Стандартом живого авторского голоса](../../project/writing-rules/human-voice-standard.md).
 
 Проверяет тире в авторском повествовании отдельно от тире в начале диалоговых строк, локальные скопления тире, шаблонные противопоставления и тройные перечисления, вводные формулы и канцелярские связки, плотность отглагольных существительных, повторные начала абзацев и одинаковый ритм соседних абзацев, объясняющие и итоговые формулы.
 
 Запуск:
 
-    PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.human_voice --root .
+    PYTHONPATH=tools/mercury-t python -m mercury_t.human_voice --root .
 
-Workflow: .github/workflows/mercury-human-voice.yml. Отчёт: human-voice-report.md и human-voice-report.json в артефактах GitHub Actions.
+Workflow: ../../.github/workflows/mercury-human-voice.yml. Отчёт: human-voice-report.md и human-voice-report.json в артефактах GitHub Actions.
 
 Анализатор детерминированный, работает на стандартной библиотеке Python, не использует LLM или внешние API. Не определяет, написан ли текст человеком или ИИ; не оценивает художественное качество и не меняет файлы. Все сигналы требуют ручной проверки.

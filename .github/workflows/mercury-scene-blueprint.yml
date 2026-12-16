@@ -3,23 +3,23 @@ name: Mercury T | Scene Blueprint — scene architecture validation
 on:
   push:
     paths:
-      - "02_CHAPTER_*/draft/**/*.md"
-      - "02_CHAPTER_*/draft/*.md"
-      - "03_CHAPTER_*/draft/**/*.md"
-      - "03_CHAPTER_*/draft/*.md"
-      - "06_TEXT_ANALYZER/config/scene_cards*.json"
-      - "06_TEXT_ANALYZER/mercury_t/scene_blueprint.py"
-      - "06_TEXT_ANALYZER/tests/**"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "tools/mercury-t/config/scene_cards*.json"
+      - "tools/mercury-t/mercury_t/scene_blueprint.py"
+      - "tools/mercury-t/tests/**"
       - ".github/workflows/mercury-scene-blueprint.yml"
   pull_request:
     paths:
-      - "03_CHAPTER_*/draft/**/*.md"
-      - "03_CHAPTER_*/draft/*.md"
-      - "02_CHAPTER_*/draft/**/*.md"
-      - "02_CHAPTER_*/draft/*.md"
-      - "06_TEXT_ANALYZER/config/scene_cards*.json"
-      - "06_TEXT_ANALYZER/mercury_t/scene_blueprint.py"
-      - "06_TEXT_ANALYZER/tests/**"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "tools/mercury-t/config/scene_cards*.json"
+      - "tools/mercury-t/mercury_t/scene_blueprint.py"
+      - "tools/mercury-t/tests/**"
       - ".github/workflows/mercury-scene-blueprint.yml"
   workflow_dispatch:
 
@@ -45,23 +45,23 @@ jobs:
           python-version: "3.12"
 
       - name: Run full analyzer test suite
-        working-directory: 06_TEXT_ANALYZER
+        working-directory: tools/mercury-t
         run: |
           python -m compileall -q mercury_t tests
           python -m unittest discover -s tests -v
 
       - name: Validate scene blueprint registry
         run: |
-          PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.scene_blueprint \
-            --cards 06_TEXT_ANALYZER/config/scene_cards.json \
-            --output 06_TEXT_ANALYZER/reports/scene-blueprint-report.json \
-            --summary 06_TEXT_ANALYZER/reports/scene-blueprint-report.md
+          PYTHONPATH=tools/mercury-t python -m mercury_t.scene_blueprint \
+            --cards tools/mercury-t/config/scene_cards.json \
+            --output tools/mercury-t/reports/scene-blueprint-report.json \
+            --summary tools/mercury-t/reports/scene-blueprint-report.md
 
       - name: Publish report
         if: always()
         run: |
-          if [ -f 06_TEXT_ANALYZER/reports/scene-blueprint-report.md ]; then
-            cat 06_TEXT_ANALYZER/reports/scene-blueprint-report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f tools/mercury-t/reports/scene-blueprint-report.md ]; then
+            cat tools/mercury-t/reports/scene-blueprint-report.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Scene Blueprint report was not generated." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -72,7 +72,7 @@ jobs:
         with:
           name: mercury-scene-blueprint-report
           path: |
-            06_TEXT_ANALYZER/reports/scene-blueprint-report.json
-            06_TEXT_ANALYZER/reports/scene-blueprint-report.md
+            tools/mercury-t/reports/scene-blueprint-report.json
+            tools/mercury-t/reports/scene-blueprint-report.md
           if-no-files-found: warn
           retention-days: 14

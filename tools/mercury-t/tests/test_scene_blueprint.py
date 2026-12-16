@@ -6,11 +6,11 @@ from mercury_t.scene_blueprint import analyze_registry, validate_scene
 
 
 def valid_scene(root: Path) -> dict:
-    draft = root / "02_CHAPTER_01" / "draft"
+    draft = root / "manuscript/chapters/01" / "draft"
     draft.mkdir(parents=True)
     (draft / "scene.md").write_text("Тест.", encoding="utf-8")
     return {
-        "id": "scene-1", "source": "02_CHAPTER_01/draft/scene.md",
+        "id": "scene-1", "source": "manuscript/chapters/01/draft/scene.md",
         "status": "editorial_hypothesis", "title": "Тестовая сцена",
         "dramatic": {key: "Заполнено" for key in ("purpose", "pov", "desire", "resistance", "change", "exit_impulse")},
         "presence": {key: "Заполнено" for key in ("spatial_anchor", "sensory_anchor", "action", "local_texture")},
@@ -29,11 +29,11 @@ class SceneBlueprintTests(unittest.TestCase):
     def test_chapter_iv_draft_source_is_allowed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            draft = root / "03_CHAPTER_04" / "draft"
+            draft = root / "manuscript/chapters/04" / "draft"
             draft.mkdir(parents=True)
             (draft / "chapter-04-full-draft-v0.4.md").write_text("Тест.", encoding="utf-8")
             scene = valid_scene(root)
-            scene["source"] = "03_CHAPTER_04/draft/chapter-04-full-draft-v0.4.md"
+            scene["source"] = "manuscript/chapters/04/draft/chapter-04-full-draft-v0.4.md"
             self.assertEqual(validate_scene(scene, root), [])
 
     def test_composition_must_total_100(self):
@@ -61,7 +61,7 @@ class SceneBlueprintTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             scene = valid_scene(root)
-            scene["source"] = "02_CHAPTER_01/clean/part-01.md"
+            scene["source"] = "manuscript/chapters/01/clean/part-01.md"
             self.assertIn("unsafe_source", {x["code"] for x in validate_scene(scene, root)})
 
     def test_duplicate_ids_are_reported(self):
