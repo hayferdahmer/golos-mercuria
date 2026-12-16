@@ -11,10 +11,10 @@
 
 | Анализатор | Run | Результат | Artifact |
 |---|---:|---|---:|
-| Mercury T | [49807719859](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180390) | success | 17005915006 |
-| Human Voice | [49807719762](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180004) | success | 17004004484 |
-| Psycho | [49807719813](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180434) | success | 17006090070 |
-| Scene Blueprint | [49807719790](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180176) | success | 17005566417 |
+| Mercury T | [49807719859](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807719859) | success | 17005915006 |
+| Human Voice | [49807719762](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807719762) | success | 17004004484 |
+| Psycho | [49807719813](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807719813) | success | 17006090070 |
+| Scene Blueprint | [49807719790](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807719790) | success | 17005566417 |
 
 Во всех четырёх workflow тестовые шаги и шаги анализа завершились успешно. Mercury T и Psycho анализировали полный текст v0.7; Human Voice обнаружил его в корпусе; Scene Blueprint проверил семь карточек IV, ссылающихся на тот же файл. Поскольку draft и clean побайтно совпадают и имеют один blob SHA, результаты относятся к точному тексту clean-кандидата.
 
