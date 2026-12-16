@@ -8,19 +8,19 @@
 
 1. **Глава I — «Всё по порядку»**  
    Статус: авторски утверждена.  
-   Текст: [чистовик](../02_CHAPTER_01/clean/chapter-01-final.md)
+   Текст: [чистовик](../../../manuscript/chapters/01/clean/chapter-01-final.md)
 
 2. **Глава II — «Устная часть»**  
    Статус: авторски утверждена.  
-   Текст: [чистовик](../02_CHAPTER_02/clean/chapter-02-final.md)
+   Текст: [чистовик](../../../manuscript/chapters/02/clean/chapter-02-final.md)
 
 3. **Глава III — «Остальное по чеку»**  
    Статус: авторски утверждена; v6 выпущена в main.  
-   Текст: [чистовик](../02_CHAPTER_03/clean/chapter-03-final.md)
+   Текст: [чистовик](../../../manuscript/chapters/03/clean/chapter-03-final.md)
 
 4. **Глава IV — «В работе»**  
    Статус: авторски утверждённый чистовик v0.7, выпущен в `main` через PR #31.  
-   Текст: [утверждённый чистовик](../03_CHAPTER_04/clean/chapter-04-v-rabote.md)
+   Текст: [утверждённый чистовик](../../../manuscript/chapters/04/clean/chapter-04-v-rabote.md)
 
 ## Документальные материалы
 

@@ -2,7 +2,7 @@
 
 **Дата:** 16 декабря 2026 года.  
 **Статус:** авторское направление принято к разработке; композиционная модель рабочая. Не является разрешением на написание художественных фрагментов до утверждения сценовой архитектуры.  
-**Связанные документы:** [мировая библия Цезии](caesia-world-bible-v0.1.md), [реестр персонажей](caesia-character-register-v0.1.md), [интеграция Цезии](caesia-narrative-integration-v0.1.md), [аудит исходной рукописи](caesia-original-manuscript-audit-v0.1.md), [карта документального слоя](documentary-layer-map-v0.1.md), [форма книги](book-form-and-documentary-layer-v1.md).
+**Связанные документы:** [мировая библия Цезии](caesia-world-bible-v0.1.md), [реестр персонажей](caesia-character-register-v0.1.md), [интеграция Цезии](caesia-narrative-integration-v0.1.md), [аудит исходной рукописи](caesia-original-manuscript-audit-v0.1.md), [карта документального слоя](../governance/documentary-layer-map-v0.1.md), [форма книги](../governance/book-form-and-documentary-layer-v1.md).
 
 ## 1. Авторское решение и исходная точка
 
