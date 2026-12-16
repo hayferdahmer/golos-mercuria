@@ -77,8 +77,8 @@ def validate_adjudication(data: dict[str, Any], evidence: list[dict[str, Any]], 
             raise ValueError(f"{dimension}.evidence_ids contains an unknown candidate ID.")
         if rating >= 3 and not refs:
             raise ValueError(f"{dimension}: ratings 3–5 require linked evidence.")
-        if rating == 0 and refs:
-            raise ValueError(f"{dimension}: rating 0 cannot cite positive candidates.")
+        if any(next(item for item in evidence if item["id"] == ref)["dimension"] != dimension for ref in refs):
+            raise ValueError(f"{dimension}: evidence IDs must belong to the same dimension.")
     if data.get("layer") not in config["thresholds"]:
         raise ValueError("layer must be external, caesia, or fragment.")
 
@@ -105,6 +105,22 @@ def analyze(path: str, text: str, config: dict[str, Any], adjudication: dict[str
                    "warning": "Candidate counts are not scores. No percentage is inferred by the scanner."}
     }
     if adjudication is not None:
+        manual = adjudication.get("manual_evidence", [])
+        if not isinstance(manual, list):
+            raise ValueError("manual_evidence must be a list.")
+        source_lines = text.splitlines()
+        for index, item in enumerate(manual, 1):
+            dimension, line, excerpt = item.get("dimension"), item.get("line"), item.get("excerpt")
+            if dimension not in DIMENSIONS or not isinstance(line, int) or not 1 <= line <= len(source_lines):
+                raise ValueError("Each manual evidence item needs a valid dimension and 1-based line.")
+            if not isinstance(excerpt, str) or len(excerpt.strip()) < 8 or excerpt.strip() not in source_lines[line-1]:
+                raise ValueError("Manual evidence excerpt must occur verbatim on the stated source line.")
+            evidence.append({
+                "id": f"M{index:04d}", "dimension": dimension, "candidate_term": "manual",
+                "line": line, "excerpt": excerpt.strip(), "match_context": excerpt.strip(),
+                "review_note": "Ручное текстовое свидетельство, внесённое оценщиком.",
+                "source_path": path
+            })
         validate_adjudication(adjudication, evidence, source_sha, config)
         layer = adjudication["layer"]
         score = calculate_score(adjudication["dimension_scores"], config["weights"])
