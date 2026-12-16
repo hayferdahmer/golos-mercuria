@@ -1,13 +1,13 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Голос Меркурия — Захаров Ярослав" width="100%">
-  <p><code>ПСИХОЛОГИЧЕСКИЙ РОМАН</code> &nbsp;·&nbsp; <code>АВТОРСКИЙ ПРОЕКТ</code></p>
-  <table align="center"><tr><td align="center"><strong>04</strong><br><sub>ГЛАВЫ УТВЕРЖДЕНЫ</sub></td><td align="center"><strong>ПРОДОЛЖЕНИЕ</strong><br><sub>СЛЕДУЮЩИЙ ЭТАП</sub></td><td align="center"><strong>☿</strong><br><sub>АВТОРСКИЙ ПРОЕКТ</sub></td></tr></table>
+  <img src="assets/banner-art.jpg" alt="Голос Меркурия — Захаров Ярослав" width="100%">
+  <p><em>ПСИХОЛОГИЧЕСКИЙ РОМАН</em> &nbsp;·&nbsp; <em>АВТОРСКИЙ ПРОЕКТ</em></p>
+  <p>❧ &nbsp; <strong>ЧЕТЫРЕ ГЛАВЫ УТВЕРЖДЕНЫ</strong> &nbsp; ✦ &nbsp; <strong>ПРОДОЛЖЕНИЕ — В РАБОТЕ</strong> &nbsp; ✦ &nbsp; <strong>☿</strong> &nbsp; ❧</p>
 </div>
 
 ---
 
 <details>
-<summary><strong>Оглавление</strong></summary>
+<summary><strong>❧ &nbsp; ОГЛАВЛЕНИЕ &nbsp; <sup>01</sup></strong></summary>
 
 - [I. Всё по порядку](02_CHAPTER_01/clean/chapter-01-final.md) — утверждённый чистовик
 - [II. Устная часть](02_CHAPTER_02/clean/chapter-02-final.md) — утверждённый чистовик
@@ -17,7 +17,7 @@
 </details>
 
 <details>
-<summary><strong>Навигация</strong></summary>
+<summary><strong>⌘ &nbsp; НАВИГАЦИЯ &nbsp; <sup>02</sup></strong></summary>
 
 - [Навигация по проекту](00_ARCHITECTURE/START_HERE.md) — карта материалов, решений и рабочих источников.
 - [Рабочий процесс](WORKFLOW.md) — порядок работы над рукописью.
@@ -27,7 +27,7 @@
 </details>
 
 <details>
-<summary><strong>О книге</strong></summary>
+<summary><strong>✦ &nbsp; О КНИГЕ &nbsp; <sup>03</sup></strong></summary>
 
 «Голос Меркурия» — психологический роман Захарова Ярослава о памяти, восприятии и человеке. Его герои пытаются удержать то, что знают, переживают и способны подтвердить. Мистическое остаётся на границе объяснимого; человеческие причины не уступают ему по силе.
 
@@ -36,7 +36,7 @@
 </details>
 
 <details>
-<summary><strong>Рабочая документация</strong></summary>
+<summary><strong>☷ &nbsp; РАБОЧАЯ ДОКУМЕНТАЦИЯ &nbsp; <sup>04</sup></strong></summary>
 
 Внутренние материалы вынесены из читательского маршрута. Они включают архитектуру глав, правила письма, исследовательские источники, устройство Цезии и инструменты анализа текста.
 
