@@ -10,13 +10,15 @@
   <clipPath id="frame"><rect width="1200" height="360" rx="8"/></clipPath>
 </defs>
 <style>
-  .breath{transform-origin:690px 160px;animation:breathe 12s ease-in-out infinite}
-  .light{animation:lightpass 18s ease-in-out infinite alternate}
-  .water{animation:water 9s ease-in-out infinite}
+  .breath{transform-origin:690px 160px}
   @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
   @keyframes lightpass{0%{opacity:.12;transform:translateX(-22px)}100%{opacity:.34;transform:translateX(26px)}}
   @keyframes water{0%,100%{opacity:.22;transform:translateY(0)}50%{opacity:.36;transform:translateY(2px)}}
-  @media(prefers-reduced-motion:reduce){.breath,.light,.water{animation:none!important}}
+  @media(prefers-reduced-motion:no-preference){
+    .breath{animation:breathe 12s ease-in-out infinite}
+    .light{animation:lightpass 18s ease-in-out infinite alternate}
+    .water{animation:water 9s ease-in-out infinite}
+  }
 </style>
 <g clip-path="url(#frame)">
   <rect width="1200" height="360" fill="url(#bg)"/>
