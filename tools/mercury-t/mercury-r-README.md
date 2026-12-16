@@ -64,3 +64,6 @@ Mercury-R — отдельный модуль Mercury T для доказате�
 ## Методы художественной реализации
 
 В adjudication JSON можно добавить `artistic_methods`: массив объектов с `method`, `note` и `evidence_ids`. Допустимые коды: `direct_depiction`, `subjective_perception`, `sensory_specificity`, `dialogue_behavior`, `relationship_dynamics`, `consequences`, `documentary_form`, `contrast`, `ellipsis_fragmentation`, `altered_state`. Каждый метод должен быть связан хотя бы с одним найденным или ручным evidence ID. Это описательная разметка, а не дополнительный источник баллов.
+
+
+Поиск по структурному каталогу: `PYTHONPATH=tools/mercury-t python -m mercury_t.mercury_r_knowledge "position bias"`. Можно ограничить измерением через `--dimension adult_emotional_intensity`. Текущая версия ищет по метаданным и редакторским аннотациям, не по полнотекстовому содержимому книг и форумов.
