@@ -7,7 +7,6 @@
   <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b9b80"/><stop offset=".38" stop-color="#59665f"/><stop offset="1" stop-color="#202d2d"/></linearGradient>
   <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b805f"/><stop offset=".5" stop-color="#d0c29a"/><stop offset="1" stop-color="#8f8464"/></linearGradient>
   <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
-  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .58 0 0 0 0 .52 0 0 0 .08 0"/></filter>
   <clipPath id="frame"><rect width="1200" height="360" rx="8"/></clipPath>
 </defs>
 <style>
@@ -40,7 +39,6 @@
     <g fill="#c4ad78" opacity=".58"><rect x="858" y="250" width="5" height="9"/><rect x="927" y="224" width="5" height="10"/><rect x="979" y="248" width="5" height="9"/><rect x="1083" y="239" width="5" height="9"/><rect x="1141" y="263" width="5" height="8"/></g>
     <path class="water" d="M770 304c80-4 125 5 190 1s117-4 240 1v25H770Z" fill="#718079" opacity=".22"/>
   </g>
-  <rect width="1200" height="360" filter="url(#grain)" opacity=".18"/>
   <g fill="url(#gold)">
     <text x="74" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="8">ГОЛОС</text>
     <text x="72" y="207" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="5">МЕРКУРИЯ</text>
