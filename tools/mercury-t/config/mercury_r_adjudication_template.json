@@ -1,0 +1,33 @@
+{
+  "schema_version": "mercury-r-adjudication/1.0",
+  "source_sha256": "REPLACE_WITH_SHA256_FROM_REPORT",
+  "layer": "external",
+  "dimension_scores": {
+    "sexuality_intimacy": {
+      "rating": 0,
+      "rationale": "Опишите сцену, степень воплощения и влияние на отношения/выбор.",
+      "evidence_ids": []
+    },
+    "psychoactive_states": {
+      "rating": 0,
+      "rationale": "Опишите сцену, степень воплощения и последствия либо обоснуйте отсутствие.",
+      "evidence_ids": []
+    },
+    "violence_coercion": {
+      "rating": 0,
+      "rationale": "Опишите сцену, степень воплощения, агентность и последствия либо обоснуйте отсутствие.",
+      "evidence_ids": []
+    },
+    "embodiment_physiology": {
+      "rating": 0,
+      "rationale": "Опишите конкретную телесную/физиологическую реализацию либо обоснуйте отсутствие.",
+      "evidence_ids": []
+    },
+    "adult_emotional_intensity": {
+      "rating": 0,
+      "rationale": "Опишите взрослую эмоциональную интенсивность и её драматургическую функцию.",
+      "evidence_ids": []
+    }
+  },
+  "manual_evidence": []
+}
