@@ -1,0 +1,118 @@
+{
+  "schema_version": "mercury-r-source-library/1.0",
+  "policy": "Metadata and short annotations only unless explicit lawful storage/processing rights are recorded.",
+  "sources": [
+    {
+      "id": "MR-AUTHOR-001",
+      "title": "Художественная полнота и шкала Mercury-R",
+      "author": "Автор проекта",
+      "year": 2026,
+      "type": "author_normative",
+      "trust_level": "A",
+      "url": "project/writing-rules/artistic-fullness-and-mercury-r.md",
+      "rights": "Project-owned author-approved text",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Sole normative source for weights, levels and thresholds."
+    },
+    {
+      "id": "MR-METHOD-001",
+      "title": "Content Analysis: An Introduction to Its Methodology, 4th ed.",
+      "author": "Klaus Krippendorff",
+      "year": 2018,
+      "type": "academic_book",
+      "trust_level": "B",
+      "url": "https://us.sagepub.com/en-us/nam/content-analysis/book258450",
+      "rights": "Bibliographic metadata only; no full-text copy",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Content analysis, coding units and reliability."
+    },
+    {
+      "id": "MR-METHOD-002",
+      "title": "Answering the Call for a Standard Reliability Measure for Coding Data",
+      "author": "Hayes and Krippendorff",
+      "year": 2007,
+      "type": "peer_reviewed_article",
+      "trust_level": "B",
+      "url": "https://doi.org/10.1080/19312450709336664",
+      "rights": "Bibliographic metadata and citation",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Krippendorff alpha and reliability in coding."
+    },
+    {
+      "id": "MR-METHOD-003",
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "author": "Shi et al.",
+      "year": 2024,
+      "type": "preprint",
+      "trust_level": "B",
+      "url": "https://arxiv.org/abs/2406.07791",
+      "rights": "Public abstract and metadata; verify license before retaining full text",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Position bias, repeatability and order-swapping tests."
+    },
+    {
+      "id": "MR-METHOD-004",
+      "title": "Humans or LLMs as the Judge? A Study on Judgement Bias",
+      "author": "Chen et al.",
+      "year": 2024,
+      "type": "peer_reviewed_conference_paper",
+      "trust_level": "B",
+      "url": "https://aclanthology.org/2024.emnlp-main.474/",
+      "rights": "Public bibliographic record; follow publisher license for text",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Human and model evaluator biases."
+    },
+    {
+      "id": "MR-METHOD-005",
+      "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
+      "author": "Thomas Wiese",
+      "year": 2026,
+      "type": "open_access_article",
+      "trust_level": "B",
+      "url": "https://doi.org/10.1371/journal.pone.0339920",
+      "rights": "Open access; check article license and attribution before retaining text",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Human anchoring and model drift."
+    },
+    {
+      "id": "MR-METHOD-006",
+      "title": "Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across Agreement, Consistency, and Bias",
+      "author": "Norman, Rivera and Hughes",
+      "year": 2026,
+      "type": "preprint",
+      "trust_level": "B",
+      "url": "https://arxiv.org/abs/2606.19544",
+      "rights": "Public abstract and metadata; verify license before retaining full text",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Agreement, validity, consistency and bias audits."
+    },
+    {
+      "id": "MR-LEGAL-001",
+      "title": "Directive (EU) 2019/790 on copyright and related rights in the Digital Single Market",
+      "author": "European Parliament and Council",
+      "year": 2019,
+      "type": "legal_text",
+      "trust_level": "B",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=celex%3A32019L0790",
+      "rights": "Official legal text; applicability requires jurisdiction-specific review",
+      "dimensions": [
+        "all"
+      ],
+      "role": "Legal context for text and data mining; lawful access and opt-out conditions."
+    }
+  ]
+}

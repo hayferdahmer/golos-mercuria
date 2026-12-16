@@ -128,3 +128,10 @@ Workflow: ../../.github/workflows/mercury-human-voice.yml. Отчёт: human-voi
 ## Расположение в репозитории
 
 Mercury T находится в `tools/mercury-t/`: здесь размещены исходный код, конфигурации, тесты и техническая документация. Художественные тексты находятся отдельно в `manuscript/chapters/`; анализаторы читают их и не изменяют. Все команды выше запускаются из корня репозитория, если явно не указано иное.
+
+
+## Mercury-R — доказательная оценка взрослого художественного диапазона
+
+Новый модуль Mercury-R ищет текстовые кандидаты, формирует evidence-пакет, проверяет привязку к SHA-256 исходника и рассчитывает авторскую взвешенную шкалу только после заполнения пяти человеческих оценок. Он не выводит процент из частоты слов. Руководство: [mercury-r-README.md](mercury-r-README.md). Исследовательская библиотека и протокол калибровки: [knowledge/mercury_r/](knowledge/mercury_r/README.md).
+
+Запуск: `PYTHONPATH=tools/mercury-t python -m mercury_t.mercury_r manuscript/chapters/01/clean/chapter-01-final.md --layer external`.

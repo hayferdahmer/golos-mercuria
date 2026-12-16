@@ -1,0 +1,86 @@
+{
+  "schema_version": "mercury-r-calibration-item/1.0",
+  "item_id": "MR-CAL-0001",
+  "source": {
+    "kind": "project_owned_text",
+    "path": "",
+    "sha256": "",
+    "line_start": 0,
+    "line_end": 0
+  },
+  "rubric_version": "1.0",
+  "narrative_layer": "external",
+  "excerpt": "",
+  "annotators": [
+    {
+      "annotator_id": "A",
+      "blind": true,
+      "dimension_scores": {
+        "sexuality_intimacy": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "psychoactive_states": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "violence_coercion": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "embodiment_physiology": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "adult_emotional_intensity": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        }
+      }
+    },
+    {
+      "annotator_id": "B",
+      "blind": true,
+      "dimension_scores": {
+        "sexuality_intimacy": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "psychoactive_states": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "violence_coercion": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "embodiment_physiology": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        },
+        "adult_emotional_intensity": {
+          "rating": null,
+          "rationale": "",
+          "evidence_spans": []
+        }
+      }
+    }
+  ],
+  "adjudication": {
+    "status": "not_started",
+    "dimension_scores": {},
+    "rationale": ""
+  },
+  "split": "unassigned",
+  "created_at": "YYYY-MM-DD",
+  "notes": ""
+}
