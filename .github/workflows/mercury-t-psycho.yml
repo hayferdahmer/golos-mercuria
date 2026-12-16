@@ -3,19 +3,19 @@ name: Mercury T | Psycho — reader engagement diagnostics
 on:
   push:
     paths:
-      - "02_CHAPTER_*/draft/**/*.md"
-      - "02_CHAPTER_*/draft/*.md"
-      - "03_CHAPTER_*/draft/**/*.md"
-      - "03_CHAPTER_*/draft/*.md"
-      - "06_TEXT_ANALYZER/**"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "tools/mercury-t/**"
       - ".github/workflows/mercury-t-psycho.yml"
   pull_request:
     paths:
-      - "03_CHAPTER_*/draft/**/*.md"
-      - "03_CHAPTER_*/draft/*.md"
-      - "02_CHAPTER_*/draft/**/*.md"
-      - "02_CHAPTER_*/draft/*.md"
-      - "06_TEXT_ANALYZER/**"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "manuscript/chapters/*/draft/**/*.md"
+      - "manuscript/chapters/*/draft/*.md"
+      - "tools/mercury-t/**"
   workflow_dispatch:
 
 permissions:
@@ -40,24 +40,24 @@ jobs:
           python-version: "3.12"
 
       - name: Run full test suite
-        working-directory: 06_TEXT_ANALYZER
+        working-directory: tools/mercury-t
         run: |
           python -m compileall -q mercury_t tests
           python -m unittest discover -s tests -v
 
       - name: Analyze all manuscript drafts
         run: |
-          PYTHONPATH=06_TEXT_ANALYZER python -m mercury_t.psycho_analyzer \
+          PYTHONPATH=tools/mercury-t python -m mercury_t.psycho_analyzer \
             --discover-drafts \
-            --rules 06_TEXT_ANALYZER/config/psycho_rules.json \
-            --output 06_TEXT_ANALYZER/reports/psycho-report.json \
-            --summary 06_TEXT_ANALYZER/reports/psycho-report.md
+            --rules tools/mercury-t/config/psycho_rules.json \
+            --output tools/mercury-t/reports/psycho-report.json \
+            --summary tools/mercury-t/reports/psycho-report.md
 
       - name: Publish report to workflow summary
         if: always()
         run: |
-          if [ -f 06_TEXT_ANALYZER/reports/psycho-report.md ]; then
-            cat 06_TEXT_ANALYZER/reports/psycho-report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f tools/mercury-t/reports/psycho-report.md ]; then
+            cat tools/mercury-t/reports/psycho-report.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Mercury T | Psycho report was not generated." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -68,7 +68,7 @@ jobs:
         with:
           name: mercury-t-psycho-report
           path: |
-            06_TEXT_ANALYZER/reports/psycho-report.json
-            06_TEXT_ANALYZER/reports/psycho-report.md
+            tools/mercury-t/reports/psycho-report.json
+            tools/mercury-t/reports/psycho-report.md
           if-no-files-found: warn
           retention-days: 14
