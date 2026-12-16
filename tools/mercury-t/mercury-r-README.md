@@ -59,3 +59,8 @@ Mercury-R — отдельный модуль Mercury T для доказате�
 ## Исследовательская база
 
 Структурный реестр источников: `knowledge/mercury_r/sources.json`. Сейчас это стартовый каталог методологических и нормативных ссылок, а не полнотекстовая библиотека форумов и книг. Полнотекстовое наполнение возможно только после проверки лицензии, условий доступа, приватности и прав на обработку. Источники не выставляют баллы.
+
+
+## Методы художественной реализации
+
+В adjudication JSON можно добавить `artistic_methods`: массив объектов с `method`, `note` и `evidence_ids`. Допустимые коды: `direct_depiction`, `subjective_perception`, `sensory_specificity`, `dialogue_behavior`, `relationship_dynamics`, `consequences`, `documentary_form`, `contrast`, `ellipsis_fragmentation`, `altered_state`. Каждый метод должен быть связан хотя бы с одним найденным или ручным evidence ID. Это описательная разметка, а не дополнительный источник баллов.
