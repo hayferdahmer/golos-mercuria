@@ -28,7 +28,7 @@ class MercuryRTests(unittest.TestCase):
         self.assertEqual(calculate_score(scores, CONFIG["weights"])["score_percent"], 55)
 
     def test_human_adjudication_is_source_bound_and_thresholded(self):
-        text = "Она хотела близости, но боялась признаться ему. Их поцелуй изменил отношения."
+        text = "Она хотела близости, но боялась признаться ему. Их поцелуй изменил отношения. Позже ревность разрушила доверие."
         report = analyze("sample.md", text, CONFIG)
         ids = [x["id"] for x in report["evidence_candidates"]]
         adjudication = {
