@@ -5,6 +5,8 @@ on:
     paths:
       - "02_CHAPTER_*/draft/**/*.md"
       - "02_CHAPTER_*/draft/*.md"
+      - "03_CHAPTER_*/draft/**/*.md"
+      - "03_CHAPTER_*/draft/*.md"
       - "06_TEXT_ANALYZER/**"
       - ".github/workflows/mercury-t-psycho.yml"
   pull_request:

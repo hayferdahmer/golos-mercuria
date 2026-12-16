@@ -136,7 +136,7 @@ def render_markdown(result: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Mercury T | Psycho — cross-section and cross-chapter engagement diagnostics")
     parser.add_argument("paths", nargs="*", help="Markdown manuscript files")
-    parser.add_argument("--discover-drafts", action="store_true", help="scan 02_CHAPTER_*/draft recursively")
+    parser.add_argument("--discover-drafts", action="store_true", help="scan 02_CHAPTER_*/draft and latest full 03_CHAPTER_*/draft recursively")
     parser.add_argument("--root", default=".")
     parser.add_argument("--rules", default="06_TEXT_ANALYZER/config/psycho_rules.json")
     parser.add_argument("--story-bible", default="06_TEXT_ANALYZER/config/story_bible.json", help="author-controlled canon and reader-memory registry")
