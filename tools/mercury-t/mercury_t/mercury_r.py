@@ -109,12 +109,17 @@ def analyze(path: str, text: str, config: dict[str, Any], adjudication: dict[str
         if not isinstance(manual, list):
             raise ValueError("manual_evidence must be a list.")
         source_lines = text.splitlines()
+        prose_lines = prose_view(text).splitlines()
         for index, item in enumerate(manual, 1):
+            if not isinstance(item, dict):
+                raise ValueError("Each manual evidence item must be an object.")
             dimension, line, excerpt = item.get("dimension"), item.get("line"), item.get("excerpt")
             if dimension not in DIMENSIONS or not isinstance(line, int) or not 1 <= line <= len(source_lines):
                 raise ValueError("Each manual evidence item needs a valid dimension and 1-based line.")
-            if not isinstance(excerpt, str) or len(excerpt.strip()) < 8 or excerpt.strip() not in source_lines[line-1]:
-                raise ValueError("Manual evidence excerpt must occur verbatim on the stated source line.")
+            if (not isinstance(excerpt, str) or len(excerpt.strip()) < 8
+                    or excerpt.strip() not in source_lines[line-1]
+                    or excerpt.strip() not in prose_lines[line-1]):
+                raise ValueError("Manual evidence excerpt must occur verbatim in prose on the stated source line.")
             evidence.append({
                 "id": f"M{index:04d}", "dimension": dimension, "candidate_term": "manual",
                 "line": line, "excerpt": excerpt.strip(), "match_context": excerpt.strip(),
@@ -187,7 +192,10 @@ def main() -> int:
     adjudication = None
     if args.adjudication:
         adjudication = json.loads(Path(args.adjudication).read_text(encoding="utf-8"))
-        adjudication.setdefault("layer", args.layer)
+        if "layer" not in adjudication:
+            adjudication["layer"] = args.layer
+        elif adjudication["layer"] != args.layer:
+            raise ValueError("CLI --layer must match adjudication JSON layer; refusing silent threshold mismatch.")
     report = analyze(source_path.as_posix(), text, config, adjudication)
     output, summary = Path(args.output), Path(args.summary)
     output.parent.mkdir(parents=True, exist_ok=True)
