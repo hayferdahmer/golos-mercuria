@@ -18,6 +18,8 @@
 - [Рабочий процесс](../../WORKFLOW.md).
 - [Стилевая хартия](../writing-rules/style-charter.md), [стилистический состав](../writing-rules/style-composition.md), [архитектура сцены](../writing-rules/scene-design.md).
 - [Стандарт живого авторского голоса](../writing-rules/human-voice-standard.md).
+- [Художественная полнота и Mercury-R](../writing-rules/artistic-fullness-and-mercury-r.md) — обязательная шкала взрослого диапазона и редакторский аудит.
+- [Требования к Blueprint глав](chapters/blueprint-requirements-v1.md) — причинность, POV, continuity, персонажные дуги, отношения, женская агентность, эмоциональная амплитуда и Mercury-R.
 - [Архитектура глав I–IV](chapters/README.md).
 
 ## Исследования и инструменты
