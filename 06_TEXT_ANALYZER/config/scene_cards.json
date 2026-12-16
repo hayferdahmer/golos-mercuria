@@ -786,8 +786,8 @@
     {
       "id": "ch04-scene-01-morning",
       "title": "Утро и дорога Никиты",
-      "source": "03_CHAPTER_04/clean/chapter-04-v-rabote.md",
-      "status": "release_candidate",
+      "source": "03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md",
+      "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Вернуть читателя к самостоятельной жизни и рабочему дню Никиты.",
         "pov": "Близкая третья персона Никиты.",
@@ -820,8 +820,8 @@
     {
       "id": "ch04-scene-02-clinic",
       "title": "Незакрытая передача",
-      "source": "03_CHAPTER_04/clean/chapter-04-v-rabote.md",
-      "status": "release_candidate",
+      "source": "03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md",
+      "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Превратить профессиональный принцип Никиты в конкретный выбор с ценой.",
         "pov": "Близкая третья персона Никиты.",
@@ -854,8 +854,8 @@
     {
       "id": "ch04-scene-03-sokolov",
       "title": "Разговор с Соколовым",
-      "source": "03_CHAPTER_04/clean/chapter-04-v-rabote.md",
-      "status": "release_candidate",
+      "source": "03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md",
+      "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Продолжить P-03 и P-05, обозначив предел ответственности Никиты.",
         "pov": "Близкая третья персона Никиты.",
@@ -888,8 +888,8 @@
     {
       "id": "ch04-scene-04-message-ilya",
       "title": "Сообщение Ильи",
-      "source": "03_CHAPTER_04/clean/chapter-04-v-rabote.md",
-      "status": "release_candidate",
+      "source": "03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md",
+      "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Перевести Никиту от клинической работы к вечернему контакту.",
         "pov": "Близкая третья персона Никиты.",
@@ -922,8 +922,8 @@
     {
       "id": "ch04-scene-05-friends",
       "title": "Вечер с Ильёй и Романом",
-      "source": "03_CHAPTER_04/clean/chapter-04-v-rabote.md",
-      "status": "release_candidate",
+      "source": "03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md",
+      "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Показать человеческую жизнь Никиты и цену усталости.",
         "pov": "Близкая третья персона Никиты.",
@@ -956,8 +956,8 @@
     {
       "id": "ch04-scene-06-caesia",
       "title": "Тимур и книга Хайфера",
-      "source": "03_CHAPTER_04/clean/chapter-04-v-rabote.md",
-      "status": "release_candidate",
+      "source": "03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md",
+      "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Дать доступ к Цезии через установленного владельца книги.",
         "pov": "Короткая внешняя рамка через действие Тимура; внутри — авторский голос, газетный регистр и близкая третья персона Шлаха.",
@@ -990,8 +990,8 @@
     {
       "id": "ch04-scene-07-next-morning",
       "title": "Следующее утро",
-      "source": "03_CHAPTER_04/clean/chapter-04-v-rabote.md",
-      "status": "release_candidate",
+      "source": "03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md",
+      "status": "editorial_hypothesis",
       "dramatic": {
         "purpose": "Показать материальное последствие решения Никиты.",
         "pov": "Близкая третья персона Никиты.",
