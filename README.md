@@ -41,6 +41,17 @@
 
 </details>
 
+<details open>
+<summary><strong>Глава IV — «В работе» · выпускной кандидат</strong></summary>
+
+[**Читать главу целиком →**](03_CHAPTER_04/clean/chapter-04-v-rabote.md)
+
+Редакция v0.7. Название утверждено автором; выпускной PR ожидает финального подтверждения. Историческая v0.6 сохранена.
+
+[README главы IV](03_CHAPTER_04/README.md) · [аудит выпуска](03_CHAPTER_04/chapter-04-release-audit-v0.1.md)
+
+</details>
+
 ## С чего начать
 
 | Если нужно… | Открыть |
