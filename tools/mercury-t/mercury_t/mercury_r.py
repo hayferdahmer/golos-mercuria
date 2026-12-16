@@ -122,10 +122,24 @@ def analyze(path: str, text: str, config: dict[str, Any], adjudication: dict[str
                 "source_path": path
             })
         validate_adjudication(adjudication, evidence, source_sha, config)
+        methods = adjudication.get("artistic_methods", [])
+        if not isinstance(methods, list):
+            raise ValueError("artistic_methods must be a list.")
+        allowed_methods = set(config.get("artistic_methods", []))
+        allowed_ids = {item["id"] for item in evidence}
+        for method in methods:
+            if not isinstance(method, dict) or method.get("method") not in allowed_methods:
+                raise ValueError("Each artistic method must use a controlled method ID.")
+            refs = method.get("evidence_ids", [])
+            if not isinstance(refs, list) or not refs or any(ref not in allowed_ids for ref in refs):
+                raise ValueError("Each artistic method needs at least one valid evidence ID.")
+            if not isinstance(method.get("note"), str) or len(method["note"].strip()) < 8:
+                raise ValueError("Each artistic method needs a short explanatory note.")
         layer = adjudication["layer"]
         score = calculate_score(adjudication["dimension_scores"], config["weights"])
         minimum = config["thresholds"][layer]
-        result.update({"status": "HUMAN_ADJUDICATED", "layer": layer, "adjudication": adjudication, "score": score,
+        result.update({"status": "HUMAN_ADJUDICATED", "layer": layer, "adjudication": adjudication,
+                       "artistic_methods": methods, "score": score,
                        "threshold": {"minimum": minimum, "status": "PASS" if score["score_percent"] >= minimum else "BELOW_THRESHOLD"}})
     return result
 
@@ -142,6 +156,13 @@ def render_markdown(report: dict[str, Any]) -> str:
         for key, item in report["score"]["contributions"].items():
             rationale = report["adjudication"]["dimension_scores"][key]["rationale"].replace("|", "\\|").replace("\n", " ")
             lines.append(f"| {key} | {item['rating']}/5 | {item['weight']}% | {item['contribution']:.1f} п.п. | {rationale} |")
+        lines.append("")
+        lines += ["## Использованные художественные методы", ""]
+        if report.get("artistic_methods"):
+            for method in report["artistic_methods"]:
+                lines.append(f"- {method['method']}: {method['note']} (evidence: {', '.join(method['evidence_ids'])})")
+        else:
+            lines.append("Методы не размечены.")
         lines.append("")
     lines += ["## Кандидаты текстовых свидетельств", ""]
     if not report["evidence_candidates"]:
