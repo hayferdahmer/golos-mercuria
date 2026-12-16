@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/banner.svg" alt="Голос Меркурия — Захаров Ярослав" width="100%">
-  <p><code>ПСИХОЛОГИЧЕСКИЙ РОМАН</code> &nbsp;·&nbsp; <code>АВТОРСКИЙ ПРОЕКТ</code> &nbsp;·&nbsp; <code>18+</code></p>
+  <p><code>ПСИХОЛОГИЧЕСКИЙ РОМАН</code> &nbsp;·&nbsp; <code>АВТОРСКИЙ ПРОЕКТ</code></p>
   <p><strong>Главы I–IV утверждены</strong> &nbsp;·&nbsp; Следующий этап — V–VI</p>
 </div>
 
