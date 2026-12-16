@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/banner.svg" alt="Голос Меркурия — Захаров Ярослав" width="100%">
   <p><code>ПСИХОЛОГИЧЕСКИЙ РОМАН</code> &nbsp;·&nbsp; <code>АВТОРСКИЙ ПРОЕКТ</code></p>
-  <table align="center"><tr><td align="center"><strong>04</strong><br><sub>ГЛАВЫ УТВЕРЖДЕНЫ</sub></td><td align="center"><strong>V–VI</strong><br><sub>СЛЕДУЮЩИЙ ЭТАП</sub></td><td align="center"><strong>☿</strong><br><sub>АВТОРСКИЙ ПРОЕКТ</sub></td></tr></table>
+  <table align="center"><tr><td align="center"><strong>04</strong><br><sub>ГЛАВЫ УТВЕРЖДЕНЫ</sub></td><td align="center"><strong>ПРОДОЛЖЕНИЕ</strong><br><sub>СЛЕДУЮЩИЙ ЭТАП</sub></td><td align="center"><strong>☿</strong><br><sub>АВТОРСКИЙ ПРОЕКТ</sub></td></tr></table>
 </div>
 
 ---
