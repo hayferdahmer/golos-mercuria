@@ -4,7 +4,7 @@
 **Идентичный редакционный файл:** `03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md`  
 **Общий blob SHA:** `ec7153691e5a4e86d61edfc34a02572a0d281f4d`  
 **Commit SHA проверок:** `5f9d61b00d0391af2980d8423412dcbac8be8252`  
-**PR:** [#31 — Глава IV «В работе»: выпускной кандидат v0.7](https://github.com/hayferdahmer/golos-mercuria/pull/31)  
+**PR:** [#31 — Глава IV «В работе»: выпуск v0.7](https://github.com/hayferdahmer/golos-mercuria/pull/31)  
 **Статус:** все четыре workflow завершились успешно; ни один сигнал не стал автоматической правкой текста.
 
 ## 1. Запуски
