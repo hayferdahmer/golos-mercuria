@@ -32,9 +32,9 @@ def validate_scene(scene: dict, root: Path) -> list[dict]:
     if isinstance(source, str) and source:
         rel = Path(source)
         if rel.is_absolute() or ".." in rel.parts or "draft" not in rel.parts or not source.endswith(".md"):
-            issue("unsafe_source", "Источник должен указывать на Markdown-файл внутри 02_CHAPTER_*/draft/.")
-        elif not rel.parts[0].startswith("02_CHAPTER_"):
-            issue("source_outside_chapter", "Источник карточки должен находиться в каталоге главы.")
+            issue("unsafe_source", "Источник должен указывать на Markdown-файл внутри каталога главы /draft/.")
+        elif not rel.parts[0].startswith(("02_CHAPTER_", "03_CHAPTER_")):
+            issue("source_outside_chapter", "Источник карточки должен находиться в каталоге 02_CHAPTER_* или 03_CHAPTER_*.")
         elif not (root / rel).is_file():
             issue("source_missing", f"Файл рукописи не найден: {source}")
 

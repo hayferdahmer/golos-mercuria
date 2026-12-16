@@ -26,6 +26,16 @@ class SceneBlueprintTests(unittest.TestCase):
             root = Path(tmp)
             self.assertEqual(validate_scene(valid_scene(root), root), [])
 
+    def test_chapter_iv_draft_source_is_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            draft = root / "03_CHAPTER_04" / "draft"
+            draft.mkdir(parents=True)
+            (draft / "chapter-04-full-draft-v0.4.md").write_text("Тест.", encoding="utf-8")
+            scene = valid_scene(root)
+            scene["source"] = "03_CHAPTER_04/draft/chapter-04-full-draft-v0.4.md"
+            self.assertEqual(validate_scene(scene, root), [])
+
     def test_composition_must_total_100(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

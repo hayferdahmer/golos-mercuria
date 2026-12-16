@@ -22,6 +22,17 @@ class DraftDiscoveryTests(unittest.TestCase):
             found = [Path(path).relative_to(tmp).as_posix() for path in discover_drafts(tmp)]
             self.assertEqual(found, ["02_CHAPTER_01/draft/part-01.md"])
 
+    def test_chapter_iv_uses_only_latest_full_draft_not_scene_fragments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = Path(tmp) / "03_CHAPTER_04" / "draft"
+            draft.mkdir(parents=True)
+            (draft / "chapter-04-full-draft-v0.3.md").write_text("Старая сборка.", encoding="utf-8")
+            (draft / "chapter-04-full-draft-v0.4.md").write_text("Новая сборка.", encoding="utf-8")
+            (draft / "scene-01-morning-v1.md").write_text("Отдельная сцена.", encoding="utf-8")
+            (draft / "scene-06-caesia-insert-v3.md").write_text("Вставка.", encoding="utf-8")
+            found = [Path(path).relative_to(tmp).as_posix() for path in discover_drafts(tmp)]
+            self.assertEqual(found, ["03_CHAPTER_04/draft/chapter-04-full-draft-v0.4.md"])
+
     def test_short_real_scene_is_not_filtered_by_length(self):
         with tempfile.TemporaryDirectory() as tmp:
             draft = Path(tmp) / "02_CHAPTER_01" / "draft"
