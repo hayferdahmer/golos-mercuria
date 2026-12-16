@@ -1,8 +1,11 @@
 <div align="center">
   <img src="assets/banner-art.jpg" alt="Голос Меркурия — Захаров Ярослав" width="100%">
   <p><em>ПСИХОЛОГИЧЕСКИЙ РОМАН</em> &nbsp;·&nbsp; <em>АВТОРСКИЙ ПРОЕКТ</em></p>
-  <p>❧ &nbsp; <strong>ЧЕТЫРЕ ГЛАВЫ УТВЕРЖДЕНЫ</strong> &nbsp; ✦ &nbsp; <strong>ПРОДОЛЖЕНИЕ — В РАБОТЕ</strong> &nbsp; ✦ &nbsp; <strong>☿</strong> &nbsp; ❧</p>
 </div>
+
+### Статус проекта
+
+Главы I–IV утверждены · Продолжение в работе
 
 ---
 
