@@ -7,6 +7,8 @@ on:
       - "02_CHAPTER_*/draft/*.md"
       - "03_CHAPTER_*/draft/**/*.md"
       - "03_CHAPTER_*/draft/*.md"
+      - "03_CHAPTER_*/draft/**/*.md"
+      - "03_CHAPTER_*/draft/*.md"
       - "06_TEXT_ANALYZER/**"
       - ".github/workflows/mercury-t.yml"
   pull_request:
