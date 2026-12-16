@@ -27,10 +27,15 @@ def discover_manuscripts(root: Path) -> list[Path]:
                 found.extend(p for p in sorted(base.rglob("*.md")) if p.name not in SKIP_NAMES)
     # Chapter IV has a canonical full build under 03_CHAPTER_04/draft.
     # Reuse the selector to exclude old full versions and individual scene fragments.
-    found.extend(
-        Path(path) for path in discover_drafts(str(root))
-        if Path(path).parts and Path(path).parts[0].startswith("03_CHAPTER_")
-    )
+    root = root.resolve()
+    for path in discover_drafts(str(root)):
+        candidate = Path(path)
+        try:
+            relative = candidate.relative_to(root)
+        except ValueError:
+            continue
+        if relative.parts and relative.parts[0].startswith("03_CHAPTER_"):
+            found.append(candidate)
     return found
 
 
