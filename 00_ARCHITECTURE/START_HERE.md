@@ -22,7 +22,7 @@
 | Проектировать оглавление и документальные вставки | [Архитектура книги и документальных материалов](book-form-and-documentary-layer-v1.md) |
 | Проверить конкретные функции, ограничения и возможные места документальных материалов | [Карта документального слоя v0.1](documentary-layer-map-v0.1.md) |
 | Изучить мир Цезии и Фрактлэнда | [Мировая библия](caesia-world-bible-v0.1.md) · [реестр персонажей](caesia-character-register-v0.1.md) · [интеграция в роман](caesia-narrative-integration-v0.1.md) · [причинные профили и отношения](caesia-character-causality-v0.1.md) |
-| Пересобрать исходную рукопись Цезии | [Аудит исходного материала](caesia-original-manuscript-audit-v0.1.md) · [причинная архитектура](caesia-causal-architecture-v0.1.md) · [хронология и POV](caesia-timeline-pov-ledger-v0.1.md) |
+| Пересобрать и переписать книгу Цезии | [Авторский голос и стандарт письма](caesia-writing-charter-v0.1.md) · [карточка сцены](caesia-scene-blueprint-template-v0.1.md) · [аудит исходного материала](caesia-original-manuscript-audit-v0.1.md) · [причинная архитектура](caesia-causal-architecture-v0.1.md) · [хронология и POV](caesia-timeline-pov-ledger-v0.1.md) |
 | Работать с интенсивностью IV–VI без морализаторства | [Директива интенсивности](caesia-iv-vi-intensity-directive-v0.1.md) · [неморализаторский стандарт](non-moralizing-editorial-standard-v0.1.md) · [аудит репозитория](caesia-repository-audit-v0.1.md) |
 | Проверить географию Москвы и Подмосковья | [Реестр географии и социальной среды v0.2](world-geography-ledger-v0.2.md) |
 | Проверить архитектуру и итоговый аудит главы II | [Blueprint v1.1](chapter-02-blueprint-v1.1.md) · [итоговый аудит](chapter-02-final-review-v1.md) |
@@ -156,6 +156,8 @@
 **Статус:** архитектура принята к разработке; точное название, жанр, внутренняя хронология и места фрагментов в IV–VI остаются открытыми.
 
 - [Архитектура книги внутри книги — Цезия](caesia-book-within-book-architecture-v0.1.md)
+- [Авторский голос и стандарт письма внутренней книги](caesia-writing-charter-v0.1.md) — самостоятельная система языка, диалогов, вульгарности, агрессии, жестокости, гротеска и ритма.
+- [Карточка сцены внутренней книги](caesia-scene-blueprint-template-v0.1.md) — обязательная причинная, POV- и голосовая разметка перед написанием.
 - [Внутренняя причинная архитектура](caesia-causal-architecture-v0.1.md) · [хронология и POV](caesia-timeline-pov-ledger-v0.1.md) · [причинные профили персонажей](caesia-character-causality-v0.1.md)
 - [Текстологическая сверка исходных материалов](caesia-source-collation-v0.1.md)
 - [Мировая библия Цезии и Фрактлэнда](caesia-world-bible-v0.1.md)
