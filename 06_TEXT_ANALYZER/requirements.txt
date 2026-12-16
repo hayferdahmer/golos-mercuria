@@ -1,0 +1,2 @@
+# Mercury T core uses only the Python standard library.
+# Optional future local spell-check integration may be added separately.

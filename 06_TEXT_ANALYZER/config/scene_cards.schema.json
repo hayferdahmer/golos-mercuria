@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercury T Scene Blueprint Registry",
+  "type": "object",
+  "required": ["schema_version", "scenes"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "status", "title", "dramatic", "presence", "reader", "composition"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "pattern": "^02_CHAPTER_[^/]+/draft/.+\\.md$"},
+          "status": {"enum": ["editorial_hypothesis", "author_approved"]},
+          "title": {"type": "string", "minLength": 1},
+          "dramatic": {"type": "object", "required": ["purpose", "pov", "desire", "resistance", "change", "exit_impulse"]},
+          "presence": {"type": "object", "required": ["spatial_anchor", "sensory_anchor", "action", "local_texture"]},
+          "reader": {"type": "object", "required": ["question_or_expectation", "emotional_trajectory", "reason_to_continue"]},
+          "composition": {
+            "type": "object",
+            "required": ["burroughs", "welsh", "burgess", "pelevin", "other", "planned_realization_percent", "other_note"],
+            "properties": {
+              "burroughs": {"type": "integer", "minimum": 0, "maximum": 65},
+              "welsh": {"type": "integer", "minimum": 0, "maximum": 65},
+              "burgess": {"type": "integer", "minimum": 0, "maximum": 35},
+              "pelevin": {"type": "integer", "minimum": 0, "maximum": 65},
+              "other": {"type": "integer", "minimum": 0, "maximum": 100},
+              "planned_realization_percent": {"type": "integer", "minimum": 50, "maximum": 70},
+              "other_note": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
