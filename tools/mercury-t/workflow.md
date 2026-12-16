@@ -14,7 +14,7 @@
 1. Checkout репозитория.
 2. Python 3.12.
 3. compileall и полный набор unit-тестов.
-4. Mercury T и Psycho автоматически находят Markdown-файлы во всех `manuscript/chapters/*/draft/`, рекурсивно.
+4. Mercury T и Psycho автоматически находят Markdown-файлы во всех `manuscript/chapters/*/draft/`, рекурсивно; для главы IV выбирается только последняя полная сборка. Human Voice дополнительно анализирует clean-файлы глав I–IV.
 5. Scene Blueprint валидирует `config/scene_cards.json` и наличие файлов, указанных в карточках.
 6. Human Voice анализирует Markdown в `draft/` и `clean/`, отдельно учитывая диалоговые и повествовательные тире.
 7. Каждый workflow создаёт собственные JSON- и Markdown-отчёты, публикует Markdown в GitHub Actions Summary и загружает артефакты на 14 дней.

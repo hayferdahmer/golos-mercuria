@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-DEFAULT_KNOWLEDGE_DIR = Path("06_TEXT_ANALYZER/knowledge/psycho_lab")
+DEFAULT_KNOWLEDGE_DIR = Path("tools/mercury-t/knowledge/psycho_lab")
 
 FINDING_MECHANISMS = {
     "open_loops": ["curiosity", "cognitive_engagement"],
