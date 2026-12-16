@@ -156,6 +156,8 @@
 **Статус:** архитектура принята к разработке; точное название, жанр, внутренняя хронология и места фрагментов в IV–VI остаются открытыми.
 
 - [Архитектура книги внутри книги — Цезия](caesia-book-within-book-architecture-v0.1.md)
+- [Внутренняя причинная архитектура](caesia-causal-architecture-v0.1.md) · [хронология и POV](caesia-timeline-pov-ledger-v0.1.md) · [причинные профили персонажей](caesia-character-causality-v0.1.md)
+- [Текстологическая сверка исходных материалов](caesia-source-collation-v0.1.md)
 - [Мировая библия Цезии и Фрактлэнда](caesia-world-bible-v0.1.md)
 - [Реестр персонажей Цезии](caesia-character-register-v0.1.md)
 - [Модель интеграции Цезии](caesia-narrative-integration-v0.1.md)
