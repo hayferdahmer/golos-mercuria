@@ -15,6 +15,8 @@ on:
       - ".github/workflows/mercury-scene-blueprint.yml"
   pull_request:
     paths:
+      - "03_CHAPTER_*/draft/**/*.md"
+      - "03_CHAPTER_*/draft/*.md"
       - "02_CHAPTER_*/draft/**/*.md"
       - "02_CHAPTER_*/draft/*.md"
       - "06_TEXT_ANALYZER/config/scene_cards*.json"
