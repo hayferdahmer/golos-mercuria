@@ -11,6 +11,7 @@
 - [Модель интеграции с романом](caesia-narrative-integration-v0.1.md).
 - [Текстологическая сверка исходных материалов](caesia-source-collation-v0.1.md).
 - [Авторская хартия внутренней книги](caesia-writing-charter-v0.1.md).
+- Для каждой полноценной главы Цезии действует минимум 50% по [Mercury-R](../../writing-rules/artistic-fullness-and-mercury-r.md); методика и раздельная оценка слоёв обязательны.
 - [Шаблон карточки сцены](caesia-scene-blueprint-template-v0.1.md).
 - [Архитектура «Детей Шпритца»](caesia-children-of-shpritz-character-architecture-v0.1.md).
 - [Blueprint главы «Танцуют все!» v0.1](caesia-chapter-01-tantsuyut-vse-blueprint-v0.1.md) · [v0.2](caesia-chapter-01-tantsuyut-vse-blueprint-v0.2.md) · [v0.3](caesia-chapter-01-tantsuyut-vse-blueprint-v0.3.md).
