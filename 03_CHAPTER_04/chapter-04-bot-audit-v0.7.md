@@ -3,7 +3,7 @@
 **Проверяемый файл:** `03_CHAPTER_04/clean/chapter-04-v-rabote.md`  
 **Идентичный редакционный файл:** `03_CHAPTER_04/draft/chapter-04-full-draft-v0.7.md`  
 **Общий blob SHA:** `ec7153691e5a4e86d61edfc34a02572a0d281f4d`  
-**Commit SHA проверок:** `da17a0379c4b6b95f530baf001598c0812b9f662`  
+**Commit SHA проверок:** `5f9d61b00d0391af2980d8423412dcbac8be8252`  
 **PR:** [#31 — Глава IV «В работе»: выпускной кандидат v0.7](https://github.com/hayferdahmer/golos-mercuria/pull/31)  
 **Статус:** все четыре workflow завершились успешно; ни один сигнал не стал автоматической правкой текста.
 
@@ -11,10 +11,10 @@
 
 | Анализатор | Run | Результат | Artifact |
 |---|---:|---|---:|
-| Mercury T | [49807180390](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180390) | success | 17004533299 |
-| Human Voice | [49807180004](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180004) | success | 17005115112 |
-| Psycho | [49807180434](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180434) | success | 17004184364 |
-| Scene Blueprint | [49807180176](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180176) | success | 17004725347 |
+| Mercury T | [49807719859](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180390) | success | 17005915006 |
+| Human Voice | [49807719762](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180004) | success | 17004004484 |
+| Psycho | [49807719813](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180434) | success | 17006090070 |
+| Scene Blueprint | [49807719790](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49807180176) | success | 17005566417 |
 
 Во всех четырёх workflow тестовые шаги и шаги анализа завершились успешно. Mercury T и Psycho анализировали полный текст v0.7; Human Voice обнаружил его в корпусе; Scene Blueprint проверил семь карточек IV, ссылающихся на тот же файл. Поскольку draft и clean побайтно совпадают и имеют один blob SHA, результаты относятся к точному тексту clean-кандидата.
 
