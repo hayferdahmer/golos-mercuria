@@ -1,0 +1,87 @@
+name: Mercury-R — evidence-first chapter audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      manuscript_path:
+        description: Repository-relative Markdown file containing one narrative layer
+        required: true
+        type: string
+      layer:
+        description: Threshold profile for this assessment
+        required: true
+        type: choice
+        options:
+          - external
+          - caesia
+          - fragment
+      adjudication_path:
+        description: Optional repository-relative human adjudication JSON
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mercury-r-manual-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Mercury-R evidence scan and score validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run test suite
+        working-directory: tools/mercury-t
+        run: |
+          python -m compileall -q mercury_t tests
+          python -m unittest discover -s tests -v
+
+      - name: Generate Mercury-R report
+        env:
+          MANUSCRIPT_PATH: ${{ inputs.manuscript_path }}
+          LAYER: ${{ inputs.layer }}
+          ADJUDICATION_PATH: ${{ inputs.adjudication_path }}
+        run: |
+          set -euo pipefail
+          if [ ! -f "$MANUSCRIPT_PATH" ]; then
+            echo "Manuscript file not found: $MANUSCRIPT_PATH" >&2
+            exit 1
+          fi
+          args=("$MANUSCRIPT_PATH" --layer "$LAYER")
+          if [ -n "$ADJUDICATION_PATH" ]; then
+            if [ ! -f "$ADJUDICATION_PATH" ]; then
+              echo "Adjudication file not found: $ADJUDICATION_PATH" >&2
+              exit 1
+            fi
+            args+=(--adjudication "$ADJUDICATION_PATH")
+          fi
+          PYTHONPATH=tools/mercury-t python -m mercury_t.mercury_r "${args[@]}"
+
+      - name: Publish report to workflow summary
+        if: always()
+        run: |
+          if [ -f tools/mercury-t/reports/mercury-r-report.md ]; then
+            cat tools/mercury-t/reports/mercury-r-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mercury-r-report
+          path: |
+            tools/mercury-t/reports/mercury-r-report.json
+            tools/mercury-t/reports/mercury-r-report.md
+          if-no-files-found: warn
+          retention-days: 30
