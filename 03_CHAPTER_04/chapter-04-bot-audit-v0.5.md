@@ -1,7 +1,7 @@
 # Глава IV v0.5 — аудит автоматических анализаторов
 
 **Проверяемый файл:** `03_CHAPTER_04/draft/chapter-04-full-draft-v0.5.md`  
-**SHA коммита с проверяемым текстом:** `220f02dbcbe95c5d4ff492fffa8311236205fd3c`  
+**SHA коммита с проверяемым текстом:** `221f02dbcbe95c5d4ff492fffa8311236205fd3c`  
 **Ветка:** `architecture/chapter-iv-caesia-blueprints-2026-12-16`  
 **Статус:** все четыре workflow завершились успешно.
 
@@ -9,10 +9,10 @@
 
 | Анализатор | Run | Результат | Artifact |
 |---|---:|---|---:|
-| Mercury T | [49783371976](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49782192289) | success | 16990868241 |
-| Human Voice | [49783372007](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49782192611) | success | 16992217571 |
-| Psycho | [49783372115](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49782192727) | success | 16992137060 |
-| Scene Blueprint | [49783371960](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49782192441) | success | 16992581818 |
+| Mercury T | [49783371976](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49783371976) | success | 16990868241 |
+| Human Voice | [49783372007](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49783372007) | success | 16992217571 |
+| Psycho | [49783372115](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49783372115) | success | 16992137060 |
+| Scene Blueprint | [49783371960](https://github.com/hayferdahmer/golos-mercuria/actions/runs/49783371960) | success | 16992581818 |
 
 Все четыре запуска относятся к одному SHA текста. Карточки главы IV перенаправлены на v0.5; все семь карточек IV обнаруживаются анализатором.
 
@@ -51,7 +51,7 @@
 - Тройные перечисления: 3.
 - Вводные формулы: 0.
 - Объясняющие заходы: 0.
-- Существительные-кандидаты: 21.
+- Существительные-кандидаты: 20.
 
 Сигналы по тире и тройкам требуют слуховой проверки. Они не доказывают машинность и не являются предписанием сокращать перечисления.
 
