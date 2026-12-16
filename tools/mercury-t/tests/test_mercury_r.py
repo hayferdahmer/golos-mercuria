@@ -54,5 +54,37 @@ class MercuryRTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze("sample.md", text, CONFIG, adjudication)
 
+
+    def test_manual_evidence_supports_semantic_passage_missed_by_lexicon(self):
+        text = "Он не смог произнести ни слова, когда она ушла навсегда."
+        adjudication = {
+            "schema_version": "mercury-r-adjudication/1.0",
+            "source_sha256": sha256_text(text),
+            "layer": "external",
+            "manual_evidence": [{"dimension": "adult_emotional_intensity", "line": 1, "excerpt": "когда она ушла навсегда"}],
+            "dimension_scores": {
+                "sexuality_intimacy": {"rating": 0, "rationale": "В этой сцене нет сексуальности или интимной близости.", "evidence_ids": []},
+                "psychoactive_states": {"rating": 0, "rationale": "В этой сцене нет веществ или изменённого состояния.", "evidence_ids": []},
+                "violence_coercion": {"rating": 0, "rationale": "В этой сцене нет насилия, угроз или принуждения.", "evidence_ids": []},
+                "embodiment_physiology": {"rating": 1, "rationale": "Телесная реакция не развёрнута и остаётся краткой.", "evidence_ids": []},
+                "adult_emotional_intensity": {"rating": 3, "rationale": "Уход близкого человека вызывает выраженную утрату и меняет состояние героя.", "evidence_ids": ["M0001"]}
+            }
+        }
+        result = analyze("sample.md", text, CONFIG, adjudication)
+        self.assertEqual(result["status"], "HUMAN_ADJUDICATED")
+        self.assertEqual(result["evidence_candidates"][-1]["id"], "M0001")
+
+    def test_manual_evidence_rejects_wrong_line(self):
+        text = "Первая строка.\\nВторая строка."
+        adjudication = {
+            "schema_version": "mercury-r-adjudication/1.0",
+            "source_sha256": sha256_text(text),
+            "layer": "external",
+            "manual_evidence": [{"dimension": "adult_emotional_intensity", "line": 1, "excerpt": "Вторая строка"}],
+            "dimension_scores": {}
+        }
+        with self.assertRaises(ValueError):
+            analyze("sample.md", text, CONFIG, adjudication)
+
 if __name__ == "__main__":
     unittest.main()
