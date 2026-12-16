@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">Голос Меркурия — визуальный образ романа</title>
+<desc id="desc">Несколько человеческих лиц проступают из тёмной каменной формы над силуэтом городской клиники. Сдержанная палитра графитового, серо-зелёного и выцветшего золота.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101820"/><stop offset=".52" stop-color="#1b292b"/><stop offset="1" stop-color="#0b1118"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#a7a184" stop-opacity=".28"/><stop offset=".65" stop-color="#718079" stop-opacity=".10"/><stop offset="1" stop-color="#111820" stop-opacity="0"/></radialGradient>
+  <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b9b80"/><stop offset=".38" stop-color="#59665f"/><stop offset="1" stop-color="#202d2d"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b805f"/><stop offset=".5" stop-color="#d0c29a"/><stop offset="1" stop-color="#8f8464"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .58 0 0 0 0 .52 0 0 0 .08 0"/></filter>
+  <clipPath id="frame"><rect width="1200" height="360" rx="8"/></clipPath>
+</defs>
+<style>
+  .breath{transform-origin:690px 160px;animation:breathe 12s ease-in-out infinite}
+  .light{animation:lightpass 18s ease-in-out infinite alternate}
+  .water{animation:water 9s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
+  @keyframes lightpass{0%{opacity:.12;transform:translateX(-22px)}100%{opacity:.34;transform:translateX(26px)}}
+  @keyframes water{0%,100%{opacity:.22;transform:translateY(0)}50%{opacity:.36;transform:translateY(2px)}}
+  @media(prefers-reduced-motion:reduce){.breath,.light,.water{animation:none!important}}
+</style>
+<g clip-path="url(#frame)">
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <ellipse cx="700" cy="158" rx="390" ry="260" fill="url(#halo)"/>
+  <ellipse class="light" cx="720" cy="130" rx="245" ry="175" fill="#c1b58b" opacity=".18" filter="url(#soft)"/>
+  <g class="breath">
+    <path d="M624 37c-71 1-129 43-148 107-14 48 2 105 33 137 24 25 51 35 89 39 61 6 127-17 163-66 37-51 41-119 9-164-30-43-86-57-146-53Z" fill="url(#stone)" opacity=".72"/>
+    <path d="M676 58c-35 6-61 34-65 68-3 22 8 38 24 51-18 7-34 20-40 39-9 28 5 61 27 77 19 14 48 18 72 8 28-11 45-36 45-63 0-19-9-33-23-44 17-11 27-29 24-49-4-31-32-53-64-52Z" fill="#1b2829" opacity=".72"/>
+    <path d="M665 91c-18 6-31 20-32 37 0 9 5 16 13 20-12 4-20 13-21 25-1 14 8 26 21 29 10 2 21-2 28-10 8 9 21 13 33 8 13-5 20-19 16-32-2-8-8-14-16-18 10-7 14-18 10-29-6-19-31-35-52-30Z" fill="#b0ad91" opacity=".26"/>
+    <path d="M652 156c13-8 26-8 39-1m-43 34c13 7 28 7 42-1m-25 34c7 3 14 3 21 0" fill="none" stroke="#151f20" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+    <path d="M556 103c-42 9-72 41-75 79-2 26 11 47 34 58 16 8 34 8 49 1-18-14-27-33-24-54 4-28 25-49 51-58-8-17-19-27-35-26Z" fill="#7b8679" opacity=".72"/>
+    <path d="M785 91c39 11 65 43 63 77-1 24-15 43-37 52-14 6-31 5-44-2 17-12 26-29 25-48-2-27-20-48-45-59 9-14 21-22 38-20Z" fill="#6d7971" opacity=".72"/>
+    <path d="M558 132c-17 7-28 21-28 37 0 12 7 21 18 26m249-55c15 7 24 20 23 35-1 11-7 19-17 24" fill="none" stroke="#c1b995" stroke-width="3" opacity=".28" stroke-linecap="round"/>
+    <path d="M610 54c-26-13-57-5-72 17-10 15-9 34 2 47 8 9 19 13 31 12-10-12-12-25-6-38 7-16 24-26 43-25m132-6c23-12 49-7 62 12 9 13 9 29 0 41-7 9-17 13-28 12 9-11 10-23 4-35-6-14-21-23-38-22" fill="#9ba08a" opacity=".44"/>
+  </g>
+  <g opacity=".8">
+    <path d="M0 300h1200v60H0Z" fill="#0b1116"/>
+    <path d="M760 266h62v-28h26v28h25v-44h19v44h31v-65h24v65h31v-35h21v35h34v-52h20v52h36v-24h22v24h32v94H760Z" fill="#172326"/>
+    <path d="M770 276h420v4H770Z" fill="#a99d79" opacity=".24"/>
+    <g fill="#c4ad78" opacity=".58"><rect x="858" y="250" width="5" height="9"/><rect x="927" y="224" width="5" height="10"/><rect x="979" y="248" width="5" height="9"/><rect x="1083" y="239" width="5" height="9"/><rect x="1141" y="263" width="5" height="8"/></g>
+    <path class="water" d="M770 304c80-4 125 5 190 1s117-4 240 1v25H770Z" fill="#718079" opacity=".22"/>
+  </g>
+  <rect width="1200" height="360" filter="url(#grain)" opacity=".18"/>
+  <g fill="url(#gold)">
+    <text x="74" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="8">ГОЛОС</text>
+    <text x="72" y="207" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="5">МЕРКУРИЯ</text>
+    <text x="76" y="239" font-family="Arial, sans-serif" font-size="12" letter-spacing="4" opacity=".82">ЗАХАРОВ ЯРОСЛАВ</text>
+  </g>
+  <text x="78" y="276" fill="#c0b58f" opacity=".75" font-family="Georgia, serif" font-size="15" letter-spacing="2">ПАМЯТЬ · ВОСПРИЯТИЕ · ЧЕЛОВЕК</text>
+  <text x="1114" y="319" fill="#c0b58f" opacity=".65" font-family="Georgia, serif" font-size="30" text-anchor="middle">☿</text>
+</g>
+</svg>
